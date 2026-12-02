@@ -58,7 +58,7 @@ import ScrollButtons from '../components/TopBottomButtons'
 import SocialLinks from '../components/SocialLinks'
 import BlurText from '../components/BlurText'
 import TiltedCard from '../components/tiltedCard'
-import { baseURl } from '../../baseURL'
+import { piplApiBase } from '../../baseURL'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -70,11 +70,19 @@ export default function ERPSolutions() {
   const [heroFeatured, setHeroFeatured] = useState('overview')
   const [showStickyBar, setShowStickyBar] = useState(false)
   const [openFaq, setOpenFaq] = useState(0)
+  const [erpPlatforms, setErpPlatforms] = useState([])
+  const [platformsLoading, setPlatformsLoading] = useState(true)
+  const [staffSizes, setStaffSizes] = useState([])
+  const [staffSizesLoading, setStaffSizesLoading] = useState(true)
+  const [hostingOptions, setHostingOptions] = useState([])
+  const [hostingLoading, setHostingLoading] = useState(true)
 
   // Configurator state
   const [cfgSector, setCfgSector] = useState('real-estate')
   const [cfgUsers, setCfgUsers] = useState('16-50')
   const [cfgDeployment, setCfgDeployment] = useState('cloud')
+  const [estimatedPrice, setEstimatedPrice] = useState(null)
+  const [priceLoading, setPriceLoading] = useState(false)
 
   // Quick inquiry form state
   const [formSubmitting, setFormSubmitting] = useState(false)
@@ -85,9 +93,75 @@ export default function ERPSolutions() {
     email: '',
     phone: '',
     organization: '',
-    sector: 'Real Estate ERP (REMS)',
+    erpPlatformId: '',
     message: ''
   })
+
+  // Fetch Proven ERP Platforms & Staff Sizes from API
+  useEffect(() => {
+    let isMounted = true
+    const fetchErpPlatforms = async () => {
+      try {
+        const response = await fetch(`${piplApiBase}/erpPlatforms`)
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        const data = await response.json()
+        if (isMounted && Array.isArray(data) && data.length > 0) {
+          setErpPlatforms(data)
+        }
+      } catch (err) {
+        console.error('Failed to fetch ERP platforms:', err)
+      } finally {
+        if (isMounted) setPlatformsLoading(false)
+      }
+    }
+
+    const fetchStaffSizes = async () => {
+      try {
+        const response = await fetch(`${piplApiBase}/erp-estimation/staff-sizes`)
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        const data = await response.json()
+        if (isMounted && Array.isArray(data)) {
+          const activeSizes = data
+            .filter((item) => item.active !== false)
+            .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+          if (activeSizes.length > 0) {
+            setStaffSizes(activeSizes)
+          }
+        }
+      } catch (err) {
+        console.error('Failed to fetch staff sizes:', err)
+      } finally {
+        if (isMounted) setStaffSizesLoading(false)
+      }
+    }
+
+    const fetchHostingOptions = async () => {
+      try {
+        const response = await fetch(`${piplApiBase}/erp-estimation/hosting-options`)
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        const data = await response.json()
+        if (isMounted && Array.isArray(data)) {
+          const activeHosting = data
+            .filter((item) => item.active !== false)
+            .sort((a, b) => (a.displayOrder ?? 0) - (b.displayOrder ?? 0))
+          if (activeHosting.length > 0) {
+            setHostingOptions(activeHosting)
+          }
+        }
+      } catch (err) {
+        console.error('Failed to fetch hosting options:', err)
+      } finally {
+        if (isMounted) setHostingLoading(false)
+      }
+    }
+
+    fetchErpPlatforms()
+    fetchStaffSizes()
+    fetchHostingOptions()
+    return () => {
+      isMounted = false
+    }
+  }, [])
 
   // Support direct hash navigation (#real-estate, #education, #inventory, #crm, #hr)
   useEffect(() => {
@@ -155,27 +229,35 @@ export default function ERPSolutions() {
     setFormSubmitting(true)
     setFormError('')
     try {
-      const response = await fetch(`${baseURl}/saveContactUs`, {
+      const parsedPlatformId = Number(inquiryData.erpPlatformId)
+      const payload = {
+        fullName: inquiryData.name,
+        phoneNumber: inquiryData.phone,
+        emailAddress: inquiryData.email,
+        organizationName: inquiryData.organization,
+        erpPlatformId:
+          inquiryData.erpPlatformId !== '' && Number.isFinite(parsedPlatformId)
+            ? parsedPlatformId
+            : null,
+        specificRequirements: inquiryData.message
+      }
+
+      const response = await fetch(`${piplApiBase}/architecture-consultation/save`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contact: {
-            name: inquiryData.name,
-            email: inquiryData.email,
-            mobileNo: inquiryData.phone,
-            subject: `ERP Inquiry: ${inquiryData.sector} (${inquiryData.organization || 'General'})`,
-            message: `Organization: ${inquiryData.organization}\nSector: ${inquiryData.sector}\nNotes: ${inquiryData.message}`
-          }
-        })
+        body: JSON.stringify(payload)
       })
       if (response.ok) {
         setFormSubmitted(true)
+        const defaultPlatformVal = erpSuites[0]?.apiId
+          ? String(erpSuites[0].apiId)
+          : erpSuites[0]?.id || ''
         setInquiryData({
           name: '',
           email: '',
           phone: '',
           organization: '',
-          sector: 'Education ERP',
+          erpPlatformId: defaultPlatformVal,
           message: ''
         })
       } else {
@@ -189,8 +271,8 @@ export default function ERPSolutions() {
     }
   }
 
-  // Data for Industry ERP Suites - ONLY Real Estate, Education, Inventory, CRM, and HR
-  const erpSuites = useMemo(() => [
+  // Default fallback data for Industry ERP Suites
+  const defaultErpSuites = useMemo(() => [
     {
       id: 'real-estate',
       title: 'Real Estate & Property Management ERP',
@@ -443,9 +525,223 @@ export default function ERPSolutions() {
     }
   ], [])
 
+  const formatPlatformImage = (image, contentType, fallbackImage = '/pibuilding.avif') => {
+    if (!image) return fallbackImage
+    if (image.startsWith('data:') || image.startsWith('http://') || image.startsWith('https://')) {
+      return image
+    }
+    if (contentType || !/\.(avif|webp|png|jpe?g|gif|svg)(\?.*)?$/i.test(image)) {
+      return `data:${contentType || 'image/jpeg'};base64,${image}`
+    }
+    return image
+  }
+
+  const getSuiteMatchId = (platform) => {
+    const text = `${platform.name || ''} ${platform.heading || ''} ${platform.subHeading || ''}`.toLowerCase()
+    if (text.includes('real estate') || text.includes('rems') || text.includes('property')) return 'real-estate'
+    if (text.includes('education') || text.includes('school') || text.includes('sms')) return 'education'
+    if (text.includes('inventory') || text.includes('warehouse') || text.includes('wms')) return 'inventory'
+    if (text.includes('crm') || text.includes('sales pipeline')) return 'crm'
+    if (text.includes('hrms') || text.includes('payroll') || text.includes('human resources')) return 'hr'
+    return String(platform.id)
+  }
+
+  const defaultSectorCards = useMemo(() => [
+    {
+      id: 'real-estate',
+      title: 'Real Estate & Property',
+      badge: 'Real Estate REMS',
+      image: '/pibuilding.avif',
+      link: '/clientRegister',
+      highlight: 'Units, Bookings, Milestones & RERA Agreements'
+    },
+    {
+      id: 'education',
+      title: 'Education Management ERP',
+      badge: 'Education SMS',
+      image: '/SCHOOL.webp',
+      link: '/ERPservices/Education',
+      highlight: 'Admissions, Fees, Exams & Student Portals'
+    },
+    {
+      id: 'inventory',
+      title: 'Inventory & Warehouse',
+      badge: 'Inventory WMS',
+      image: '/InventoryManagement.webp',
+      link: '/clientRegister',
+      highlight: 'Multi-Warehouse, Barcode Scanning & Reorders'
+    },
+    {
+      id: 'crm',
+      title: 'Enterprise Sales CRM',
+      badge: 'Pipeline CRM',
+      image: '/CRM.webp',
+      link: '/clientRegister',
+      highlight: 'Lead Capture, Deal Stages & Quotations'
+    },
+    {
+      id: 'hr',
+      title: 'HRMS & Payroll ERP',
+      badge: 'Workforce HRMS',
+      image: '/HR.webp',
+      link: '/clientRegister',
+      highlight: 'Biometric Attendance, Shifts & 1-Click Payroll'
+    }
+  ], [])
+
+  const sectorCards = useMemo(() => {
+    if (erpPlatforms.length === 0) return defaultSectorCards
+    return erpPlatforms.map((platform) => {
+      const suiteId = getSuiteMatchId(platform)
+      const matchedDefault = defaultErpSuites.find((s) => s.id === suiteId)
+      return {
+        id: suiteId,
+        apiId: platform.id,
+        title: platform.name || platform.subHeading || matchedDefault?.shortTitle || 'ERP Platform',
+        badge: platform.heading || matchedDefault?.badge || 'Enterprise ERP',
+        image: formatPlatformImage(
+          platform.image,
+          platform.imageContentType,
+          matchedDefault?.mainImage || '/erp3.webp'
+        ),
+        link: matchedDefault?.pageUrl || '/clientRegister',
+        highlight: platform.shortDescription || matchedDefault?.tagline || ''
+      }
+    })
+  }, [erpPlatforms, defaultErpSuites, defaultSectorCards])
+
+  const erpSuites = useMemo(() => {
+    if (erpPlatforms.length === 0) return defaultErpSuites
+
+    return erpPlatforms.map((platform) => {
+      const suiteId = getSuiteMatchId(platform)
+      const base = defaultErpSuites.find((s) => s.id === suiteId)
+      const codeMatch = platform.name?.match(/\(([^)]+)\)/)?.[1]
+
+      return {
+        id: suiteId,
+        apiId: platform.id,
+        title: platform.subHeading || platform.name || base?.title || 'Enterprise ERP',
+        shortTitle: platform.name || base?.shortTitle || platform.subHeading || 'ERP Platform',
+        code: codeMatch || base?.code || 'ERP',
+        badge: platform.heading || base?.badge || 'Enterprise ERP',
+        icon: base?.icon || Layers,
+        accentColor: base?.accentColor || 'from-orange-500 to-amber-600',
+        bgColor: base?.bgColor || 'bg-orange-50',
+        borderColor: base?.borderColor || 'border-orange-200',
+        textColor: base?.textColor || 'text-orange-700',
+        mainImage: formatPlatformImage(
+          platform.image,
+          platform.imageContentType,
+          base?.mainImage || '/erp3.webp'
+        ),
+        subImage:
+          base?.subImage ||
+          formatPlatformImage(platform.image, platform.imageContentType, '/erp3.webp'),
+        subImageLabel: base?.subImageLabel || `${platform.name || 'ERP'} Console`,
+        pageUrl: base?.pageUrl || '/clientRegister',
+        tagline: platform.shortDescription || base?.tagline || '',
+        overview: platform.longDescription || base?.overview || '',
+        metrics: base?.metrics || [
+          { label: 'Process Automation', value: '100% Digital' },
+          { label: 'Cloud Reliability', value: '99.9% Uptime' },
+          { label: 'Compliance Ready', value: 'GST & Audit' }
+        ],
+        modules:
+          Array.isArray(platform.functionalModules) && platform.functionalModules.length > 0
+            ? platform.functionalModules.map((m) => ({
+                name: m.name,
+                desc: m.description
+              }))
+            : base?.modules || []
+      }
+    })
+  }, [erpPlatforms, defaultErpSuites])
+
+  useEffect(() => {
+    if (erpSuites.length > 0) {
+      if (!erpSuites.some((s) => s.id === activeTab)) {
+        setActiveTab(erpSuites[0].id)
+      }
+      if (!erpSuites.some((s) => s.id === cfgSector)) {
+        setCfgSector(erpSuites[0].id)
+      }
+      const hasValidInquiryPlatform = erpSuites.some(
+        (s) => String(s.apiId || s.id) === String(inquiryData.erpPlatformId)
+      )
+      if (!hasValidInquiryPlatform) {
+        const firstVal = String(erpSuites[0].apiId || erpSuites[0].id)
+        setInquiryData((prev) => ({ ...prev, erpPlatformId: firstVal }))
+      }
+    }
+  }, [erpSuites, activeTab, cfgSector, inquiryData.erpPlatformId])
+
   const currentSuite = useMemo(() => {
     return erpSuites.find((s) => s.id === activeTab) || erpSuites[0]
   }, [activeTab, erpSuites])
+
+  const defaultStaffSizes = useMemo(
+    () => [
+      { id: '1-15', label: '1 to 15 Users', desc: 'Single location branch' },
+      { id: '16-50', label: '16 to 50 Users', desc: 'Growing multi-counter enterprise' },
+      { id: '51-200', label: '51 to 200 Users', desc: 'Large campus / multi-branch' },
+      { id: '200+', label: '200+ Enterprise', desc: 'Multi-entity corporate network' }
+    ],
+    []
+  )
+
+  const staffSizeOptions = useMemo(() => {
+    if (staffSizes.length === 0) return defaultStaffSizes
+    return staffSizes.map((item) => ({
+      id: String(item.id),
+      label: item.title || '',
+      desc: item.description || '',
+      displayOrder: item.displayOrder,
+      timeline: item.timeline,
+      modulesCount: item.modulesCount
+    }))
+  }, [staffSizes, defaultStaffSizes])
+
+  useEffect(() => {
+    if (staffSizeOptions.length > 0 && !staffSizeOptions.some((u) => u.id === cfgUsers)) {
+      setCfgUsers(staffSizeOptions[0].id)
+    }
+  }, [staffSizeOptions, cfgUsers])
+
+  const defaultHostingOptions = useMemo(
+    () => [
+      {
+        id: 'cloud',
+        label: 'Managed Cloud (99.9% SLA)',
+        desc: 'Automated daily backups, SSL encryption, zero local hardware maintenance.'
+      },
+      {
+        id: 'onprem',
+        label: 'On-Premises Local Server',
+        desc: 'Installed on your local office server for private air-gapped data retention.'
+      }
+    ],
+    []
+  )
+
+  const hostingOptionItems = useMemo(() => {
+    if (hostingOptions.length === 0) return defaultHostingOptions
+    return hostingOptions.map((item) => ({
+      id: String(item.id),
+      label: item.title || '',
+      desc: item.description || '',
+      displayOrder: item.displayOrder
+    }))
+  }, [hostingOptions, defaultHostingOptions])
+
+  useEffect(() => {
+    if (
+      hostingOptionItems.length > 0 &&
+      !hostingOptionItems.some((h) => h.id === cfgDeployment)
+    ) {
+      setCfgDeployment(hostingOptionItems[0].id)
+    }
+  }, [hostingOptionItems, cfgDeployment])
 
   // Configurator summary calculation
   const configuratorInfo = useMemo(() => {
@@ -461,20 +757,122 @@ export default function ERPSolutions() {
       '51-200': 'Full Enterprise Suite + Multi-Branch',
       '200+': 'Unlimited Modular Deployment'
     }
-    const sectorLabels = {
-      'real-estate': 'Real Estate & Properties (REMS)',
-      education: 'Education Management ERP (SMS)',
-      inventory: 'Inventory & Warehouse Management (WMS)',
-      crm: 'Enterprise Sales & Deal CRM',
-      hr: 'HRMS & Biometric Payroll (HRMS)'
+    const matchedSector = erpSuites.find((s) => s.id === cfgSector)
+    const matchedStaff = staffSizeOptions.find((u) => u.id === cfgUsers)
+    const matchedHosting = hostingOptionItems.find((h) => h.id === cfgDeployment)
+
+    const resolveStaffKey = (staff) => {
+      if (!staff) return '16-50'
+      if (timelines[staff.id]) return staff.id
+      const text = (staff.label || '').toLowerCase()
+      if (text.includes('200+') || text.includes('corporate')) return '200+'
+      if (text.includes('51') || text.includes('200')) return '51-200'
+      if (text.includes('16') || text.includes('50')) return '16-50'
+      if (text.includes('1 to 15') || text.includes('15')) return '1-15'
+      return '16-50'
     }
+    const staffKey = resolveStaffKey(matchedStaff)
+
+    const erpPlatformId = Number(matchedSector?.apiId)
+    const staffSizeId = Number(matchedStaff?.id)
+    const hostingOptionId = Number(matchedHosting?.id)
+
     return {
-      sectorName: sectorLabels[cfgSector] || 'Enterprise ERP',
-      timeline: timelines[cfgUsers] || '14 to 21 Working Days',
-      modules: modulesCount[cfgUsers] || '8 Modules Included',
-      hostingType: cfgDeployment === 'cloud' ? 'Managed Cloud (99.9% SLA)' : 'Local On-Premises Intranet Server'
+      sectorName: matchedSector?.shortTitle || 'Enterprise ERP',
+      timeline: matchedStaff?.timeline || timelines[staffKey] || '14 to 21 Working Days',
+      modules: matchedStaff?.modulesCount || modulesCount[staffKey] || '8 Modules Included',
+      hostingType: matchedHosting?.label || 'Managed Cloud (99.9% SLA)',
+      erpPlatformId: Number.isFinite(erpPlatformId) && erpPlatformId > 0 ? erpPlatformId : null,
+      staffSizeId: Number.isFinite(staffSizeId) && staffSizeId > 0 ? staffSizeId : null,
+      hostingOptionId: Number.isFinite(hostingOptionId) && hostingOptionId > 0 ? hostingOptionId : null
     }
-  }, [cfgSector, cfgUsers, cfgDeployment])
+  }, [cfgSector, cfgUsers, cfgDeployment, erpSuites, staffSizeOptions, hostingOptionItems])
+
+  useEffect(() => {
+    const { erpPlatformId, staffSizeId, hostingOptionId } = configuratorInfo
+    if (!erpPlatformId || !staffSizeId || !hostingOptionId) {
+      setEstimatedPrice(null)
+      return
+    }
+
+    const controller = new AbortController()
+    const fetchPrice = async () => {
+      setPriceLoading(true)
+      try {
+        const response = await fetch(`${piplApiBase}/erp-estimation/calculate-price`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            erpPlatformId,
+            staffSizeId,
+            hostingOptionId
+          })
+        })
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        const rawText = await response.text()
+        if (!rawText) {
+          setEstimatedPrice(null)
+          return
+        }
+        let parsed
+        try {
+          parsed = JSON.parse(rawText)
+        } catch {
+          parsed = rawText
+        }
+
+        if (typeof parsed === 'number' || typeof parsed === 'string') {
+          setEstimatedPrice({ price: parsed, currency: 'INR', billingCycle: '' })
+        } else if (parsed && typeof parsed === 'object') {
+          const obj = parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed
+          const rawPrice =
+            obj.totalPrice ??
+            obj.estimatedPrice ??
+            obj.finalPrice ??
+            obj.price ??
+            obj.amount ??
+            obj.totalAmount ??
+            obj.cost ??
+            null
+          if (rawPrice !== null && rawPrice !== undefined && rawPrice !== '') {
+            setEstimatedPrice({
+              price: rawPrice,
+              currency: obj.currency || 'INR',
+              billingCycle: obj.billingCycle || obj.cycle || obj.period || ''
+            })
+          } else {
+            setEstimatedPrice(null)
+          }
+        }
+      } catch (err) {
+        if (err.name !== 'AbortError') {
+          console.error('Failed to calculate ERP price:', err)
+          setEstimatedPrice(null)
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setPriceLoading(false)
+        }
+      }
+    }
+
+    fetchPrice()
+    return () => controller.abort()
+  }, [configuratorInfo.erpPlatformId, configuratorInfo.staffSizeId, configuratorInfo.hostingOptionId])
+
+  const formattedEstimatedPrice = useMemo(() => {
+    if (!estimatedPrice || estimatedPrice.price === null || estimatedPrice.price === undefined) {
+      return null
+    }
+    const raw = estimatedPrice.price
+    const num = Number(raw)
+    if (typeof raw === 'number' || (typeof raw === 'string' && raw.trim() !== '' && Number.isFinite(num))) {
+      const symbol = estimatedPrice.currency === 'USD' ? '$' : '₹'
+      return `${symbol}${num.toLocaleString('en-IN')}`
+    }
+    return String(raw)
+  }, [estimatedPrice])
 
   const faqs = [
     {
@@ -686,11 +1084,11 @@ export default function ERPSolutions() {
                   <div className='flex items-center justify-start sm:justify-between bg-slate-100/90 p-1 sm:p-1.5 rounded-xl sm:rounded-2xl border border-slate-200 mb-2.5 sm:mb-3 overflow-x-auto scrollbar-none gap-1 shadow-2xs -mx-1 sm:mx-0 px-1 sm:px-1.5'>
                     {[
                       { id: 'overview', label: 'Command Center', tag: 'Overview' },
-                      { id: 'real-estate', label: 'Real Estate', tag: 'REMS' },
-                      { id: 'education', label: 'Education ERP', tag: 'SMS' },
-                      { id: 'inventory', label: 'Inventory', tag: 'WMS' },
-                      { id: 'crm', label: 'CRM', tag: 'CRM' },
-                      { id: 'hr', label: 'HR & Payroll', tag: 'HRMS' }
+                      ...erpSuites.map((s) => ({
+                        id: s.id,
+                        label: s.shortTitle,
+                        tag: s.code
+                      }))
                     ].map((item) => (
                       <button
                         key={item.id}
@@ -731,17 +1129,9 @@ export default function ERPSolutions() {
                     <div className='relative w-full overflow-hidden bg-slate-100'>
                       <img
                         src={
-                          heroFeatured === 'real-estate'
-                            ? '/pibuilding.avif'
-                            : heroFeatured === 'education'
-                            ? '/SCHOOL.webp'
-                            : heroFeatured === 'inventory'
-                            ? '/InventoryManagement.webp'
-                            : heroFeatured === 'crm'
-                            ? '/CRM.webp'
-                            : heroFeatured === 'hr'
-                            ? '/HR.webp'
-                            : '/erp3.webp'
+                          heroFeatured === 'overview'
+                            ? '/erp3.webp'
+                            : erpSuites.find((s) => s.id === heroFeatured)?.mainImage || '/erp3.webp'
                         }
                         alt='Pisoft Enterprise ERP Interface'
                         className='w-full h-[210px] sm:h-[320px] md:h-[380px] lg:h-[420px] xl:h-[460px] 2xl:h-[490px] object-cover object-top transition-all duration-500'
@@ -779,89 +1169,62 @@ export default function ERPSolutions() {
 
               {/* Cards Grid: 1 col on mobile, 2 on tablet, 5 on desktop */}
               <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5 xl:gap-6'>
-                {[
-                  {
-                    id: 'real-estate',
-                    title: 'Real Estate & Property',
-                    badge: 'Real Estate REMS',
-                    image: '/pibuilding.avif',
-                    link: '/clientRegister',
-                    highlight: 'Units, Bookings, Milestones & RERA Agreements'
-                  },
-                  {
-                    id: 'education',
-                    title: 'Education Management ERP',
-                    badge: 'Education SMS',
-                    image: '/SCHOOL.webp',
-                    link: '/ERPservices/Education',
-                    highlight: 'Admissions, Fees, Exams & Student Portals'
-                  },
-                  {
-                    id: 'inventory',
-                    title: 'Inventory & Warehouse',
-                    badge: 'Inventory WMS',
-                    image: '/InventoryManagement.webp',
-                    link: '/clientRegister',
-                    highlight: 'Multi-Warehouse, Barcode Scanning & Reorders'
-                  },
-                  {
-                    id: 'crm',
-                    title: 'Enterprise Sales CRM',
-                    badge: 'Pipeline CRM',
-                    image: '/CRM.webp',
-                    link: '/clientRegister',
-                    highlight: 'Lead Capture, Deal Stages & Quotations'
-                  },
-                  {
-                    id: 'hr',
-                    title: 'HRMS & Payroll ERP',
-                    badge: 'Workforce HRMS',
-                    image: '/HR.webp',
-                    link: '/clientRegister',
-                    highlight: 'Biometric Attendance, Shifts & 1-Click Payroll'
-                  }
-                ].map((card) => (
-                  <div
-                    key={card.id}
-                    onClick={() => {
-                      setActiveTab(card.id)
-                      const el = document.getElementById('industry-suites')
-                      if (el) el.scrollIntoView({ behavior: 'smooth' })
-                    }}
-                    className='group cursor-pointer rounded-2xl relative overflow-hidden min-h-[260px] sm:min-h-[290px] border border-slate-200 hover:border-orange-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between p-4.5 sm:p-5'
-                  >
-                    {/* Full-Height Photographic Visual */}
-                    <img
-                      src={card.image}
-                      alt={card.title}
-                      className='absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700'
-                      loading='lazy'
-                    />
-                    {/* Contrast Gradient Overlay */}
-                    <div className='absolute inset-0 bg-gradient-to-t from-blue-950/95 via-blue-950/50 to-black/25 pointer-events-none' />
-
-                    {/* Top Badge */}
-                    <div className='relative z-10 flex items-center justify-between'>
-                      <span className='px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 backdrop-blur-md text-blue-950 border border-white/60 shadow-xs'>
-                        {card.badge}
-                      </span>
-                    </div>
-
-                    {/* Bottom Details */}
-                    <div className='relative z-10 mt-auto pt-6'>
-                      <h4 className='font-INB text-sm sm:text-base text-white group-hover:text-orange-400 transition-colors'>
-                        {card.title}
-                      </h4>
-                      <p className='text-xs text-slate-200 mt-1 leading-snug line-clamp-2'>
-                        {card.highlight}
-                      </p>
-                      <div className='mt-3 flex items-center justify-between text-xs text-orange-400 font-bold pt-2 border-t border-white/20'>
-                        <span>Explore Suite</span>
-                        <ArrowRight size={13} className='group-hover:translate-x-1 transition-transform' />
+                {platformsLoading
+                  ? Array.from({ length: 5 }).map((_, idx) => (
+                      <div
+                        key={idx}
+                        className='rounded-2xl min-h-[260px] sm:min-h-[290px] border border-slate-200 bg-slate-200/70 animate-pulse p-4.5 sm:p-5 flex flex-col justify-between'
+                      >
+                        <div className='w-28 h-5 rounded-full bg-slate-300' />
+                        <div className='space-y-2 mt-auto'>
+                          <div className='w-3/4 h-5 rounded bg-slate-300' />
+                          <div className='w-full h-3 rounded bg-slate-300' />
+                          <div className='w-2/3 h-3 rounded bg-slate-300' />
+                        </div>
                       </div>
-                    </div>
-                  </div>
-                ))}
+                    ))
+                  : sectorCards.map((card) => (
+                      <div
+                        key={card.apiId || card.id}
+                        onClick={() => {
+                          setActiveTab(card.id)
+                          const el = document.getElementById('industry-suites')
+                          if (el) el.scrollIntoView({ behavior: 'smooth' })
+                        }}
+                        className='group cursor-pointer rounded-2xl relative overflow-hidden min-h-[260px] sm:min-h-[290px] border border-slate-200 hover:border-orange-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between p-4.5 sm:p-5'
+                      >
+                        {/* Full-Height Photographic Visual */}
+                        <img
+                          src={card.image}
+                          alt={card.title}
+                          className='absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700'
+                          loading='lazy'
+                        />
+                        {/* Contrast Gradient Overlay */}
+                        <div className='absolute inset-0 bg-gradient-to-t from-blue-950/95 via-blue-950/50 to-black/25 pointer-events-none' />
+
+                        {/* Top Badge */}
+                        <div className='relative z-10 flex items-center justify-between'>
+                          <span className='px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 backdrop-blur-md text-blue-950 border border-white/60 shadow-xs'>
+                            {card.badge}
+                          </span>
+                        </div>
+
+                        {/* Bottom Details */}
+                        <div className='relative z-10 mt-auto pt-6'>
+                          <h4 className='font-INB text-sm sm:text-base text-white group-hover:text-orange-400 transition-colors'>
+                            {card.title}
+                          </h4>
+                          <p className='text-xs text-slate-200 mt-1 leading-snug line-clamp-2'>
+                            {card.highlight}
+                          </p>
+                          <div className='mt-3 flex items-center justify-between text-xs text-orange-400 font-bold pt-2 border-t border-white/20'>
+                            <span>Explore Suite</span>
+                            <ArrowRight size={13} className='group-hover:translate-x-1 transition-transform' />
+                          </div>
+                        </div>
+                      </div>
+                    ))}
               </div>
             </div>
           </section>
@@ -1014,24 +1377,31 @@ export default function ERPSolutions() {
 
               {/* TAB BUTTONS */}
               <div className='flex items-center justify-start lg:justify-center overflow-x-auto pb-3 gap-2 scrollbar-none mb-8'>
-                {erpSuites.map((suite) => {
-                  const Icon = suite.icon
-                  const isActive = activeTab === suite.id
-                  return (
-                    <button
-                      key={suite.id}
-                      onClick={() => setActiveTab(suite.id)}
-                      className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-INB text-xs sm:text-sm whitespace-nowrap transition-all cursor-pointer ${
-                        isActive
-                          ? 'bg-blue-950 text-white shadow-md ring-2 ring-orange-400'
-                          : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
-                      }`}
-                    >
-                      <Icon size={16} className={isActive ? 'text-orange-400' : 'text-slate-500'} />
-                      <span>{suite.shortTitle}</span>
-                    </button>
-                  )
-                })}
+                {platformsLoading
+                  ? Array.from({ length: 4 }).map((_, idx) => (
+                      <div
+                        key={idx}
+                        className='h-10 w-40 rounded-xl bg-slate-200 animate-pulse flex-shrink-0'
+                      />
+                    ))
+                  : erpSuites.map((suite) => {
+                      const Icon = suite.icon
+                      const isActive = activeTab === suite.id
+                      return (
+                        <button
+                          key={suite.apiId || suite.id}
+                          onClick={() => setActiveTab(suite.id)}
+                          className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-INB text-xs sm:text-sm whitespace-nowrap transition-all cursor-pointer ${
+                            isActive
+                              ? 'bg-blue-950 text-white shadow-md ring-2 ring-orange-400'
+                              : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
+                          }`}
+                        >
+                          <Icon size={16} className={isActive ? 'text-orange-400' : 'text-slate-500'} />
+                          <span>{suite.shortTitle}</span>
+                        </button>
+                      )
+                    })}
               </div>
 
               {/* ACTIVE SUITE DISPLAY CARD (LIGHT THEME) */}
@@ -1194,15 +1564,9 @@ export default function ERPSolutions() {
                       1. Business Sector
                     </label>
                     <div className='space-y-2'>
-                      {[
-                        { id: 'real-estate', name: 'Real Estate & Properties (REMS)' },
-                        { id: 'education', name: 'Education Management ERP (School & College)' },
-                        { id: 'inventory', name: 'Inventory & Warehouse (WMS)' },
-                        { id: 'crm', name: 'Enterprise Sales CRM' },
-                        { id: 'hr', name: 'HRMS & Biometric Payroll' }
-                      ].map((s) => (
+                      {erpSuites.map((s) => (
                         <button
-                          key={s.id}
+                          key={s.apiId || s.id}
                           onClick={() => setCfgSector(s.id)}
                           className={`w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center justify-between ${
                             cfgSector === s.id
@@ -1210,7 +1574,7 @@ export default function ERPSolutions() {
                               : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
                           }`}
                         >
-                          <span>{s.name}</span>
+                          <span>{s.shortTitle}</span>
                           {cfgSector === s.id && <Check size={14} />}
                         </button>
                       ))}
@@ -1223,28 +1587,30 @@ export default function ERPSolutions() {
                       2. Active Staff / Operators
                     </label>
                     <div className='space-y-2'>
-                      {[
-                        { id: '1-15', label: '1 to 15 Users', desc: 'Single location branch' },
-                        { id: '16-50', label: '16 to 50 Users', desc: 'Growing multi-counter enterprise' },
-                        { id: '51-200', label: '51 to 200 Users', desc: 'Large campus / multi-branch' },
-                        { id: '200+', label: '200+ Enterprise', desc: 'Multi-entity corporate network' }
-                      ].map((u) => (
-                        <button
-                          key={u.id}
-                          onClick={() => setCfgUsers(u.id)}
-                          className={`w-full text-left p-3 rounded-lg text-xs transition cursor-pointer ${
-                            cfgUsers === u.id
-                              ? 'bg-orange-500 text-white font-bold shadow-xs'
-                              : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
-                          }`}
-                        >
-                          <div className='flex items-center justify-between font-bold'>
-                            <span>{u.label}</span>
-                            {cfgUsers === u.id && <Check size={14} />}
-                          </div>
-                          <div className={cfgUsers === u.id ? 'text-white/80' : 'text-slate-400'}>{u.desc}</div>
-                        </button>
-                      ))}
+                      {staffSizesLoading
+                        ? Array.from({ length: 4 }).map((_, idx) => (
+                            <div
+                              key={idx}
+                              className='h-14 rounded-lg bg-slate-200 animate-pulse'
+                            />
+                          ))
+                        : staffSizeOptions.map((u) => (
+                            <button
+                              key={u.id}
+                              onClick={() => setCfgUsers(u.id)}
+                              className={`w-full text-left p-3 rounded-lg text-xs transition cursor-pointer ${
+                                cfgUsers === u.id
+                                  ? 'bg-orange-500 text-white font-bold shadow-xs'
+                                  : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
+                              }`}
+                            >
+                              <div className='flex items-center justify-between font-bold'>
+                                <span>{u.label}</span>
+                                {cfgUsers === u.id && <Check size={14} />}
+                              </div>
+                              <div className={cfgUsers === u.id ? 'text-white/80' : 'text-slate-400'}>{u.desc}</div>
+                            </button>
+                          ))}
                     </div>
                   </div>
 
@@ -1254,46 +1620,39 @@ export default function ERPSolutions() {
                       3. Preferred Hosting
                     </label>
                     <div className='space-y-3'>
-                      <button
-                        onClick={() => setCfgDeployment('cloud')}
-                        className={`w-full text-left p-3.5 rounded-xl text-xs transition cursor-pointer ${
-                          cfgDeployment === 'cloud'
-                            ? 'bg-orange-500 text-white font-bold shadow-xs'
-                            : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
-                        }`}
-                      >
-                        <div className='font-bold flex items-center justify-between'>
-                          <span>Managed Cloud (99.9% SLA)</span>
-                          {cfgDeployment === 'cloud' && <Check size={14} className='text-white' />}
-                        </div>
-                        <p className={`text-[11px] mt-1 ${cfgDeployment === 'cloud' ? 'text-white/80' : 'text-slate-500'}`}>
-                          Automated daily backups, SSL encryption, zero local hardware maintenance.
-                        </p>
-                      </button>
-
-                      <button
-                        onClick={() => setCfgDeployment('onprem')}
-                        className={`w-full text-left p-3.5 rounded-xl text-xs transition cursor-pointer ${
-                          cfgDeployment === 'onprem'
-                            ? 'bg-orange-500 text-white font-bold shadow-xs'
-                            : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
-                        }`}
-                      >
-                        <div className='font-bold flex items-center justify-between'>
-                          <span>On-Premises Local Server</span>
-                          {cfgDeployment === 'onprem' && <Check size={14} className='text-white' />}
-                        </div>
-                        <p className={`text-[11px] mt-1 ${cfgDeployment === 'onprem' ? 'text-white/80' : 'text-slate-500'}`}>
-                          Installed on your local office server for private air-gapped data retention.
-                        </p>
-                      </button>
+                      {hostingLoading
+                        ? Array.from({ length: 2 }).map((_, idx) => (
+                            <div
+                              key={idx}
+                              className='h-20 rounded-xl bg-slate-200 animate-pulse'
+                            />
+                          ))
+                        : hostingOptionItems.map((h) => (
+                            <button
+                              key={h.id}
+                              onClick={() => setCfgDeployment(h.id)}
+                              className={`w-full text-left p-3.5 rounded-xl text-xs transition cursor-pointer ${
+                                cfgDeployment === h.id
+                                  ? 'bg-orange-500 text-white font-bold shadow-xs'
+                                  : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
+                              }`}
+                            >
+                              <div className='font-bold flex items-center justify-between'>
+                                <span>{h.label}</span>
+                                {cfgDeployment === h.id && <Check size={14} className='text-white' />}
+                              </div>
+                              <p className={`text-[11px] mt-1 ${cfgDeployment === h.id ? 'text-white/80' : 'text-slate-500'}`}>
+                                {h.desc}
+                              </p>
+                            </button>
+                          ))}
                     </div>
                   </div>
                 </div>
 
                 {/* Estimate Summary & Direct Link to Client Register */}
                 <div className='pt-6 flex flex-col lg:flex-row items-center justify-between gap-6'>
-                  <div className='space-y-1 text-center lg:text-left'>
+                  <div className='space-y-1.5 text-center lg:text-left'>
                     <div className='text-xs uppercase tracking-wider text-orange-600 font-bold'>
                       Selected Architecture Plan
                     </div>
@@ -1304,6 +1663,30 @@ export default function ERPSolutions() {
                       <span>⏱ Est. Go-Live: <strong>{configuratorInfo.timeline}</strong></span>
                       <span>🌐 Hosting: <strong>{configuratorInfo.hostingType}</strong></span>
                     </div>
+
+                    {(priceLoading || formattedEstimatedPrice) && (
+                      <div className='pt-1.5 flex items-center justify-center lg:justify-start'>
+                        {priceLoading ? (
+                          <div className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-500 animate-pulse'>
+                            <span>Calculating estimated price...</span>
+                          </div>
+                        ) : (
+                          <div className='inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-orange-200 shadow-2xs'>
+                            <span className='text-[11px] font-bold uppercase tracking-wider text-slate-500'>
+                              Estimated Price:
+                            </span>
+                            <span className='text-base sm:text-lg font-INB text-orange-600'>
+                              {formattedEstimatedPrice}
+                            </span>
+                            {estimatedPrice?.billingCycle && (
+                              <span className='text-[11px] font-medium text-slate-500'>
+                                / {estimatedPrice.billingCycle}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
 
                   <a
@@ -1613,16 +1996,16 @@ export default function ERPSolutions() {
 
                         <div className='grid sm:grid-cols-2 gap-3'>
                           <select
-                            name='sector'
-                            value={inquiryData.sector}
+                            name='erpPlatformId'
+                            value={inquiryData.erpPlatformId}
                             onChange={handleInquiryChange}
                             className='w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-xs focus:outline-none focus:border-orange-500'
                           >
-                            <option value='Real Estate ERP (REMS)'>Real Estate ERP (REMS)</option>
-                            <option value='Education Management ERP (School & College)'>Education Management ERP (School & College)</option>
-                            <option value='Inventory & Warehouse ERP (WMS)'>Inventory & Warehouse ERP (WMS)</option>
-                            <option value='Enterprise Sales CRM'>Enterprise Sales CRM</option>
-                            <option value='HRMS & Biometric Payroll ERP'>HRMS & Biometric Payroll ERP</option>
+                            {erpSuites.map((s) => (
+                              <option key={s.apiId || s.id} value={String(s.apiId || s.id)}>
+                                {s.shortTitle}
+                              </option>
+                            ))}
                           </select>
                           <input
                             type='text'

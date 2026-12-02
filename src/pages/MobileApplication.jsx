@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useState, useRef, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link, useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet'
@@ -34,7 +34,7 @@ import AuthFloatingButtons from '../components/AuthFloatingButtons'
 import { Example } from '../components/Corn'
 import ScrollButtons from '../components/TopBottomButtons'
 import SocialLinks from '../components/SocialLinks'
-import { baseURl } from '../../baseURL'
+import { piplApiBase } from '../../baseURL'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -48,18 +48,84 @@ export default function MobileApplication() {
   const [formSubmitting, setFormSubmitting] = useState(false)
   const [formSubmitted, setFormSubmitted] = useState(false)
   const [formError, setFormError] = useState('')
+  const [isConfirmed, setIsConfirmed] = useState(false)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     organization: '',
-    appCategory: 'React Native Universal App (iOS & Android)',
+    productionTechnologyId: '',
     timeline: 'Within 4-8 Weeks',
     message: ''
   })
 
   // FAQ Accordion State
   const [openFaq, setOpenFaq] = useState(0)
+
+  // Production Technologies API State
+  const [apiTechnologies, setApiTechnologies] = useState([])
+  const [technologiesLoading, setTechnologiesLoading] = useState(true)
+  const [categoryOptions, setCategoryOptions] = useState([])
+
+  const defaultCategoryOptions = useMemo(
+    () => [
+      { id: 'reactnative', title: 'React Native Universal App (iOS & Android)' },
+      { id: 'flutter', title: 'Flutter Cross-Platform App' },
+      { id: 'swift', title: 'Native Apple iOS App (Swift & SwiftUI)' },
+      { id: 'kotlin', title: 'Native Google Android App (Kotlin & Jetpack)' },
+      { id: 'dual', title: 'Dual Native Build (Swift iOS + Kotlin Android)' },
+      { id: 'erp', title: 'Enterprise Mobile ERP & Field Workforce Solution' }
+    ],
+    []
+  )
+
+  useEffect(() => {
+    let isMounted = true
+    const fetchTechnologies = async () => {
+      try {
+        const response = await fetch(`${piplApiBase}/production-technologies/`)
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        const data = await response.json()
+        if (isMounted && Array.isArray(data)) {
+          const mobileTechs = data.filter(
+            (item) => item.applicationTarget && item.applicationTarget.toLowerCase() === 'mobile'
+          )
+          if (mobileTechs.length > 0) {
+            setApiTechnologies(mobileTechs)
+          }
+        }
+      } catch (err) {
+        console.error('Failed to fetch mobile production technologies:', err)
+      } finally {
+        if (isMounted) setTechnologiesLoading(false)
+      }
+    }
+
+    const fetchCategoryDropdown = async () => {
+      try {
+        const response = await fetch(
+          `${piplApiBase}/production-technologies/mobileDropDownList?type=Mobile`
+        )
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        const data = await response.json()
+        if (isMounted && Array.isArray(data) && data.length > 0) {
+          setCategoryOptions(data)
+          setFormData((prev) => ({
+            ...prev,
+            productionTechnologyId: String(data[0].id)
+          }))
+        }
+      } catch (err) {
+        console.error('Failed to fetch mobile category dropdown:', err)
+      }
+    }
+
+    fetchTechnologies()
+    fetchCategoryDropdown()
+    return () => {
+      isMounted = false
+    }
+  }, [])
 
   // GSAP Intro Splash
   useEffect(() => {
@@ -91,30 +157,42 @@ export default function MobileApplication() {
       setFormError('Please enter your full name, work email, and phone number.')
       return
     }
+    if (!isConfirmed) {
+      setFormError('Please confirm that your project details are accurate before submitting.')
+      return
+    }
     setFormSubmitting(true)
     setFormError('')
     try {
-      const response = await fetch(`${baseURl}/saveContactUs`, {
+      const parsedTechId = Number(formData.productionTechnologyId)
+      const payload = {
+        fullName: formData.name,
+        workEmail: formData.email,
+        contactNumber: formData.phone,
+        companyOrganization: formData.organization,
+        productionTechnologyId:
+          formData.productionTechnologyId !== '' && Number.isFinite(parsedTechId)
+            ? parsedTechId
+            : null,
+        targetHorizon: formData.timeline,
+        technicalOverview: formData.message
+      }
+
+      const response = await fetch(`${piplApiBase}/projectSpecification/save`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contact: {
-            name: formData.name,
-            email: formData.email,
-            mobileNo: formData.phone,
-            subject: `Mobile App Engineering Inquiry: ${formData.appCategory} (${formData.organization || 'Direct'})`,
-            message: `Organization: ${formData.organization}\nMobile Category: ${formData.appCategory}\nTarget Horizon: ${formData.timeline}\nScope Notes: ${formData.message}`
-          }
-        })
+        body: JSON.stringify(payload)
       })
       if (response.ok) {
         setFormSubmitted(true)
+        setIsConfirmed(false)
         setFormData({
           name: '',
           email: '',
           phone: '',
           organization: '',
-          appCategory: 'React Native Universal App (iOS & Android)',
+          productionTechnologyId:
+            categoryOptions.length > 0 ? String(categoryOptions[0].id) : '',
           timeline: 'Within 4-8 Weeks',
           message: ''
         })
@@ -129,8 +207,8 @@ export default function MobileApplication() {
     }
   }
 
-  // 4 Core Mobile Technology Pillars Data
-  const mobilePillars = [
+  // Default fallback 4 Core Mobile Technology Pillars Data
+  const defaultMobilePillars = useMemo(() => [
     {
       id: 'reactnative',
       title: 'React Native Universal Apps',
@@ -207,7 +285,68 @@ export default function MobileApplication() {
         { val: 'AES-256', label: 'Encrypted DB' }
       ]
     }
-  ]
+  ], [])
+
+  const resolveMobileIcon = (iconValue, title = '') => {
+    const iconStr = (iconValue || '').toLowerCase()
+    const titleStr = (title || '').toLowerCase()
+
+    if (iconStr.includes('apple') || iconStr.includes('ios')) return Apple
+    if (iconStr.includes('android') || iconStr.includes('play')) return Play
+    if (iconStr.includes('layers') || iconStr.includes('stack')) return Layers
+    if (iconStr.includes('lightning') || iconStr.includes('zap')) return Zap
+    if (iconStr.includes('cpu') || iconStr.includes('chip')) return Cpu
+    if (iconStr.includes('shield') || iconStr.includes('lock')) return ShieldCheck
+    if (iconStr.includes('phone') || iconStr.includes('mobile') || iconStr.includes('code')) return Smartphone
+
+    if (titleStr.includes('flutter') || titleStr.includes('dart')) return Layers
+    if (titleStr.includes('ios') || titleStr.includes('swift') || titleStr.includes('apple')) return Apple
+    if (titleStr.includes('android') || titleStr.includes('kotlin')) return Play
+    return Smartphone
+  }
+
+  const mobilePillars = useMemo(() => {
+    if (apiTechnologies.length === 0) return defaultMobilePillars
+
+    return apiTechnologies.map((item) => {
+      const titleLower = (item.title || '').toLowerCase()
+      const matchedDefault = defaultMobilePillars.find((d) => {
+        if (titleLower.includes('react native') && d.id === 'reactnative') return true
+        if (titleLower.includes('flutter') && d.id === 'flutter') return true
+        if ((titleLower.includes('ios') || titleLower.includes('swift')) && d.id === 'swift') return true
+        if ((titleLower.includes('android') || titleLower.includes('kotlin')) && d.id === 'kotlin') return true
+        return false
+      })
+
+      return {
+        id: item.id,
+        title: item.title || matchedDefault?.title || 'Mobile Technology Stack',
+        badge:
+          item.badge ||
+          matchedDefault?.badge ||
+          (item.applicationTarget ? `${item.applicationTarget} Stack` : 'Mobile Stack'),
+        icon: resolveMobileIcon(item.icon, item.title),
+        tagline:
+          Array.isArray(item.subModules) && item.subModules.length > 0
+            ? item.subModules.join(' • ')
+            : matchedDefault?.tagline || '',
+        desc: item.description || matchedDefault?.desc || '',
+        capabilities:
+          Array.isArray(item.features) && item.features.length > 0
+            ? item.features
+                .map((f) => (typeof f === 'string' ? f : f.description))
+                .filter(Boolean)
+            : matchedDefault?.capabilities || [],
+        metrics:
+          Array.isArray(item.metrics) && item.metrics.length > 0
+            ? item.metrics.map((m) => ({
+                val: m.value ?? m.val ?? '',
+                label: m.label ?? ''
+              }))
+            : matchedDefault?.metrics || []
+      }
+    })
+  }, [apiTechnologies, defaultMobilePillars])
 
   // Concise Executive Mobile FAQs
   const executiveFaqs = [
@@ -473,71 +612,100 @@ export default function MobileApplication() {
 
               {/* 4 Tech Pillars Cards Grid */}
               <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6'>
-                {mobilePillars.map((pillar) => {
-                  const Icon = pillar.icon
-                  return (
-                    <div
-                      key={pillar.id}
-                      className='p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 hover:border-orange-400 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden'
-                    >
-                      {/* Top Brand Orange Accent Bar */}
-                      <div className='absolute top-0 left-0 right-0 h-1.5 bg-orange-500'></div>
-
-                      <div>
-                        {/* Top Badge & Icon with Title Side-by-Side */}
-                        <div className='flex items-center justify-between gap-2 mb-3 pt-1'>
-                          <div className='flex items-center gap-3'>
-                            <div className='w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform'>
-                              <Icon size={22} />
-                            </div>
-                            <h3 className='font-INB text-base sm:text-lg text-[#182b67] leading-snug'>
-                              {pillar.title}
-                            </h3>
-                          </div>
-                          <span className='px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-orange-50 border border-orange-200 text-orange-700 font-mono flex-shrink-0'>
-                            {pillar.badge}
-                          </span>
-                        </div>
-
-                        <p className='text-orange-600/90 text-xs font-semibold mb-3'>
-                          {pillar.tagline}
-                        </p>
-
-                        <p className='text-slate-600 text-xs sm:text-sm leading-relaxed mb-4'>
-                          {pillar.desc}
-                        </p>
-
-                        {/* Concrete Deliverables */}
-                        <div className='space-y-2 mb-4'>
-                          {pillar.capabilities.map((cap, i) => (
-                            <div key={i} className='flex items-start gap-2 text-xs text-slate-700'>
-                              <CheckCircle size={14} className='text-emerald-600 flex-shrink-0 mt-0.5' />
-                              <span className='leading-tight'>{cap}</span>
-                            </div>
-                          ))}
-                        </div>
-
-                        {/* 3 Metric Pills */}
-                        <div className='grid grid-cols-3 gap-1.5 py-3 border-y border-slate-200 text-center mb-5'>
-                          {pillar.metrics.map((m, idx) => (
-                            <div key={idx} className='p-2 rounded-xl bg-slate-50 border border-slate-200'>
-                              <div className='font-INB text-xs text-[#182b67]'>{m.val}</div>
-                              <div className='text-[9px] text-slate-500 leading-tight mt-0.5'>{m.label}</div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      <a
-                        href='#project-consultation'
-                        className='w-full py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-INB text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-orange-500/20'
+                {technologiesLoading
+                  ? Array.from({ length: 4 }).map((_, idx) => (
+                      <div
+                        key={idx}
+                        className='p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-sm animate-pulse flex flex-col justify-between min-h-[420px]'
                       >
-                        <span>Build with {pillar.badge}</span>
-                        <ArrowRight size={13} className='text-white/80' />
-                      </a>
-                    </div>
-                  )
-                })}
+                        <div>
+                          <div className='flex items-center justify-between gap-2 mb-4'>
+                            <div className='flex items-center gap-3'>
+                              <div className='w-11 h-11 rounded-xl bg-slate-200' />
+                              <div className='h-5 w-32 rounded bg-slate-200' />
+                            </div>
+                            <div className='h-5 w-20 rounded-full bg-slate-200' />
+                          </div>
+                          <div className='h-3 w-3/4 rounded bg-slate-200 mb-4' />
+                          <div className='space-y-2 mb-5'>
+                            <div className='h-3 w-full rounded bg-slate-200' />
+                            <div className='h-3 w-5/6 rounded bg-slate-200' />
+                          </div>
+                          <div className='space-y-2.5 mb-5'>
+                            <div className='h-3 w-full rounded bg-slate-100' />
+                            <div className='h-3 w-11/12 rounded bg-slate-100' />
+                            <div className='h-3 w-10/12 rounded bg-slate-100' />
+                            <div className='h-3 w-9/12 rounded bg-slate-100' />
+                          </div>
+                        </div>
+                        <div className='h-10 w-full rounded-xl bg-slate-200' />
+                      </div>
+                    ))
+                  : mobilePillars.map((pillar) => {
+                      const Icon = pillar.icon
+                      return (
+                        <div
+                          key={pillar.id}
+                          className='p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 hover:border-orange-400 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden'
+                        >
+                          {/* Top Brand Orange Accent Bar */}
+                          <div className='absolute top-0 left-0 right-0 h-1.5 bg-orange-500'></div>
+
+                          <div>
+                            {/* Top Badge & Icon with Title Side-by-Side */}
+                            <div className='flex items-center justify-between gap-2 mb-3 pt-1'>
+                              <div className='flex items-center gap-3'>
+                                <div className='w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform'>
+                                  <Icon size={22} />
+                                </div>
+                                <h3 className='font-INB text-base sm:text-lg text-[#182b67] leading-snug'>
+                                  {pillar.title}
+                                </h3>
+                              </div>
+                              <span className='px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-orange-50 border border-orange-200 text-orange-700 font-mono flex-shrink-0'>
+                                {pillar.badge}
+                              </span>
+                            </div>
+
+                            <p className='text-orange-600/90 text-xs font-semibold mb-3'>
+                              {pillar.tagline}
+                            </p>
+
+                            <p className='text-slate-600 text-xs sm:text-sm leading-relaxed mb-4'>
+                              {pillar.desc}
+                            </p>
+
+                            {/* Concrete Deliverables */}
+                            <div className='space-y-2 mb-4'>
+                              {pillar.capabilities.map((cap, i) => (
+                                <div key={i} className='flex items-start gap-2 text-xs text-slate-700'>
+                                  <CheckCircle size={14} className='text-emerald-600 flex-shrink-0 mt-0.5' />
+                                  <span className='leading-tight'>{cap}</span>
+                                </div>
+                              ))}
+                            </div>
+
+                            {/* 3 Metric Pills */}
+                            <div className='grid grid-cols-3 gap-1.5 py-3 border-y border-slate-200 text-center mb-5'>
+                              {pillar.metrics.map((m, idx) => (
+                                <div key={idx} className='p-2 rounded-xl bg-slate-50 border border-slate-200'>
+                                  <div className='font-INB text-xs text-[#182b67]'>{m.val}</div>
+                                  <div className='text-[9px] text-slate-500 leading-tight mt-0.5'>{m.label}</div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <a
+                            href='#project-consultation'
+                            className='w-full py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-INB text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-orange-500/20'
+                          >
+                            <span>Build with {pillar.badge}</span>
+                            <ArrowRight size={13} className='text-white/80' />
+                          </a>
+                        </div>
+                      )
+                    })}
               </div>
             </div>
           </section>
@@ -730,17 +898,19 @@ export default function MobileApplication() {
                               Mobile Architecture Category
                             </label>
                             <select
-                              name='appCategory'
-                              value={formData.appCategory}
+                              name='productionTechnologyId'
+                              value={formData.productionTechnologyId}
                               onChange={handleFormChange}
                               className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 text-sm outline-none transition bg-white'
                             >
-                              <option>React Native Universal App (iOS & Android)</option>
-                              <option>Flutter Cross-Platform App</option>
-                              <option>Native Apple iOS App (Swift & SwiftUI)</option>
-                              <option>Native Google Android App (Kotlin & Jetpack)</option>
-                              <option>Dual Native Build (Swift iOS + Kotlin Android)</option>
-                              <option>Enterprise Mobile ERP & Field Workforce Solution</option>
+                              {(categoryOptions.length > 0
+                                ? categoryOptions
+                                : defaultCategoryOptions
+                              ).map((opt) => (
+                                <option key={opt.id} value={opt.id}>
+                                  {opt.title}
+                                </option>
+                              ))}
                             </select>
                           </div>
                           <div>
@@ -775,10 +945,26 @@ export default function MobileApplication() {
                           ></textarea>
                         </div>
 
+                        <label className='flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-orange-300 transition cursor-pointer select-none'>
+                          <input
+                            type='checkbox'
+                            checked={isConfirmed}
+                            onChange={(e) => {
+                              setIsConfirmed(e.target.checked)
+                              if (e.target.checked && formError) setFormError('')
+                            }}
+                            required
+                            className='mt-0.5 w-4 h-4 rounded border-slate-300 text-orange-500 accent-orange-500 focus:ring-orange-500 cursor-pointer flex-shrink-0'
+                          />
+                          <span className='text-xs text-slate-600 leading-relaxed'>
+                            I confirm that the project details provided above are accurate and consent to Pisoft Informatics contacting me regarding this technical consultation.
+                          </span>
+                        </label>
+
                         <button
                           type='submit'
-                          disabled={formSubmitting}
-                          className='w-full py-3.5 px-6 rounded-xl bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-md shadow-orange-500/25 transition cursor-pointer flex items-center justify-center gap-2'
+                          disabled={formSubmitting || !isConfirmed}
+                          className='w-full py-3.5 px-6 rounded-xl bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 disabled:cursor-not-allowed text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-md shadow-orange-500/25 transition cursor-pointer flex items-center justify-center gap-2'
                         >
                           {formSubmitting ? (
                             <span>Submitting Mobile Scope...</span>

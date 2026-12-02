@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react'
+import React, { useEffect, useState, useRef, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link, useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet'
@@ -34,7 +34,7 @@ import AuthFloatingButtons from '../components/AuthFloatingButtons'
 import { Example } from '../components/Corn'
 import ScrollButtons from '../components/TopBottomButtons'
 import SocialLinks from '../components/SocialLinks'
-import { baseURl } from '../../baseURL'
+import { piplApiBase } from '../../baseURL'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -48,18 +48,84 @@ export default function WebApplication() {
   const [formSubmitting, setFormSubmitting] = useState(false)
   const [formSubmitted, setFormSubmitted] = useState(false)
   const [formError, setFormError] = useState('')
+  const [isConfirmed, setIsConfirmed] = useState(false)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     phone: '',
     organization: '',
-    appCategory: 'Full MERN Stack Web Platform (MongoDB, Express, React, Node)',
+    productionTechnologyId: '',
     timeline: 'Within 4-8 Weeks',
     message: ''
   })
 
   // FAQ Accordion State
   const [openFaq, setOpenFaq] = useState(0)
+
+  // Production Technologies API State
+  const [apiTechnologies, setApiTechnologies] = useState([])
+  const [technologiesLoading, setTechnologiesLoading] = useState(true)
+  const [categoryOptions, setCategoryOptions] = useState([])
+
+  const defaultCategoryOptions = useMemo(
+    () => [
+      { id: 'mern', title: 'Full MERN Stack Web Platform (MongoDB, Express, React, Node)' },
+      { id: 'java', title: 'Java & Spring Boot Enterprise Microservices' },
+      { id: 'python', title: 'Python Web System (Django / FastAPI / Flask)' },
+      { id: 'nextjs', title: 'Enterprise Web Portal & Next.js Headless CMS' },
+      { id: 'saas', title: 'Custom SaaS & Multi-Tenant Cloud Platform' },
+      { id: 'ecommerce', title: 'Headless E-Commerce & Marketplace Architecture' }
+    ],
+    []
+  )
+
+  useEffect(() => {
+    let isMounted = true
+    const fetchTechnologies = async () => {
+      try {
+        const response = await fetch(`${piplApiBase}/production-technologies/`)
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        const data = await response.json()
+        if (isMounted && Array.isArray(data)) {
+          const webTechs = data.filter(
+            (item) => !item.applicationTarget || item.applicationTarget.toLowerCase() === 'web'
+          )
+          if (webTechs.length > 0) {
+            setApiTechnologies(webTechs)
+          }
+        }
+      } catch (err) {
+        console.error('Failed to fetch production technologies:', err)
+      } finally {
+        if (isMounted) setTechnologiesLoading(false)
+      }
+    }
+
+    const fetchCategoryDropdown = async () => {
+      try {
+        const response = await fetch(
+          `${piplApiBase}/production-technologies/mobileDropDownList?type=Web`
+        )
+        if (!response.ok) throw new Error(`HTTP ${response.status}`)
+        const data = await response.json()
+        if (isMounted && Array.isArray(data) && data.length > 0) {
+          setCategoryOptions(data)
+          setFormData((prev) => ({
+            ...prev,
+            productionTechnologyId: String(data[0].id)
+          }))
+        }
+      } catch (err) {
+        console.error('Failed to fetch web category dropdown:', err)
+      }
+    }
+
+    fetchTechnologies()
+    fetchCategoryDropdown()
+    return () => {
+      isMounted = false
+    }
+  }, [])
 
   // GSAP Intro Splash
   useEffect(() => {
@@ -91,30 +157,42 @@ export default function WebApplication() {
       setFormError('Please enter your full name, work email, and phone number.')
       return
     }
+    if (!isConfirmed) {
+      setFormError('Please confirm that your project details are accurate before submitting.')
+      return
+    }
     setFormSubmitting(true)
     setFormError('')
     try {
-      const response = await fetch(`${baseURl}/saveContactUs`, {
+      const parsedTechId = Number(formData.productionTechnologyId)
+      const payload = {
+        fullName: formData.name,
+        workEmail: formData.email,
+        contactNumber: formData.phone,
+        companyOrganization: formData.organization,
+        productionTechnologyId:
+          formData.productionTechnologyId !== '' && Number.isFinite(parsedTechId)
+            ? parsedTechId
+            : null,
+        targetHorizon: formData.timeline,
+        technicalOverview: formData.message
+      }
+
+      const response = await fetch(`${piplApiBase}/projectSpecification/save`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contact: {
-            name: formData.name,
-            email: formData.email,
-            mobileNo: formData.phone,
-            subject: `Web Engineering Inquiry: ${formData.appCategory} (${formData.organization || 'Direct'})`,
-            message: `Organization: ${formData.organization}\nApplication Category: ${formData.appCategory}\nTarget Horizon: ${formData.timeline}\nScope Notes: ${formData.message}`
-          }
-        })
+        body: JSON.stringify(payload)
       })
       if (response.ok) {
         setFormSubmitted(true)
+        setIsConfirmed(false)
         setFormData({
           name: '',
           email: '',
           phone: '',
           organization: '',
-          appCategory: 'Full MERN Stack Web Platform (MongoDB, Express, React, Node)',
+          productionTechnologyId:
+            categoryOptions.length > 0 ? String(categoryOptions[0].id) : '',
           timeline: 'Within 4-8 Weeks',
           message: ''
         })
@@ -129,8 +207,8 @@ export default function WebApplication() {
     }
   }
 
-  // 4 Core Technology Pillars Data (Strictly Web & Website Engineering)
-  const techPillars = [
+  // Default fallback 4 Core Technology Pillars Data (Strictly Web & Website Engineering)
+  const defaultTechPillars = useMemo(() => [
     {
       id: 'mern',
       title: 'MERN Full-Stack Development',
@@ -207,7 +285,69 @@ export default function WebApplication() {
         { val: 'AI Ready', label: 'ML Hooks' }
       ]
     }
-  ]
+  ], [])
+
+  const resolveTechnologyIcon = (iconValue, title = '') => {
+    const iconStr = (iconValue || '').toLowerCase()
+    const titleStr = (title || '').toLowerCase()
+
+    if (iconStr.includes('globe') || iconStr.includes('world')) return Globe
+    if (iconStr.includes('server') || iconStr.includes('hdd') || iconStr.includes('database')) return Server
+    if (iconStr.includes('lightning') || iconStr.includes('zap')) return Zap
+    if (iconStr.includes('layers') || iconStr.includes('stack')) return Layers
+    if (iconStr.includes('cpu') || iconStr.includes('chip')) return Cpu
+    if (iconStr.includes('display') || iconStr.includes('monitor') || iconStr.includes('laptop')) return Monitor
+    if (iconStr.includes('shield') || iconStr.includes('lock')) return ShieldCheck
+    if (iconStr.includes('code') || iconStr.includes('braces')) return Code2
+
+    if (titleStr.includes('next') || titleStr.includes('portal') || titleStr.includes('saas')) return Globe
+    if (titleStr.includes('java') || titleStr.includes('spring')) return Server
+    if (titleStr.includes('python') || titleStr.includes('django') || titleStr.includes('fastapi')) return Zap
+    return Code2
+  }
+
+  const techPillars = useMemo(() => {
+    if (apiTechnologies.length === 0) return defaultTechPillars
+
+    return apiTechnologies.map((item) => {
+      const titleLower = (item.title || '').toLowerCase()
+      const matchedDefault = defaultTechPillars.find((d) => {
+        if (titleLower.includes('mern') && d.id === 'mern') return true
+        if ((titleLower.includes('next') || titleLower.includes('portal')) && d.id === 'webportals') return true
+        if ((titleLower.includes('java') || titleLower.includes('spring')) && d.id === 'springboot') return true
+        if ((titleLower.includes('python') || titleLower.includes('django') || titleLower.includes('fastapi')) && d.id === 'python') return true
+        return false
+      })
+
+      return {
+        id: item.id,
+        title: item.title || matchedDefault?.title || 'Web Technology Stack',
+        badge:
+          item.badge ||
+          matchedDefault?.badge ||
+          (item.applicationTarget ? `${item.applicationTarget} Stack` : 'Core Stack'),
+        icon: resolveTechnologyIcon(item.icon, item.title),
+        tagline:
+          Array.isArray(item.subModules) && item.subModules.length > 0
+            ? item.subModules.join(' • ')
+            : matchedDefault?.tagline || '',
+        desc: item.description || matchedDefault?.desc || '',
+        capabilities:
+          Array.isArray(item.features) && item.features.length > 0
+            ? item.features
+                .map((f) => (typeof f === 'string' ? f : f.description))
+                .filter(Boolean)
+            : matchedDefault?.capabilities || [],
+        metrics:
+          Array.isArray(item.metrics) && item.metrics.length > 0
+            ? item.metrics.map((m) => ({
+                val: m.value ?? m.val ?? '',
+                label: m.label ?? ''
+              }))
+            : matchedDefault?.metrics || []
+      }
+    })
+  }, [apiTechnologies, defaultTechPillars])
 
   // Concise Executive FAQs
   const executiveFaqs = [
@@ -474,71 +614,100 @@ export default function WebApplication() {
 
               {/* 4 Tech Pillars Cards Grid */}
               <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6'>
-                {techPillars.map((pillar) => {
-                  const Icon = pillar.icon
-                  return (
-                    <div
-                      key={pillar.id}
-                      className='p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 hover:border-orange-400 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden'
-                    >
-                      {/* Top Brand Orange Accent Bar */}
-                      <div className='absolute top-0 left-0 right-0 h-1.5 bg-orange-500'></div>
-
-                      <div>
-                        {/* Top Badge & Icon with Title Side-by-Side */}
-                        <div className='flex items-center justify-between gap-2 mb-3 pt-1'>
-                          <div className='flex items-center gap-3'>
-                            <div className='w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform'>
-                              <Icon size={22} />
-                            </div>
-                            <h3 className='font-INB text-base sm:text-lg text-[#182b67] leading-snug'>
-                              {pillar.title}
-                            </h3>
-                          </div>
-                          <span className='px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-orange-50 border border-orange-200 text-orange-700 font-mono flex-shrink-0'>
-                            {pillar.badge}
-                          </span>
-                        </div>
-
-                        <p className='text-orange-600/90 text-xs font-semibold mb-3'>
-                          {pillar.tagline}
-                        </p>
-
-                        <p className='text-slate-600 text-xs sm:text-sm leading-relaxed mb-4'>
-                          {pillar.desc}
-                        </p>
-
-                        {/* Concrete Deliverables */}
-                        <div className='space-y-2 mb-4'>
-                          {pillar.capabilities.map((cap, i) => (
-                            <div key={i} className='flex items-start gap-2 text-xs text-slate-700'>
-                              <CheckCircle size={14} className='text-emerald-600 flex-shrink-0 mt-0.5' />
-                              <span className='leading-tight'>{cap}</span>
-                            </div>
-                          ))}
-                        </div>
-
-                        {/* 3 Metric Pills */}
-                        <div className='grid grid-cols-3 gap-1.5 py-3 border-y border-slate-200 text-center mb-5'>
-                          {pillar.metrics.map((m, idx) => (
-                            <div key={idx} className='p-2 rounded-xl bg-slate-50 border border-slate-200'>
-                              <div className='font-INB text-xs text-[#182b67]'>{m.val}</div>
-                              <div className='text-[9px] text-slate-500 leading-tight mt-0.5'>{m.label}</div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      <a
-                        href='#project-consultation'
-                        className='w-full py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-INB text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-orange-500/20'
+                {technologiesLoading
+                  ? Array.from({ length: 4 }).map((_, idx) => (
+                      <div
+                        key={idx}
+                        className='p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-sm animate-pulse flex flex-col justify-between min-h-[420px]'
                       >
-                        <span>Build with {pillar.badge}</span>
-                        <ArrowRight size={13} className='text-white/80' />
-                      </a>
-                    </div>
-                  )
-                })}
+                        <div>
+                          <div className='flex items-center justify-between gap-2 mb-4'>
+                            <div className='flex items-center gap-3'>
+                              <div className='w-11 h-11 rounded-xl bg-slate-200' />
+                              <div className='h-5 w-32 rounded bg-slate-200' />
+                            </div>
+                            <div className='h-5 w-20 rounded-full bg-slate-200' />
+                          </div>
+                          <div className='h-3 w-3/4 rounded bg-slate-200 mb-4' />
+                          <div className='space-y-2 mb-5'>
+                            <div className='h-3 w-full rounded bg-slate-200' />
+                            <div className='h-3 w-5/6 rounded bg-slate-200' />
+                          </div>
+                          <div className='space-y-2.5 mb-5'>
+                            <div className='h-3 w-full rounded bg-slate-100' />
+                            <div className='h-3 w-11/12 rounded bg-slate-100' />
+                            <div className='h-3 w-10/12 rounded bg-slate-100' />
+                            <div className='h-3 w-9/12 rounded bg-slate-100' />
+                          </div>
+                        </div>
+                        <div className='h-10 w-full rounded-xl bg-slate-200' />
+                      </div>
+                    ))
+                  : techPillars.map((pillar) => {
+                      const Icon = pillar.icon
+                      return (
+                        <div
+                          key={pillar.id}
+                          className='p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 hover:border-orange-400 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden'
+                        >
+                          {/* Top Brand Orange Accent Bar */}
+                          <div className='absolute top-0 left-0 right-0 h-1.5 bg-orange-500'></div>
+
+                          <div>
+                            {/* Top Badge & Icon with Title Side-by-Side */}
+                            <div className='flex items-center justify-between gap-2 mb-3 pt-1'>
+                              <div className='flex items-center gap-3'>
+                                <div className='w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform'>
+                                  <Icon size={22} />
+                                </div>
+                                <h3 className='font-INB text-base sm:text-lg text-[#182b67] leading-snug'>
+                                  {pillar.title}
+                                </h3>
+                              </div>
+                              <span className='px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-orange-50 border border-orange-200 text-orange-700 font-mono flex-shrink-0'>
+                                {pillar.badge}
+                              </span>
+                            </div>
+
+                            <p className='text-orange-600/90 text-xs font-semibold mb-3'>
+                              {pillar.tagline}
+                            </p>
+
+                            <p className='text-slate-600 text-xs sm:text-sm leading-relaxed mb-4'>
+                              {pillar.desc}
+                            </p>
+
+                            {/* Concrete Deliverables */}
+                            <div className='space-y-2 mb-4'>
+                              {pillar.capabilities.map((cap, i) => (
+                                <div key={i} className='flex items-start gap-2 text-xs text-slate-700'>
+                                  <CheckCircle size={14} className='text-emerald-600 flex-shrink-0 mt-0.5' />
+                                  <span className='leading-tight'>{cap}</span>
+                                </div>
+                              ))}
+                            </div>
+
+                            {/* 3 Metric Pills */}
+                            <div className='grid grid-cols-3 gap-1.5 py-3 border-y border-slate-200 text-center mb-5'>
+                              {pillar.metrics.map((m, idx) => (
+                                <div key={idx} className='p-2 rounded-xl bg-slate-50 border border-slate-200'>
+                                  <div className='font-INB text-xs text-[#182b67]'>{m.val}</div>
+                                  <div className='text-[9px] text-slate-500 leading-tight mt-0.5'>{m.label}</div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          <a
+                            href='#project-consultation'
+                            className='w-full py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-INB text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-orange-500/20'
+                          >
+                            <span>Build with {pillar.badge}</span>
+                            <ArrowRight size={13} className='text-white/80' />
+                          </a>
+                        </div>
+                      )
+                    })}
               </div>
             </div>
           </section>
@@ -731,17 +900,19 @@ export default function WebApplication() {
                               Web Project Category
                             </label>
                             <select
-                              name='appCategory'
-                              value={formData.appCategory}
+                              name='productionTechnologyId'
+                              value={formData.productionTechnologyId}
                               onChange={handleFormChange}
                               className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 text-sm outline-none transition bg-white'
                             >
-                              <option>Full MERN Stack Web Platform (MongoDB, Express, React, Node)</option>
-                              <option>Java & Spring Boot Enterprise Microservices</option>
-                              <option>Python Web System (Django / FastAPI / Flask)</option>
-                              <option>Enterprise Web Portal & Next.js Headless CMS</option>
-                              <option>Custom SaaS & Multi-Tenant Cloud Platform</option>
-                              <option>Headless E-Commerce & Marketplace Architecture</option>
+                              {(categoryOptions.length > 0
+                                ? categoryOptions
+                                : defaultCategoryOptions
+                              ).map((opt) => (
+                                <option key={opt.id} value={opt.id}>
+                                  {opt.title}
+                                </option>
+                              ))}
                             </select>
                           </div>
                           <div>
@@ -776,10 +947,26 @@ export default function WebApplication() {
                           ></textarea>
                         </div>
 
+                        <label className='flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-orange-300 transition cursor-pointer select-none'>
+                          <input
+                            type='checkbox'
+                            checked={isConfirmed}
+                            onChange={(e) => {
+                              setIsConfirmed(e.target.checked)
+                              if (e.target.checked && formError) setFormError('')
+                            }}
+                            required
+                            className='mt-0.5 w-4 h-4 rounded border-slate-300 text-orange-500 accent-orange-500 focus:ring-orange-500 cursor-pointer flex-shrink-0'
+                          />
+                          <span className='text-xs text-slate-600 leading-relaxed'>
+                            I confirm that the project details provided above are accurate and consent to Pisoft Informatics contacting me regarding this technical consultation.
+                          </span>
+                        </label>
+
                         <button
                           type='submit'
-                          disabled={formSubmitting}
-                          className='w-full py-3.5 px-6 rounded-xl bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-md shadow-orange-500/25 transition cursor-pointer flex items-center justify-center gap-2'
+                          disabled={formSubmitting || !isConfirmed}
+                          className='w-full py-3.5 px-6 rounded-xl bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 disabled:cursor-not-allowed text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-md shadow-orange-500/25 transition cursor-pointer flex items-center justify-center gap-2'
                         >
                           {formSubmitting ? (
                             <span>Submitting Technical Scope...</span>
