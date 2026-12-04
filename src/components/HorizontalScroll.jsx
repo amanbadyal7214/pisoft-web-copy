@@ -133,18 +133,18 @@ const Horizontal = () => {
 
         {/* ROW 1: Asymmetric Flagship Showcase (7 + 5) */}
         {(showErp || showSoftware) && (
-          <div className='grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 mb-3.5 sm:mb-4'>
+          <div className='grid grid-cols-1 lg:grid-cols-12 gap-2.5 mb-2.5'>
             {/* Card 1: Flagship Enterprise ERP Card */}
             {showErp && (
               <SpotlightCard
                 className={`${
                   showSoftware ? 'lg:col-span-7' : 'lg:col-span-12'
-                } group rounded-[28px] bg-white border border-slate-200/80 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.08)] hover:shadow-[0_28px_60px_-15px_rgba(24,43,103,0.14)] p-6 sm:p-8 flex flex-col justify-between`}
+                } group rounded-2xl bg-white border border-slate-200/80 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.08)] hover:shadow-[0_28px_60px_-15px_rgba(24,43,103,0.14)] p-4 sm:p-5 flex flex-col justify-between`}
               >
-                <div className='relative z-20 grid grid-cols-1 md:grid-cols-12 gap-6 items-center h-full'>
-                  <div className='md:col-span-7 flex flex-col justify-between gap-4'>
+                <div className='relative z-20 grid grid-cols-1 md:grid-cols-12 gap-4 items-center h-full'>
+                  <div className='md:col-span-7 flex flex-col justify-between gap-3'>
                     <div>
-                      <div className='inline-flex items-center gap-2 rounded-full bg-sky-50 border border-sky-200/80 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0EA5E9] mb-3'>
+                      <div className='inline-flex items-center gap-2 rounded-full bg-sky-50 border border-sky-200/80 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#0EA5E9] mb-2'>
                         <Layers className='h-3.5 w-3.5' />
                         <span>01 • Enterprise ERP Solutions</span>
                       </div>
@@ -156,14 +156,14 @@ const Horizontal = () => {
                         </span>
                       </h3>
 
-                      <p className='font-in text-sm sm:text-base text-slate-600 mt-3 leading-relaxed'>
+                      <p className='font-in text-sm sm:text-base text-slate-600 mt-2 leading-relaxed'>
                         Scalable, cost-effective ERP suites for Education,
                         Finance, Real Estate, Automotive, and Healthcare—automating
                         workflows with real-time executive analytics.
                       </p>
                     </div>
 
-                    <div className='flex flex-wrap gap-2 pt-1'>
+                    <div className='flex flex-wrap gap-2 pt-0.5'>
                       {[
                         'Workflow Automation',
                         'Predictive Analytics',
@@ -178,7 +178,7 @@ const Horizontal = () => {
                       ))}
                     </div>
 
-                    <div className='pt-2'>
+                    <div className='pt-1'>
                       <Link
                         to='/ERPSolutions'
                         className='inline-flex items-center gap-2 rounded-full bg-[#091642] hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md transition-all duration-300'
@@ -190,7 +190,7 @@ const Horizontal = () => {
                   </div>
 
                   {/* Floating Visual Stage */}
-                  <div className='md:col-span-5 relative h-56 sm:h-64 rounded-2xl overflow-hidden bg-gradient-to-br from-slate-100 to-sky-50 border border-slate-200/90 shadow-inner'>
+                  <div className='md:col-span-5 relative h-48 sm:h-52 rounded-2xl overflow-hidden bg-gradient-to-br from-slate-100 to-sky-50 border border-slate-200/90 shadow-inner'>
                     <img
                       src='https://firebasestorage.googleapis.com/v0/b/carrier-lief.firebasestorage.app/o/bannerVideo%2Ferp3.webp?alt=media&token=fa64d965-71c6-4d09-b41c-44c1b3b7dd04'
                       alt='Enterprise ERP Solutions'
@@ -221,24 +221,24 @@ const Horizontal = () => {
                 dark
                 className={`${
                   showErp ? 'lg:col-span-5' : 'lg:col-span-12'
-                } group rounded-[28px] bg-gradient-to-br from-[#091642] via-[#132666] to-[#1d1148] text-white border border-blue-900/60 shadow-[0_24px_60px_-15px_rgba(9,22,66,0.45)] p-6 sm:p-8 flex flex-col justify-between`}
+                } group rounded-2xl bg-gradient-to-br from-[#091642] via-[#132666] to-[#1d1148] text-white border border-blue-900/60 shadow-[0_24px_60px_-15px_rgba(9,22,66,0.45)] p-4 sm:p-5 flex flex-col justify-between`}
               >
                 <div className='pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[#8B2CF5]/30 blur-3xl' />
                 <div className='pointer-events-none absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-[#00B4FF]/25 blur-3xl' />
 
-                <div className='relative z-20 flex flex-col justify-between h-full gap-5'>
+                <div className='relative z-20 flex flex-col justify-between h-full gap-3'>
                   <div className='flex items-start justify-between gap-3'>
                     <div className='inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-sky-300'>
                       <BrainCircuit className='h-3.5 w-3.5 text-violet-300' />
                       <span>02 • AI &amp; Custom Software</span>
                     </div>
-                    <div className='flex h-10 w-10 items-center justify-center rounded-2xl bg-white/10 border border-white/15 text-sky-300'>
-                      <Bot className='h-5 w-5' />
+                    <div className='flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 border border-white/15 text-sky-300'>
+                      <Bot className='h-4 w-4' />
                     </div>
                   </div>
 
                   {/* Sleek Framed Visual + Floating AI Stack */}
-                  <div className='relative h-36 sm:h-40 rounded-2xl overflow-hidden border border-white/15'>
+                  <div className='relative h-32 sm:h-36 rounded-xl overflow-hidden border border-white/15'>
                     <img
                       src='https://firebasestorage.googleapis.com/v0/b/carrier-lief.firebasestorage.app/o/bannerVideo%2Fsoftvid.webp?alt=media&token=69e4c718-d5a9-400e-b2b7-41f75d40ca5f'
                       alt='Custom AI and Software Development'
@@ -267,7 +267,7 @@ const Horizontal = () => {
                         AI Architecture
                       </span>
                     </h3>
-                    <p className='font-in text-sm text-slate-300 mt-2 leading-relaxed'>
+                    <p className='font-in text-sm text-slate-300 mt-1.5 leading-relaxed'>
                       From system design and intelligent automation hooks to
                       full-stack cloud microservices built for enterprise speed.
                     </p>
@@ -276,12 +276,12 @@ const Horizontal = () => {
                   <div className='pt-1 flex items-center justify-between border-t border-white/15'>
                     <Link
                       to='/WebPortals'
-                      className='inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-sky-300 hover:text-white transition-colors pt-3'
+                      className='inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-sky-300 hover:text-white transition-colors pt-2'
                     >
                       <span>Explore Software Solutions</span>
                       <ArrowUpRight className='h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5' />
                     </Link>
-                    <Cpu className='h-4 w-4 text-sky-300/80 mt-3' />
+                    <Cpu className='h-4 w-4 text-sky-300/80 mt-2' />
                   </div>
                 </div>
               </SpotlightCard>
@@ -291,12 +291,12 @@ const Horizontal = () => {
 
         {/* ROW 2: 4-Column Bespoke Device & UI Framed Bento Grid */}
         {(showWeb || showApp || showMarketing || showSupport) && (
-          <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 sm:gap-4'>
+          <div className='grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2.5'>
             {/* Card 3: Web Development (Mini Browser Mockup Stage) */}
             {showWeb && (
-              <SpotlightCard className='group rounded-[26px] bg-white border border-slate-200/80 shadow-[0_18px_40px_-15px_rgba(15,23,42,0.07)] hover:shadow-[0_24px_55px_-15px_rgba(24,43,103,0.14)] p-5 flex flex-col justify-between'>
-                <div className='relative z-20 flex flex-col h-full justify-between gap-4'>
-                  <div className='relative h-44 rounded-2xl bg-gradient-to-br from-sky-50 via-indigo-50/70 to-white border border-sky-100 p-3 flex flex-col justify-end overflow-hidden'>
+              <SpotlightCard className='group rounded-2xl bg-white border border-slate-200/80 shadow-[0_18px_40px_-15px_rgba(15,23,42,0.07)] hover:shadow-[0_24px_55px_-15px_rgba(24,43,103,0.14)] p-4 flex flex-col justify-between'>
+                <div className='relative z-20 flex flex-col h-full justify-between gap-3'>
+                  <div className='relative h-36 sm:h-40 rounded-xl bg-gradient-to-br from-sky-50 via-indigo-50/70 to-white border border-sky-100 p-2.5 flex flex-col justify-end overflow-hidden'>
                     {/* Mini Browser Frame */}
                     <div className='w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-md overflow-hidden flex flex-col transition-transform duration-500 group-hover:scale-[1.03]'>
                       <div className='flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 border-b border-slate-200/80'>
@@ -330,7 +330,7 @@ const Horizontal = () => {
                     </p>
                   </div>
 
-                  <div className='pt-3 border-t border-slate-100 flex items-center justify-between'>
+                  <div className='pt-2.5 border-t border-slate-100 flex items-center justify-between'>
                     <Link
                       to='/WebApplications'
                       className='inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#091642] group-hover:text-[#0EA5E9] transition-colors'
@@ -346,11 +346,11 @@ const Horizontal = () => {
 
             {/* Card 4: App Development (Floating Mobile Device Frame) */}
             {showApp && (
-              <SpotlightCard className='group rounded-[26px] bg-white border border-slate-200/80 shadow-[0_18px_40px_-15px_rgba(15,23,42,0.07)] hover:shadow-[0_24px_55px_-15px_rgba(24,43,103,0.14)] p-5 flex flex-col justify-between'>
-                <div className='relative z-20 flex flex-col h-full justify-between gap-4'>
-                  <div className='relative h-44 rounded-2xl bg-gradient-to-br from-violet-50 via-purple-50/70 to-white border border-violet-100 pt-3 px-4 flex items-end justify-center overflow-hidden'>
+              <SpotlightCard className='group rounded-2xl bg-white border border-slate-200/80 shadow-[0_18px_40px_-15px_rgba(15,23,42,0.07)] hover:shadow-[0_24px_55px_-15px_rgba(24,43,103,0.14)] p-4 flex flex-col justify-between'>
+                <div className='relative z-20 flex flex-col h-full justify-between gap-3'>
+                  <div className='relative h-36 sm:h-40 rounded-xl bg-gradient-to-br from-violet-50 via-purple-50/70 to-white border border-violet-100 pt-2.5 px-4 flex items-end justify-center overflow-hidden'>
                     {/* Floating Smartphone Bezel */}
-                    <div className='relative w-40 h-40 rounded-t-[24px] border-[5px] border-b-0 border-slate-900 bg-slate-900 shadow-xl overflow-hidden transition-transform duration-500 group-hover:-translate-y-1'>
+                    <div className='relative w-36 h-32 sm:h-36 rounded-t-[22px] border-[5px] border-b-0 border-slate-900 bg-slate-900 shadow-xl overflow-hidden transition-transform duration-500 group-hover:-translate-y-1'>
                       <div className='mx-auto mt-1.5 mb-1.5 h-1.5 w-10 rounded-full bg-slate-700' />
                       <img
                         src='https://firebasestorage.googleapis.com/v0/b/carrier-lief.firebasestorage.app/o/bannerVideo%2FMD.webp?alt=media&token=1c95e250-36a5-4bc0-8887-dae95e417d77'
@@ -378,7 +378,7 @@ const Horizontal = () => {
                     </p>
                   </div>
 
-                  <div className='pt-3 border-t border-slate-100 flex items-center justify-between'>
+                  <div className='pt-2.5 border-t border-slate-100 flex items-center justify-between'>
                     <Link
                       to='/MobileApplications'
                       className='inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#091642] group-hover:text-[#8B2CF5] transition-colors'
@@ -394,9 +394,9 @@ const Horizontal = () => {
 
             {/* Card 5: Digital Marketing (Growth Chart Overlay Stage) */}
             {showMarketing && (
-              <SpotlightCard className='group rounded-[26px] bg-white border border-slate-200/80 shadow-[0_18px_40px_-15px_rgba(15,23,42,0.07)] hover:shadow-[0_24px_55px_-15px_rgba(24,43,103,0.14)] p-5 flex flex-col justify-between'>
-                <div className='relative z-20 flex flex-col h-full justify-between gap-4'>
-                  <div className='relative h-44 rounded-2xl overflow-hidden border border-emerald-100 bg-emerald-50/40'>
+              <SpotlightCard className='group rounded-2xl bg-white border border-slate-200/80 shadow-[0_18px_40px_-15px_rgba(15,23,42,0.07)] hover:shadow-[0_24px_55px_-15px_rgba(24,43,103,0.14)] p-4 flex flex-col justify-between'>
+                <div className='relative z-20 flex flex-col h-full justify-between gap-3'>
+                  <div className='relative h-36 sm:h-40 rounded-xl overflow-hidden border border-emerald-100 bg-emerald-50/40'>
                     <img
                       src='https://firebasestorage.googleapis.com/v0/b/carrier-lief.firebasestorage.app/o/bannerVideo%2FDM.webp?alt=media&token=4e25759b-7b47-4b1b-9b9a-72ae8ae1ea4d'
                       alt='Digital Marketing'
@@ -445,7 +445,7 @@ const Horizontal = () => {
                     </p>
                   </div>
 
-                  <div className='pt-3 border-t border-slate-100 flex items-center justify-between'>
+                  <div className='pt-2.5 border-t border-slate-100 flex items-center justify-between'>
                     <Link
                       to='/DigitalMarketing'
                       className='inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#091642] group-hover:text-[#0EA5E9] transition-colors'
@@ -461,9 +461,9 @@ const Horizontal = () => {
 
             {/* Card 6: Technical Support (Cloud & SecOps Pulse Stage) */}
             {showSupport && (
-              <SpotlightCard className='group rounded-[26px] bg-white border border-slate-200/80 shadow-[0_18px_40px_-15px_rgba(15,23,42,0.07)] hover:shadow-[0_24px_55px_-15px_rgba(24,43,103,0.14)] p-5 flex flex-col justify-between'>
-                <div className='relative z-20 flex flex-col h-full justify-between gap-4'>
-                  <div className='relative h-44 rounded-2xl overflow-hidden border border-indigo-100 bg-indigo-50/40'>
+              <SpotlightCard className='group rounded-2xl bg-white border border-slate-200/80 shadow-[0_18px_40px_-15px_rgba(15,23,42,0.07)] hover:shadow-[0_24px_55px_-15px_rgba(24,43,103,0.14)] p-4 flex flex-col justify-between'>
+                <div className='relative z-20 flex flex-col h-full justify-between gap-3'>
+                  <div className='relative h-36 sm:h-40 rounded-xl overflow-hidden border border-indigo-100 bg-indigo-50/40'>
                     <img
                       src='https://firebasestorage.googleapis.com/v0/b/carrier-lief.firebasestorage.app/o/bannerVideo%2FTC.webp?alt=media&token=862a7073-d99f-4ed3-8b58-614f464fb5ed'
                       alt='Technical Support'
@@ -504,7 +504,7 @@ const Horizontal = () => {
                     </p>
                   </div>
 
-                  <div className='pt-3 border-t border-slate-100 flex items-center justify-between'>
+                  <div className='pt-2.5 border-t border-slate-100 flex items-center justify-between'>
                     <Link
                       to='/contact'
                       className='inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#091642] group-hover:text-[#8B2CF5] transition-colors'
