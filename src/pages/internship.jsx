@@ -64,12 +64,12 @@ export default function Internship () {
         <HeroText />
       </div>
 
-      <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+      <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
         <AnimatePresence>
           {showAuthButtons && (
             <motion.div
-              initial={{ opacity: 1, y: 40, x: -50 }}
-              exit={{ opacity: 0, y: -50, x: -50 }}
+              initial={{ opacity: 1, y: 0, x: 0 }}
+              exit={{ opacity: 0, y: -30, x: 0 }}
               transition={{ duration: 0.3 }}
             >
               <AuthFloatingButtons />
@@ -125,7 +125,7 @@ export default function Internship () {
                 We offer free internship opportunities to aspiring professionals who want to enhance their technical skills and gain practical industry experience. Our program focuses on hands-on learning, technical development, and preparing candidates for real-world challenges.
               </p>
               <p className='font-in text-base md:text-lg lg:text-xl text-blue-950 leading-relaxed text-justify'>
-                We select only <strong className='font-INB text-blue-950'>two interns per technology every year</strong>, ensuring focused learning and individual attention. <strong className='font-INB text-[#F07C22]'>Internship slots will be allotted on a first-come, first-served basis.</strong>
+                We select only <strong className='font-INB text-blue-950'>two interns per technology every year</strong>, ensuring focused learning and individual attention. <strong className='font-INB text-[#0EA5E9]'>Internship slots will be allotted on a first-come, first-served basis.</strong>
               </p>
             </div>
 
@@ -139,7 +139,7 @@ export default function Internship () {
               </p>
               <div className='grid grid-cols-1 sm:grid-cols-2 gap-3.5'>
                 <div className='p-4 rounded-xl border border-blue-100 bg-white/80 shadow-xs flex items-start gap-3'>
-                  <span className='flex-shrink-0 w-8 h-8 rounded-full bg-orange-100 text-[#F07C22] font-INB text-base flex items-center justify-center mt-0.5'>
+                  <span className='flex-shrink-0 w-8 h-8 rounded-full bg-sky-100 text-[#0EA5E9] font-INB text-base flex items-center justify-center mt-0.5'>
                     1
                   </span>
                   <div>
@@ -149,7 +149,7 @@ export default function Internship () {
                 </div>
 
                 <div className='p-4 rounded-xl border border-blue-100 bg-white/80 shadow-xs flex items-start gap-3'>
-                  <span className='flex-shrink-0 w-8 h-8 rounded-full bg-orange-100 text-[#F07C22] font-INB text-base flex items-center justify-center mt-0.5'>
+                  <span className='flex-shrink-0 w-8 h-8 rounded-full bg-sky-100 text-[#0EA5E9] font-INB text-base flex items-center justify-center mt-0.5'>
                     2
                   </span>
                   <div>
@@ -159,7 +159,7 @@ export default function Internship () {
                 </div>
 
                 <div className='p-4 rounded-xl border border-blue-100 bg-white/80 shadow-xs flex items-start gap-3'>
-                  <span className='flex-shrink-0 w-8 h-8 rounded-full bg-orange-100 text-[#F07C22] font-INB text-base flex items-center justify-center mt-0.5'>
+                  <span className='flex-shrink-0 w-8 h-8 rounded-full bg-sky-100 text-[#0EA5E9] font-INB text-base flex items-center justify-center mt-0.5'>
                     3
                   </span>
                   <div>
@@ -169,7 +169,7 @@ export default function Internship () {
                 </div>
 
                 <div className='p-4 rounded-xl border border-blue-100 bg-white/80 shadow-xs flex items-start gap-3'>
-                  <span className='flex-shrink-0 w-8 h-8 rounded-full bg-orange-100 text-[#F07C22] font-INB text-base flex items-center justify-center mt-0.5'>
+                  <span className='flex-shrink-0 w-8 h-8 rounded-full bg-sky-100 text-[#0EA5E9] font-INB text-base flex items-center justify-center mt-0.5'>
                     4
                   </span>
                   <div>
@@ -194,23 +194,23 @@ export default function Internship () {
                 </p>
                 <ul className='space-y-2.5 mb-4'>
                   <li className='flex items-start gap-2.5 font-in text-base md:text-lg text-blue-950'>
-                    <CheckCircle2 className='w-5 h-5 text-[#F07C22] flex-shrink-0 mt-0.5' />
+                    <CheckCircle2 className='w-5 h-5 text-[#0EA5E9] flex-shrink-0 mt-0.5' />
                     <span>
                       Minimum <strong className='font-INB text-blue-950'>80% attendance</strong> during the first three months.
                     </span>
                   </li>
                   <li className='flex items-start gap-2.5 font-in text-base md:text-lg text-blue-950'>
-                    <CheckCircle2 className='w-5 h-5 text-[#F07C22] flex-shrink-0 mt-0.5' />
+                    <CheckCircle2 className='w-5 h-5 text-[#0EA5E9] flex-shrink-0 mt-0.5' />
                     <span>Satisfactory performance in regular assessments.</span>
                   </li>
                   <li className='flex items-start gap-2.5 font-in text-base md:text-lg text-blue-950'>
-                    <CheckCircle2 className='w-5 h-5 text-[#F07C22] flex-shrink-0 mt-0.5' />
+                    <CheckCircle2 className='w-5 h-5 text-[#0EA5E9] flex-shrink-0 mt-0.5' />
                     <span>Successful completion of a strict final assessment test.</span>
                   </li>
                 </ul>
                 <div className='pt-3 border-t border-blue-200/60'>
                   <p className='font-in text-base md:text-lg lg:text-xl text-blue-950'>
-                    Candidates who clear the evaluation will receive a <strong className='font-INB text-[#F07C22]'>minimum stipend of ₹10,000 per month</strong> for the remaining three months.
+                    Candidates who clear the evaluation will receive a <strong className='font-INB text-[#0EA5E9]'>minimum stipend of ₹10,000 per month</strong> for the remaining three months.
                   </p>
                 </div>
               </div>
@@ -227,8 +227,8 @@ export default function Internship () {
             </div>
 
             {/* Start Your Journey With Us! */}
-            <div className='mt-8 mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-orange-50 via-white to-blue-50 border border-orange-200'>
-              <h2 className='text-xl sm:text-2xl md:text-3xl font-INB text-[#F07C22] mb-2'>
+            <div className='mt-8 mb-6 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-sky-50 via-white to-blue-50 border border-sky-200'>
+              <h2 className='text-xl sm:text-2xl md:text-3xl font-INB text-[#0EA5E9] mb-2'>
                 Start Your Journey With Us!
               </h2>
               <p className='font-in text-base md:text-lg lg:text-xl text-blue-950 leading-relaxed mb-5'>
@@ -236,7 +236,7 @@ export default function Internship () {
               </p>
               <button
                 onClick={handleApplyClick}
-                className='inline-flex items-center gap-2 bg-[#F07C22] hover:bg-orange-600 text-white font-INB px-6 py-3 rounded-lg shadow-md transition hover:scale-105 cursor-pointer text-base md:text-lg'
+                className='inline-flex items-center gap-2 bg-[#0EA5E9] hover:bg-blue-600 text-white font-INB px-6 py-3 rounded-lg shadow-md transition hover:scale-105 cursor-pointer text-base md:text-lg'
               >
                 Apply for Internship
                 <ArrowRight className='w-5 h-5' />
@@ -275,7 +275,7 @@ export default function Internship () {
             <div className='inline-block mb-4 bg-blue-100 text-blue-950 px-4 py-2 lg:px-6 lg:py-4 rounded-full text-md font-Cr'>
               Internship Certificate
             </div>
-            <div className='text-lg lg:text-4xl font-INB text-orange-500 mb-4 leading-tight'>
+            <div className='text-lg lg:text-4xl font-INB text-sky-500 mb-4 leading-tight'>
               Showcase Your Success
             </div>
             <p className='text-lg font-in text-blue-950 mb-6'>
@@ -289,7 +289,7 @@ export default function Internship () {
                 'Available in digital and printable formats'
               ].map((item, idx) => (
                 <li key={idx} className='flex items-start gap-2'>
-                  <span className='text-orange-400 mt-1'>✔</span> {item}
+                  <span className='text-sky-400 mt-1'>✔</span> {item}
                 </li>
               ))}
             </ul>
@@ -323,9 +323,9 @@ export default function Internship () {
               separator=','
               direction='up'
               duration={1}
-              className='text-6xl font-extrabold text-[#F07C22]'
+              className='text-6xl font-extrabold text-[#0EA5E9]'
             />
-            <span className='text-6xl font-extrabold text-[#F07C22]'>+</span>
+            <span className='text-6xl font-extrabold text-[#0EA5E9]'>+</span>
           </div>
           <p className='mt-4 text-center text-lg sm:text-xl font-medium'>
             Above No. of Trainee Trained
@@ -341,9 +341,9 @@ export default function Internship () {
               separator=','
               direction='up'
               duration={1}
-              className='text-6xl font-extrabold text-[#F07C22]'
+              className='text-6xl font-extrabold text-[#0EA5E9]'
             />
-            <span className='text-6xl font-extrabold text-[#F07C22]'>+</span>
+            <span className='text-6xl font-extrabold text-[#0EA5E9]'>+</span>
           </div>
           <p className='mt-4 text-center text-lg sm:text-xl font-medium'>
             Industry Tie Ups
@@ -359,9 +359,9 @@ export default function Internship () {
               separator=','
               direction='up'
               duration={1}
-              className='text-6xl font-extrabold text-[#F07C22]'
+              className='text-6xl font-extrabold text-[#0EA5E9]'
             />
-            <span className='text-6xl font-extrabold text-[#F07C22]'>+</span>
+            <span className='text-6xl font-extrabold text-[#0EA5E9]'>+</span>
           </div>
           <p className='mt-4 text-center text-lg sm:text-xl font-medium'>
             Academic Tie Ups

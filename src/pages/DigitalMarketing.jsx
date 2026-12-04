@@ -85,12 +85,12 @@ function DigitalMarketing() {
       {introComplete && (
         <>
           {/* Navbar + Auth Buttons */}
-          <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+          <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
             <AnimatePresence>
               {showAuthButtons && (
                 <motion.div
-                  initial={{ opacity: 1, y: 40, x: -50 }}
-                  exit={{ opacity: 0, y: -50, x: -50 }}
+                  initial={{ opacity: 1, y: 0, x: 0 }}
+                  exit={{ opacity: 0, y: -30, x: 0 }}
                   transition={{ duration: 0.3 }}
                 >
                   <AuthFloatingButtons />
@@ -313,7 +313,7 @@ function DigitalMarketing() {
                   boxShadow: '0px 10px 20px rgba(0,0,0,0.1)'
                 }}
                 transition={{ duration: 0.4 }}
-                className='bg-orange-100 rounded-3xl p-8 w-80'
+                className='bg-sky-100 rounded-3xl p-8 w-80'
               >
                 <div className='text-xl md:text-2xl font-INB mb-4 text-blue-950'>
                   Content Marketing & Copywriting

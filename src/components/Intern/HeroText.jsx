@@ -8,7 +8,7 @@ export default function HeroText() {
             {/* Hero Text */}
             <div className="z-10 text-center md:text-left max-w-4xl">
                 <motion.h1
-                    className="text-2xl md:text-5xl font-INB text-[#F07C22]  drop-shadow-lg"
+                    className="text-2xl md:text-5xl font-INB text-[#0EA5E9]  drop-shadow-lg"
                     initial={{ opacity: 0, y: -30 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.5, duration: 0.8 }}
@@ -40,7 +40,7 @@ export default function HeroText() {
                 >
                     <FlipWords
                         words={['Secure', 'Modern', 'Scalable']}
-                        className="text-2xl md:text-4xl lg:text-5xl xl:text-7xl font-bold text-[#F07C22] "
+                        className="text-2xl md:text-4xl lg:text-5xl xl:text-7xl font-bold text-[#0EA5E9] "
                     />
                 </motion.div>
             </div>

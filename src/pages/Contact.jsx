@@ -97,11 +97,11 @@ function Contact() {
 
       <SocialLinks className="hidden lg:block" />
       <section>
-        <div className="fixed -top-9 left-0 w-full z-50 hidden lg:block">
+        <div className="fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block">
           <AnimatePresence>
             <motion.div
-              initial={{ opacity: 1, y: 40, x: -50 }}
-              exit={{ opacity: 0, y: -50, x: -50 }}
+              initial={{ opacity: 1, y: 0, x: 0 }}
+              exit={{ opacity: 0, y: -30, x: 0 }}
               transition={{ duration: 0.3 }}
             >
               <AuthFloatingButtons />

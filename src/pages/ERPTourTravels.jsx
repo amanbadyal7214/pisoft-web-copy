@@ -90,13 +90,13 @@ function ERPTourTravels() {
       {!introComplete && (
         <div
           ref={introRef}
-          className='fixed inset-0 flex items-center justify-center z-[9999] bg-gradient-to-br from-orange-200 via-white to-sky-200'
+          className='fixed inset-0 flex items-center justify-center z-[9999] bg-gradient-to-br from-sky-200 via-white to-sky-200'
         >
           <motion.h1
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className='text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-950 to-orange-400 drop-shadow-xl'
+            className='text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-950 to-sky-400 drop-shadow-xl'
           >
             (TTSME)
           </motion.h1>
@@ -106,12 +106,12 @@ function ERPTourTravels() {
       {introComplete && (
         <div className='bg-white w-full overflow-x-hidden'>
           {/* Auth buttons + Navbar (desktop) */}
-          <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+          <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
             <AnimatePresence>
               {showAuthButtons && (
                 <motion.div
-                  initial={{ opacity: 1, y: 40, x: -50 }}
-                  exit={{ opacity: 0, y: -50, x: -50 }}
+                  initial={{ opacity: 1, y: 0, x: 0 }}
+                  exit={{ opacity: 0, y: -30, x: 0 }}
                   transition={{ duration: 0.3 }}
                 >
                   <AuthFloatingButtons />
@@ -212,10 +212,10 @@ function ERPTourTravels() {
               }}
               className="
                 relative px-10 py-4 rounded-full
-                bg-gradient-to-r from-orange-400 to-rose-500
+                bg-gradient-to-r from-sky-400 to-rose-500
                 text-white font-black uppercase tracking-widest
-                shadow-[0_0_25px_rgba(249,115,22,0.5)]
-                hover:shadow-[0_0_35px_rgba(249,115,22,0.6)]
+                shadow-[0_0_25px_rgba(14, 165, 233,0.5)]
+                hover:shadow-[0_0_35px_rgba(14, 165, 233,0.6)]
                 active:scale-95
                 transition-all
               "
@@ -230,7 +230,7 @@ function ERPTourTravels() {
           </div>
 
           <ContainerScroll>
-            <section className='w-full text-center px-4 md:px-8 bg-gradient-to-r from-orange-50 via-orange-100 to-sky-200'>
+            <section className='w-full text-center px-4 md:px-8 bg-gradient-to-r from-sky-50 via-sky-100 to-sky-200'>
               <LayoutGridDemo />
             </section>
           </ContainerScroll>

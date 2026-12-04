@@ -45,7 +45,7 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer className="bg-[#122155] text-white px-6 sm:px-12 md:px-24 relative z-10 py-3 max-w-screen">
+    <footer className="bg-[#091642] text-white px-6 sm:px-12 md:px-24 relative z-10 py-3 max-w-screen">
       <div className="max-w-[110rem] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-10 xl:gap-12 border-b border-gray-700 pb-12">
         
         {/* Branding */}
@@ -66,16 +66,16 @@ const Footer = () => {
             <div className="text-xl font-bold tracking-wide lg:-ml-20 text-white uppercase mb-4">QUICK LINKS</div>
           </div>
           <ul className="grid grid-cols-2 gap-y-2.5 gap-x-7 lg:gap-x-0 text-white text-base sm:text-[1.05rem] w-full">
-            <li className="text-right lg:text-left"><Link to="/" className="hover:text-orange-400 transition">Home</Link></li>
-            <li className="text-left"><Link to="/about" className="hover:text-orange-400 transition">About Us</Link></li>
-            <li className="text-right lg:text-left"><Link to="/ERPSolutions" className="hover:text-orange-400 transition">ERP Services</Link></li>
-            <li className="text-left"><Link to="/WebApplications" className="hover:text-orange-400 transition">More Services</Link></li>
-            <li className="text-right lg:text-left"><Link to="/ourGallery" className="hover:text-orange-400 transition">Gallery</Link></li>
-            <li className="text-right lg:text-left"><Link to="/free-training" className="hover:text-orange-400 transition">Free Training</Link></li>
-            <li className="text-left"><Link to="/InternshipProgram" className="hover:text-orange-400 transition">Internship</Link></li>
-            <li className="text-right lg:text-left"><Link to="/contact" className="hover:text-orange-400 transition">Contact Us</Link></li>
+            <li className="text-right lg:text-left"><Link to="/" className="hover:text-sky-400 transition">Home</Link></li>
+            <li className="text-left"><Link to="/about" className="hover:text-sky-400 transition">About Us</Link></li>
+            <li className="text-right lg:text-left"><Link to="/ERPSolutions" className="hover:text-sky-400 transition">ERP Services</Link></li>
+            <li className="text-left"><Link to="/WebApplications" className="hover:text-sky-400 transition">More Services</Link></li>
+            <li className="text-right lg:text-left"><Link to="/ourGallery" className="hover:text-sky-400 transition">Gallery</Link></li>
+            <li className="text-right lg:text-left"><Link to="/free-training" className="hover:text-sky-400 transition">Free Training</Link></li>
+            <li className="text-left"><Link to="/InternshipProgram" className="hover:text-sky-400 transition">Internship</Link></li>
+            <li className="text-right lg:text-left"><Link to="/contact" className="hover:text-sky-400 transition">Contact Us</Link></li>
             <li className="text-left">
-              <Link to="/Privacy-Policy" className="hover:text-orange-400 transition">
+              <Link to="/Privacy-Policy" className="hover:text-sky-400 transition">
                 Privacy Policy
               </Link>
             </li>

@@ -41,7 +41,7 @@ const technologies = [
 
 
 const technologies2 = [
-  { title: 'Java Development', desc: 'Core Java, Spring Boot, Microservices & OOP architecture', icon: FaJava, tone: '#F07C22', tag: 'High Demand' },
+  { title: 'Java Development', desc: 'Core Java, Spring Boot, Microservices & OOP architecture', icon: FaJava, tone: '#0EA5E9', tag: 'High Demand' },
   { title: 'Python Programming', desc: 'Data structures, scripting, automation & backend APIs', icon: FaPython, tone: '#2563EB', tag: 'Versatile' },
   { title: 'Data Science', desc: 'Statistical modeling, wrangling, Pandas, NumPy & visuals', icon: Compass, tone: '#059669', tag: 'Trending' },
   { title: 'MERN Stack', desc: 'Full stack with MongoDB, Express.js, React & Node.js', icon: FaReact, tone: '#0891B2', tag: 'Industry Standard' },
@@ -79,7 +79,7 @@ function SectionTitle({ children }) {
         whileInView={{ width: 40 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6, delay: 0.2, ease }}
-        className='mt-2 block h-[3px] rounded-full bg-[#F07C22]'
+        className='mt-2 block h-[3px] rounded-full bg-[#0EA5E9]'
       />
     </motion.div>
   );
@@ -97,7 +97,7 @@ function Ticker() {
       >
         {items.map((t, i) => (
           <span key={i} className='flex items-center gap-2 font-INB text-sm text-white'>
-            <t.icon className='h-5 w-5 text-[#F07C22]' />
+            <t.icon className='h-5 w-5 text-[#0EA5E9]' />
             {t.title}
           </span>
         ))}
@@ -116,7 +116,7 @@ export default function FreeTraining() {
   const bar = useSpring(page, { stiffness: 120, damping: 25 });
 
   return (
-    <main className='relative w-full overflow-clip bg-slate-50 text-slate-800 selection:bg-[#F07C22] selection:text-white'>
+    <main className='relative w-full overflow-clip bg-slate-50 text-slate-800 selection:bg-[#0EA5E9] selection:text-white'>
       <Helmet>
         <title>Free Training Program | Be Certified Technology Expert | Pisoft Informatics</title>
         <meta
@@ -133,17 +133,17 @@ export default function FreeTraining() {
         <link rel='canonical' href='https://pisoftinformatics.com/FreeTraining' />
       </Helmet>
 
-      <motion.div style={{ scaleX: bar }} className='fixed left-0 top-0 z-[60] h-[3px] w-full origin-left bg-[#F07C22]' />
+      <motion.div style={{ scaleX: bar }} className='fixed left-0 top-0 z-[60] h-[3px] w-full origin-left bg-[#0EA5E9]' />
 
       <SocialLinks className='hidden lg:block' />
 
       {/* Desktop header */}
-      <div className='fixed -top-9 left-0 z-50 hidden w-full lg:block'>
+      <div className='fixed top-0 left-0 z-50 hidden w-full lg:block pt-2 px-4 xl:px-8'>
         <AnimatePresence>
           {showAuthButtons && (
             <motion.div
-              initial={{ opacity: 1, y: 40, x: -50 }}
-              exit={{ opacity: 0, y: -50, x: -50 }}
+              initial={{ opacity: 1, y: 0, x: 0 }}
+              exit={{ opacity: 0, y: -30, x: 0 }}
               transition={{ duration: 0.3 }}
             >
               <AuthFloatingButtons />
@@ -202,7 +202,7 @@ export default function FreeTraining() {
                   href={LINK}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='text-[#0b1f4d] underline decoration-[#F07C22] decoration-2 underline-offset-4 transition hover:text-[#d9650f]'
+                  className='text-[#0b1f4d] underline decoration-[#0EA5E9] decoration-2 underline-offset-4 transition hover:text-[#d9650f]'
                 >
                   Join our Free Self Learning Program
                 </a>
@@ -218,7 +218,7 @@ export default function FreeTraining() {
                   href={LINK}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='font-semibold text-[#0b1f4d] underline decoration-[#F07C22] decoration-2 underline-offset-4 transition hover:text-[#d9650f]'
+                  className='font-semibold text-[#0b1f4d] underline decoration-[#0EA5E9] decoration-2 underline-offset-4 transition hover:text-[#d9650f]'
                 >
                   a self learning portal
                 </a>{' '}
@@ -230,7 +230,7 @@ export default function FreeTraining() {
                 rel='noopener noreferrer'
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className='mt-6 inline-flex items-center gap-2 rounded-lg bg-[#F07C22] px-6 py-3 font-INB text-sm text-white shadow-md shadow-orange-500/25 transition-colors hover:bg-[#dd6b12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1f4d] sm:text-base'
+                className='mt-6 inline-flex items-center gap-2 rounded-lg bg-[#0EA5E9] px-6 py-3 font-INB text-sm text-white shadow-md shadow-sky-500/25 transition-colors hover:bg-[#dd6b12] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0b1f4d] sm:text-base'
               >
                 Join our Free Self Learning Program
                 <ArrowUpRight className='h-4 w-4' />
@@ -245,7 +245,7 @@ export default function FreeTraining() {
             transition={{ delay: 0.4, duration: 0.7, ease }}
             className='mx-auto w-full max-w-sm overflow-hidden rounded-xl border border-slate-200 bg-white shadow-lg shadow-slate-200/70'
           >
-            <div className='h-1 w-full bg-gradient-to-r from-[#F07C22] to-[#0b1f4d]' />
+            <div className='h-1 w-full bg-gradient-to-r from-[#0EA5E9] to-[#0b1f4d]' />
             <ul className='divide-y divide-slate-100'>
               {technologies.map((t, i) => (
                 <motion.li
@@ -283,7 +283,7 @@ export default function FreeTraining() {
               opportunity for students to learn from the comfort of their homes, study at their own pace, test their
               knowledge and be a Certified Technology Expert much before your actual training starts.
             </p>
-            <p className='border-l-4 border-[#F07C22] bg-white py-3 pl-4 pr-3 text-[#0b1f4d] shadow-sm'>
+            <p className='border-l-4 border-[#0EA5E9] bg-white py-3 pl-4 pr-3 text-[#0b1f4d] shadow-sm'>
               Certified Technology Experts shall work on real projects with industry expert’s guidance from the day one
               when their actual training starts.
             </p>
@@ -291,7 +291,7 @@ export default function FreeTraining() {
 
           <motion.div {...fadeUp} className='self-start rounded-xl bg-[#0b1f4d] p-5 text-white shadow-lg shadow-slate-300/60'>
             <h3 className='font-INB text-lg'>No cost Self Learning Online Program</h3>
-            <span className='mt-2 block h-[3px] w-10 rounded-full bg-[#F07C22]' />
+            <span className='mt-2 block h-[3px] w-10 rounded-full bg-[#0EA5E9]' />
             <p className='mt-3 text-justify font-in text-sm leading-relaxed text-white/85'>
               To make IT education accessible to more students, our No cost Self Learning Online Program is live now.
             </p>
@@ -328,7 +328,7 @@ export default function FreeTraining() {
               <div className='absolute bottom-5 left-[17px] top-5 w-px bg-slate-200' />
               <motion.div
                 style={{ scaleY: line }}
-                className='absolute bottom-5 left-[16px] top-5 w-[3px] origin-top rounded bg-[#F07C22]'
+                className='absolute bottom-5 left-[16px] top-5 w-[3px] origin-top rounded bg-[#0EA5E9]'
               />
               <ol className='space-y-3'>
                 {access.map((a) => (
@@ -340,7 +340,7 @@ export default function FreeTraining() {
                     transition={{ duration: 0.5, ease }}
                     className='relative flex items-center gap-4'
                   >
-                    <span className='relative z-10 flex h-9 w-9 flex-none items-center justify-center rounded-full border border-slate-300 bg-white text-[#F07C22] shadow-sm'>
+                    <span className='relative z-10 flex h-9 w-9 flex-none items-center justify-center rounded-full border border-slate-300 bg-white text-[#0EA5E9] shadow-sm'>
                       <a.icon className='h-4 w-4' />
                     </span>
                     <motion.div
@@ -364,7 +364,7 @@ export default function FreeTraining() {
           className='mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 rounded-xl bg-[#0b1f4d] p-5 text-white shadow-lg shadow-slate-300/60 sm:flex-row sm:px-8'
         > 
           <p className='flex items-center gap-2 font- INB text-base sm:text-lg'>
-            <CheckCircle2 className='h-5 w-5 text-[#F07C22]' />
+            <CheckCircle2 className='h-5 w-5 text-[#0EA5E9]' />
             No Registration Fee, No course Fee.
           </p>
           <motion.a
@@ -373,7 +373,7 @@ export default function FreeTraining() {
             rel='noopener noreferrer'
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
-            className='inline-flex items-center gap-2 rounded-lg bg-[#F07C22] px-5 py-2.5 font-INB text-sm text-white transition-colors hover:bg-[#dd6b12]'
+            className='inline-flex items-center gap-2 rounded-lg bg-[#0EA5E9] px-5 py-2.5 font-INB text-sm text-white transition-colors hover:bg-[#dd6b12]'
           >
             Join our Free Self Learning Program
             <ExternalLink className='h-4 w-4' />

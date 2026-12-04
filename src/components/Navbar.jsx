@@ -1,19 +1,21 @@
 import React from 'react';
-import imgscr from "/PI-LOGO.webp";
+import imgscr from "/PI-LOGO.png";
 
 export default function Navbar() {
   return (
-    <nav>
-      <a href="/">
+    <nav className="shrink-0">
+      <a
+        href="/"
+        className="inline-flex items-center mt-3 ml-2 lg:mt-0 lg:ml-0"
+      >
         <img
           src={imgscr}
-          alt="Pisoft primary logo"
-          width="200"
+          alt="Pisoft Innovative IT Solutions logo"
+          width="240"
           height="80"
           loading="eager"
-          sizes="(max-width: 640px) 80px, (max-width: 768px) 112px, 144px"
-          className="w-auto max-h-20 sm:max-h-20 md:max-h-28 lg:max-h-37 object-contain"
-          style={{ maxWidth: "100%", height: "auto" }}
+          sizes="(max-width: 640px) 130px, (max-width: 768px) 160px, 240px"
+          className="h-10 sm:h-11 md:h-12 lg:h-14 xl:h-16 w-auto object-contain"
         />
       </a>
     </nav>

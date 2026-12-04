@@ -15,7 +15,7 @@ function Button() {
   return (
     <div className="relative w-full max-w-[160px] sm:max-w-[220px] md:max-w-[220px]">
       <div
-        className="cursor-pointer flex w-full min-w-[140px] sm:w-[220px] md:w-[260px] bg-white border-amber-400 border rounded-3xl overflow-hidden justify-center items-center relative py-2 px-4"
+        className="cursor-pointer flex w-full min-w-[140px] sm:w-[220px] md:w-[260px] bg-white border-sky-500 border rounded-3xl overflow-hidden justify-center items-center relative py-2 px-4 shadow-sm"
         onMouseEnter={() => setIsHover(true)}
         onMouseLeave={() => setIsHover(false)}
         onClick={handleClick} 
@@ -23,7 +23,7 @@ function Button() {
         <motion.div
           animate={{
             scale: isHover ? 45 : 1,
-            backgroundColor: isHover ? '#FF5722' : '#FFA726',
+            backgroundColor: isHover ? '#7C3AED' : '#0EA5E9',
           }}
           transition={{
             ease: 'easeIn',
@@ -35,7 +35,7 @@ function Button() {
           <motion.p
             animate={{
               x: isHover ? -8 : 8,
-              color: isHover ? '#ffffff' : '#FFA726',
+              color: isHover ? '#ffffff' : '#0EA5E9',
             }}
             className="text-sm sm:text-base md:text-lg"
           >

@@ -38,12 +38,12 @@ function Location() {
 
       <main className='max-w-screen overflow-hidden text-blue-950 font-IN bg-white'>
         <SocialLinks className='hidden lg:block' />
-        <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+        <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
           <AnimatePresence>
             {showAuthButtons && (
               <motion.div
-                initial={{ opacity: 1, y: 40, x: -50 }}
-                exit={{ opacity: 0, y: -50, x: -50 }}
+                initial={{ opacity: 1, y: 0, x: 0 }}
+                exit={{ opacity: 0, y: -30, x: 0 }}
                 transition={{ duration: 0.3 }}
               >
                 <AuthFloatingButtons />
@@ -91,7 +91,7 @@ function Location() {
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.4 }}
-            className='text-xl md:text-3xl font-INB mb-6 inline-block border-b-2 border-orange-400'
+            className='text-xl md:text-3xl font-INB mb-6 inline-block border-b-2 border-sky-400'
           >
             Wondering Where to start Your Career
           </motion.h2>
@@ -132,7 +132,7 @@ function Location() {
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.4 }}
-            className='text-2xl md:text-3xl font-INB mb-6 border-b-2 border-orange-400 inline-block'
+            className='text-2xl md:text-3xl font-INB mb-6 border-b-2 border-sky-400 inline-block'
           >
             Find Us on Map
           </motion.h2>

@@ -48,7 +48,7 @@ const TiltCard = () => {
         backfaceVisibility: "hidden",
         isolation: "isolate",
       }}
-      className="relative w-full max-w-[450px] sm:max-w-[400px] md:max-w-[580px] h-[250px] sm:h-[280px] md:h-[300px] lg:h-[430px] rounded-xl bg-gradient-to-br from-orange-200 to-orange-500 shadow-xl"
+      className="relative w-full max-w-[450px] sm:max-w-[400px] md:max-w-[580px] h-[250px] sm:h-[280px] md:h-[300px] lg:h-[430px] rounded-xl bg-gradient-to-br from-sky-200 to-sky-500 shadow-xl"
     >
       <motion.div
         style={{
@@ -57,7 +57,7 @@ const TiltCard = () => {
           willChange: "transform",
           backfaceVisibility: "hidden",
         }}
-        className="absolute inset-4 sm:inset-5 bg-gradient-to-br from-orange-200 to-orange-400 rounded-xl shadow-lg flex items-center justify-center overflow-hidden"
+        className="absolute inset-4 sm:inset-5 bg-gradient-to-br from-sky-200 to-sky-400 rounded-xl shadow-lg flex items-center justify-center overflow-hidden"
       >
         <img
           src="/certificate.webp"

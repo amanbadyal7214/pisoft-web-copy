@@ -388,23 +388,23 @@ export default function TAuth () {
   // }, [])
 
   return (
-    <div className='min-h-screen w-full bg-[#FAF9F5] flex flex-col justify-between font-sans relative overflow-hidden selection:bg-orange-500/20'>
+    <div className='min-h-screen w-full bg-[#FAF9F5] flex flex-col justify-between font-sans relative overflow-hidden selection:bg-sky-500/20'>
       <ScrollToHashElement />
       <SocialLinks className='hidden lg:block' />
 
       {/* Background Effects */}
       <div className='hidden md:fixed inset-0 pointer-events-none overflow-hidden z-0'>
         <div className='absolute w-[800px] h-[800px] bg-blue-600/5 -top-40 -right-40 blur-[120px] rounded-full' />
-        <div className='absolute w-[600px] h-[600px] bg-orange-500/5 bottom-0 left-0 blur-[120px] rounded-full' />
+        <div className='absolute w-[600px] h-[600px] bg-sky-500/5 bottom-0 left-0 blur-[120px] rounded-full' />
       </div>
 
       {/* Header Navigation */}
-      <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+      <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
         <AnimatePresence>
           {showAuthButtons && (
             <motion.div
-              initial={{ opacity: 1, y: 40, x: -50 }}
-              exit={{ opacity: 0, y: -50, x: -50 }}
+              initial={{ opacity: 1, y: 0, x: 0 }}
+              exit={{ opacity: 0, y: -30, x: 0 }}
             >
               <Suspense fallback={null}>
                 <AuthFloatingButtons />
@@ -440,11 +440,11 @@ export default function TAuth () {
 
       {/* Ambient Visual Accents */}
       <div className='absolute inset-0 pointer-events-none overflow-hidden z-0'>
-        <div className='absolute -top-24 -left-24 w-96 h-96 bg-orange-100/60 rounded-full blur-3xl' />
+        <div className='absolute -top-24 -left-24 w-96 h-96 bg-sky-100/60 rounded-full blur-3xl' />
         <motion.div
           animate={{ scale: [1, 1.08, 1], rotate: [0, 5, 0] }}
           transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-          className='absolute -bottom-20 -left-16 w-80 h-80 bg-orange-200/40 rounded-full blur-3xl'
+          className='absolute -bottom-20 -left-16 w-80 h-80 bg-sky-200/40 rounded-full blur-3xl'
         />
         <div className='absolute top-1/3 left-1/3 w-80 h-80 bg-blue-100/30 rounded-full blur-3xl' />
       </div>
@@ -464,11 +464,11 @@ export default function TAuth () {
             >
               <h1 className='text-3xl sm:text-5xl font-INB text-slate-900 tracking-tight leading-[1.15]'>
                 Learn Today. <br />
-                <span className='text-orange-500'>Build Tomorrow.</span>
+                <span className='text-sky-500'>Build Tomorrow.</span>
               </h1>
               <p className='text-slate-500 text-sm sm:text-base leading-relaxed max-w-md'>
                 Join thousands of developers learning and building their future
-                with <span className='font-INB text-orange-500'>Pisoft</span>.
+                with <span className='font-INB text-sky-500'>Pisoft</span>.
               </p>
             </motion.div>
 
@@ -480,7 +480,7 @@ export default function TAuth () {
                 className='space-y-4 max-w-[240px] relative z-20'
               >
                 <div className='flex items-center gap-3'>
-                  <div className='p-2.5 rounded-2xl bg-orange-100 text-orange-500 shrink-0'>
+                  <div className='p-2.5 rounded-2xl bg-sky-100 text-sky-500 shrink-0'>
                     <BookOpen className='w-5 h-5' />
                   </div>
                   <div>
@@ -508,7 +508,7 @@ export default function TAuth () {
                 </div>
 
                 <div className='flex items-center gap-3'>
-                  <div className='p-2.5 rounded-2xl bg-orange-100/80 text-orange-500 shrink-0'>
+                  <div className='p-2.5 rounded-2xl bg-sky-100/80 text-sky-500 shrink-0'>
                     <Bot className='w-5 h-5' />
                   </div>
                   <div>
@@ -549,7 +549,7 @@ export default function TAuth () {
                     ease: 'linear'
                   }}
                 />
-                <div className='absolute inset-x-[-15%] top-[45%] h-20 border-2 border-orange-400/40 rounded-[100%] rotate-[-12deg] pointer-events-none' />
+                <div className='absolute inset-x-[-15%] top-[45%] h-20 border-2 border-sky-400/40 rounded-[100%] rotate-[-12deg] pointer-events-none' />
 
                 <motion.img
                   src='/treact.webp'

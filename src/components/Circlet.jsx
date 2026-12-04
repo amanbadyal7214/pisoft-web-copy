@@ -91,19 +91,19 @@ const CircularText = ({
       {/* Centered fixed image */}
       <div className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
         <img
-          src="/Logo.webp"
-          alt="[Your Company Name] official logo"
-          width="200"
-          height="200"
+          src="/Logo.png"
+          alt="Pisoft Informatics official logo"
+          width="160"
+          height="160"
           loading="eager"
-          className="w-[200px] h-[200px] object-contain rounded-4xl"
+          className="w-[115px] sm:w-[130px] lg:w-[145px] h-auto object-contain drop-shadow-md"
         />
       </div>
 
       {/* Rotating text */}
       <motion.div
         initial={{ rotate: 0 }}
-        className={`absolute inset-0 rounded-full text-[#F07C22] font-black text-center cursor-pointer origin-center ${className}`}
+        className={`absolute inset-0 rounded-full text-[#00B4FF] font-black text-center cursor-pointer origin-center ${className}`}
         animate={controls}
         onUpdate={(latest) => setCurrentRotation(Number(latest.rotate))}
         onMouseEnter={handleHoverStart}

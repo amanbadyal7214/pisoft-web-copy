@@ -67,7 +67,7 @@ const TrueFocus = ({
             key={index}
             ref={(el) => (wordRefs.current[index] = el)}
            className={`relative text-[2.5rem] md:text-[3rem] lg:text-[4rem] font-INB cursor-pointer transition-all duration-300 ${
-              isActive ? "text-[#F07C22] " : "text-blue-950"
+              isActive ? "text-[#0EA5E9] " : "text-blue-950"
             }`}
             style={{
               filter: isActive ? "blur(0px)" : `blur(${blurAmount}px)`,

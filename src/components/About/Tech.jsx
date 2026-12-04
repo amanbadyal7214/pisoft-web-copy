@@ -8,7 +8,7 @@ function Tech() {
       {/* Text Section */}
       <div className="text-center space-y-4 mb-10 max-w-4xl">
         <div
-          className="font-in text-[#F07C22]  text-[18px] sm:text-[20px] leading-tight"
+          className="font-in text-[#0EA5E9]  text-[18px] sm:text-[20px] leading-tight"
         >
           Tech And Tools We Use
         </div>
@@ -20,7 +20,7 @@ function Tech() {
         </div>
 
         <div
-          className="font-INB text-[#F07C22] text-[18px] sm:text-[20px] leading-tight"
+          className="font-INB text-[#0EA5E9] text-[18px] sm:text-[20px] leading-tight"
         >
           We Use Top Technologies to Build Your Dream Products
         </div>

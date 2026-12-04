@@ -76,13 +76,13 @@ function WebPortals() {
       {!introComplete && (
         <div
           ref={introRef}
-          className='fixed inset-0 flex items-center justify-center z-[9999] bg-gradient-to-br from-orange-200 via-white to-sky-200'
+          className='fixed inset-0 flex items-center justify-center z-[9999] bg-gradient-to-br from-sky-200 via-white to-sky-200'
         >
           <motion.h1
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className='text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-950 to-orange-400 drop-shadow-xl'
+            className='text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-950 to-sky-400 drop-shadow-xl'
           >
             Portals
           </motion.h1>
@@ -92,12 +92,12 @@ function WebPortals() {
       {introComplete && (
         <>
           {/* Navbar + Auth Buttons */}
-          <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+          <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
             <AnimatePresence>
               {showAuthButtons && (
                 <motion.div
-                  initial={{ opacity: 1, y: 40, x: -50 }}
-                  exit={{ opacity: 0, y: -50, x: -50 }}
+                  initial={{ opacity: 1, y: 0, x: 0 }}
+                  exit={{ opacity: 0, y: -30, x: 0 }}
                   transition={{ duration: 0.3 }}
                 >
                   <AuthFloatingButtons />
@@ -297,7 +297,7 @@ function WebPortals() {
                   boxShadow: '0px 10px 20px rgba(0,0,0,0.1)'
                 }}
                 transition={{ duration: 0.4 }}
-                className='bg-orange-100 rounded-3xl p-8 w-80'
+                className='bg-sky-100 rounded-3xl p-8 w-80'
               >
                 <div className='text-xl md:text-2xl font-INB mb-4 text-blue-950'>
                   E-Learning & Education

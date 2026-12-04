@@ -133,12 +133,12 @@ function Blogs() {
       <main className='max-w-screen overflow-hidden text-blue-950 font-IN bg-white'>
         {/* Social + Nav components */}
         <SocialLinks className='hidden lg:block' />
-        <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+        <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
           <AnimatePresence>
             {showAuthButtons && (
               <motion.div
-                initial={{ opacity: 1, y: 40, x: -50 }}
-                exit={{ opacity: 0, y: -50, x: -50 }}
+                initial={{ opacity: 1, y: 0, x: 0 }}
+                exit={{ opacity: 0, y: -30, x: 0 }}
                 transition={{ duration: 0.3 }}
               >
                 <AuthFloatingButtons />
@@ -191,7 +191,7 @@ function Blogs() {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4 }}
-              className='text-2xl md:text-3xl font-INB mb-6 border-b-2 border-orange-400 inline-block'
+              className='text-2xl md:text-3xl font-INB mb-6 border-b-2 border-sky-400 inline-block'
             >
               Featured Blogs
             </motion.div>
@@ -257,7 +257,7 @@ function Blogs() {
                   initial={{ opacity: 0, scale: 0.95 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.3, delay: index * 0.1 }}
-                  className='flex gap-4 bg-white border hover:scale-105 border-gray-200 shadow-lg shadow-orange-200 rounded-xl p-3 hover:shadow-lg transition cursor-pointer'
+                  className='flex gap-4 bg-white border hover:scale-105 border-gray-200 shadow-lg shadow-sky-200 rounded-xl p-3 hover:shadow-lg transition cursor-pointer'
                   onClick={() => handleBlogClick(post)}
                 >
                   <img
@@ -302,7 +302,7 @@ function Blogs() {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4 }}
-              className='text-2xl md:text-3xl font-INB mb-6 border-b-2 border-orange-400 inline-block'
+              className='text-2xl md:text-3xl font-INB mb-6 border-b-2 border-sky-400 inline-block'
             >
               Trending
             </motion.div>
@@ -373,7 +373,7 @@ function Blogs() {
             initial={{ opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.4 }}
-            className='text-2xl md:text-3xl font-INB mb-6 border-b-2 border-orange-400 inline-block'
+            className='text-2xl md:text-3xl font-INB mb-6 border-b-2 border-sky-400 inline-block'
           >
             Today's Highlights
           </motion.div>
@@ -389,7 +389,7 @@ function Blogs() {
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.3, delay: idx * 0.05 }}
-                className='flex gap-4 bg-white border border-gray-200 shadow-md shadow-orange-100 rounded-xl p-3 cursor-pointer hover:shadow-lg transition'
+                className='flex gap-4 bg-white border border-gray-200 shadow-md shadow-sky-100 rounded-xl p-3 cursor-pointer hover:shadow-lg transition'
                 onClick={() => handleBlogClick(post)}
               >
                 <img
@@ -434,7 +434,7 @@ function Blogs() {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4 }}
-              className='text-2xl md:text-3xl font-INB mb-6 border-b-2 border-orange-400 inline-block'
+              className='text-2xl md:text-3xl font-INB mb-6 border-b-2 border-sky-400 inline-block'
             >
               Most Recent Posts
             </motion.div>
@@ -449,7 +449,7 @@ function Blogs() {
                   onClick={() => handleBlogClick(post)}
                 >
                   <div className='flex-1'>
-                    <p className='text-xl text-orange-500 uppercase font-in mb-1'>
+                    <p className='text-xl text-sky-500 uppercase font-in mb-1'>
                       {post.blogTechnology?.technologyName || 'Uncategorized'}
                     </p>
                     <div className='text-lg font-INB mb-2'>{post.name}</div>
@@ -486,12 +486,12 @@ function Blogs() {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4 }}
-              className='text-2xl md:text-3xl font-INB mb-6 border-b-2 border-orange-400 inline-block'
+              className='text-2xl md:text-3xl font-INB mb-6 border-b-2 border-sky-400 inline-block'
             >
               Categories
             </motion.div>
 
-            <ul className='space-y-4 p-3 space-x-2 bg-white border hover:scale-105 border-gray-200 shadow-lg shadow-orange-200 rounded-xl hover:shadow-lg transition'>
+            <ul className='space-y-4 p-3 space-x-2 bg-white border hover:scale-105 border-gray-200 shadow-lg shadow-sky-200 rounded-xl hover:shadow-lg transition'>
               {paginatedCategories.map((cat, i) => {
                 // * FIX: Define isActive here *
                 const isActive = activeCat === cat;
@@ -505,7 +505,7 @@ function Blogs() {
                 return (
                   <li key={i}>
                     <div
-                      className={`flex items-center gap-2 text-lg font-in text-blue-950 cursor-pointer hover:text-orange-500 transition duration-200 ${isActive ? 'font-bold' : ''
+                      className={`flex items-center gap-2 text-lg font-in text-blue-950 cursor-pointer hover:text-sky-500 transition duration-200 ${isActive ? 'font-bold' : ''
                         }`}
                       onClick={() => setActiveCat(isActive ? null : cat)}
                     >
@@ -529,7 +529,7 @@ function Blogs() {
                               initial={{ opacity: 0, x: -10 }}
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ duration: 0.2 }}
-                              className='flex items-center gap-2 text-base text-blue-950 hover:text-orange-600 cursor-pointer'
+                              className='flex items-center gap-2 text-base text-blue-950 hover:text-blue-600 cursor-pointer'
                               onClick={() => handleBlogClick(post)}
                             >
                               <FaAngleDown className='text-blue-950' />
@@ -546,7 +546,7 @@ function Blogs() {
             <div className='flex justify-between mt-4'>
               {categoryPage > 0 && (
                 <button
-                  className='text-blue-900 hover:text-orange-500 font-semibold'
+                  className='text-blue-900 hover:text-sky-500 font-semibold'
                   onClick={() => setCategoryPage(prev => Math.max(prev - 1, 0))}
                 >
                   ← Previous
@@ -554,7 +554,7 @@ function Blogs() {
               )}
               {(categoryPage + 1) * categoriesPerPage < categories.length && (
                 <button
-                  className='text-blue-900 hover:text-orange-500 font-semibold ml-auto'
+                  className='text-blue-900 hover:text-sky-500 font-semibold ml-auto'
                   onClick={() =>
                     setCategoryPage(prev =>
                       (prev + 1) * categoriesPerPage < categories.length

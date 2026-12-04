@@ -318,7 +318,7 @@ function QuizCodingRunner ({
     <div className='mb-4 space-y-3 font-sans select-text'>
       <div className='flex items-center justify-between text-xs font-semibold text-slate-700 bg-slate-100/80 px-3 py-2 rounded-lg border border-slate-200'>
         <div className='flex items-center gap-2'>
-          <Code2 className='w-4 h-4 text-orange-500' />
+          <Code2 className='w-4 h-4 text-sky-500' />
           <span>
             Language:{' '}
             <strong className='text-slate-900 capitalize'>
@@ -363,7 +363,7 @@ function QuizCodingRunner ({
         <div className='relative bg-[#1e232a] rounded-lg border border-slate-700 px-4 py-3 font-mono text-xs text-slate-300 overflow-x-auto'>
           <div className='flex items-center justify-between gap-2 mb-2 text-slate-500 text-[10px] border-b border-slate-700/60 pb-1.5'>
             <span className='flex items-center gap-1 font-semibold text-slate-400'>
-              <Code2 className='w-3 h-3 text-orange-400' />
+              <Code2 className='w-3 h-3 text-sky-400' />
               Starter Code / Reference
             </span>
             <span className='bg-slate-700/80 px-1.5 py-0.5 rounded text-slate-400 text-[10px]'>Read-only</span>
@@ -405,7 +405,7 @@ function QuizCodingRunner ({
           placeholder='// Write your code solution here...\n'
           rows={12}
           spellCheck={false}
-          className='w-full p-4 bg-[#1e232a] font-mono text-xs sm:text-sm text-slate-100 leading-relaxed resize-y focus:outline-none focus:ring-1 focus:ring-orange-500/50 placeholder-slate-600'
+          className='w-full p-4 bg-[#1e232a] font-mono text-xs sm:text-sm text-slate-100 leading-relaxed resize-y focus:outline-none focus:ring-1 focus:ring-sky-500/50 placeholder-slate-600'
         />
       </div>
 
@@ -414,7 +414,7 @@ function QuizCodingRunner ({
         <div className='bg-[#181b20] border border-slate-800 rounded-xl p-3.5 font-mono text-xs space-y-2 text-slate-200 select-text'>
           <div className='flex items-center justify-between text-[11px] text-slate-400 border-b border-slate-800 pb-1.5'>
             <span className='flex items-center gap-1.5 font-bold uppercase tracking-wider text-[10px]'>
-              <Terminal className='w-3.5 h-3.5 text-orange-400' />
+              <Terminal className='w-3.5 h-3.5 text-sky-400' />
               Execution Output
             </span>
             {executionTime && (
@@ -1029,16 +1029,16 @@ export default function POPquiz ({
         {/* Background Effects */}
         <div className='hidden md:fixed inset-0 pointer-events-none overflow-hidden z-0'>
           <div className='absolute w-[800px] h-[800px] bg-blue-600/5 -top-40 -right-40 blur-[120px] rounded-full' />
-          <div className='absolute w-[600px] h-[600px] bg-orange-500/5 bottom-0 left-0 blur-[120px] rounded-full' />
+          <div className='absolute w-[600px] h-[600px] bg-sky-500/5 bottom-0 left-0 blur-[120px] rounded-full' />
         </div>
 
         {/* Header Navigation */}
-        <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+        <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
           <AnimatePresence>
             {showAuthButtons && (
               <motion.div
-                initial={{ opacity: 1, y: 40, x: -50 }}
-                exit={{ opacity: 0, y: -50, x: -50 }}
+                initial={{ opacity: 1, y: 0, x: 0 }}
+                exit={{ opacity: 0, y: -30, x: 0 }}
               >
                 <Suspense fallback={null}>
                   <AuthFloatingButtons />
@@ -1179,16 +1179,16 @@ export default function POPquiz ({
         {/* Background Effects */}
         <div className='hidden md:fixed inset-0 pointer-events-none overflow-hidden z-0'>
           <div className='absolute w-[800px] h-[800px] bg-blue-600/5 -top-40 -right-40 blur-[120px] rounded-full' />
-          <div className='absolute w-[600px] h-[600px] bg-orange-500/5 bottom-0 left-0 blur-[120px] rounded-full' />
+          <div className='absolute w-[600px] h-[600px] bg-sky-500/5 bottom-0 left-0 blur-[120px] rounded-full' />
         </div>
 
         {/* Header Navigation */}
-        <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+        <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
           <AnimatePresence>
             {showAuthButtons && (
               <motion.div
-                initial={{ opacity: 1, y: 40, x: -50 }}
-                exit={{ opacity: 0, y: -50, x: -50 }}
+                initial={{ opacity: 1, y: 0, x: 0 }}
+                exit={{ opacity: 0, y: -30, x: 0 }}
               >
                 <Suspense fallback={null}>
                   <AuthFloatingButtons />
@@ -1226,14 +1226,14 @@ export default function POPquiz ({
             {/* Header */}
             <div className='border-b border-slate-100 pb-5 flex items-center justify-between'>
               <div>
-                <span className='px-2.5 py-1 rounded-md bg-orange-50 text-orange-600 font-semibold text-xs border border-orange-200/60 inline-block mb-2'>
+                <span className='px-2.5 py-1 rounded-md bg-sky-50 text-blue-600 font-semibold text-xs border border-sky-200/60 inline-block mb-2'>
                   Placement Program
                 </span>
                 <h1 className='text-xl sm:text-2xl font-bold text-slate-900'>
                   Technical Assessment Guidelines
                 </h1>
               </div>
-              <FileText className='w-10 h-10 text-orange-500/20 hidden sm:block' />
+              <FileText className='w-10 h-10 text-sky-500/20 hidden sm:block' />
             </div>
 
             {/* Assessment Quick Stats */}
@@ -1243,7 +1243,7 @@ export default function POPquiz ({
                   Duration
                 </span>
                 <div className='font-semibold text-slate-800 flex items-center gap-1.5 text-sm'>
-                  <Clock className='w-4 h-4 text-orange-500' />
+                  <Clock className='w-4 h-4 text-sky-500' />
                   {prefetchLoading
                     ? 'Loading...'
                     : `${Math.floor(instructionDurationSeconds / 60)} Minutes`}
@@ -1268,7 +1268,7 @@ export default function POPquiz ({
                   Proctoring
                 </span>
                 <div className='font-semibold text-slate-800 flex items-center gap-1.5 text-sm'>
-                  <ShieldAlert className='w-4 h-4 text-orange-500' />
+                  <ShieldAlert className='w-4 h-4 text-sky-500' />
                   Strict Anti-Cheat
                 </div>
               </div>
@@ -1278,7 +1278,7 @@ export default function POPquiz ({
                   Format
                 </span>
                 <div className='font-semibold text-slate-800 flex items-center gap-1.5 text-sm'>
-                  <Award className='w-4 h-4 text-orange-500' />
+                  <Award className='w-4 h-4 text-sky-500' />
                   Multiple Choice / Coding
                 </div>
               </div>
@@ -1287,7 +1287,7 @@ export default function POPquiz ({
             {/* Rules List */}
             <div className='space-y-3 text-xs text-slate-700 leading-relaxed border-t border-slate-100 pt-4'>
               <h3 className='font-semibold text-slate-900 text-sm flex items-center gap-2'>
-                <AlertCircle className='w-4 h-4 text-orange-500' />
+                <AlertCircle className='w-4 h-4 text-sky-500' />
                 Proctoring Rules & Instructions:
               </h3>
 
@@ -1347,7 +1347,7 @@ export default function POPquiz ({
                 type='button'
                 onClick={handleStartTest}
                 disabled={loading || noTestAvailable}
-                className='px-6 py-3 rounded-xl font-bold text-xs bg-orange-500 hover:bg-orange-600 text-white transition-all shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-orange-500'
+                className='px-6 py-3 rounded-xl font-bold text-xs bg-sky-500 hover:bg-blue-600 text-white transition-all shadow-md flex items-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-sky-500'
               >
                 {loading ? (
                   <>
@@ -1412,7 +1412,7 @@ export default function POPquiz ({
                 exit={{ scale: 0.95, opacity: 0, y: 20 }}
                 className='bg-white rounded-3xl p-6 max-w-lg w-full shadow-2xl border border-slate-200 text-center'
               >
-                <div className='mx-auto mb-4 w-12 h-12 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center'>
+                <div className='mx-auto mb-4 w-12 h-12 rounded-full bg-sky-100 text-blue-600 flex items-center justify-center'>
                   <AlertCircle className='w-6 h-6' />
                 </div>
                 <h3 className='text-lg font-bold text-slate-900'>
@@ -1429,7 +1429,7 @@ export default function POPquiz ({
                     setShowPreviewErrorModal(false)
                     navigate('/')
                   }}
-                  className='mt-6 inline-flex items-center justify-center rounded-full bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-orange-600 transition'
+                  className='mt-6 inline-flex items-center justify-center rounded-full bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-blue-600 transition'
                 >
                   Close
                 </button>
@@ -1484,16 +1484,16 @@ export default function POPquiz ({
       {/* Background Effects */}
       <div className='hidden md:fixed inset-0 pointer-events-none overflow-hidden z-0'>
         <div className='absolute w-[800px] h-[800px] bg-blue-600/5 -top-40 -right-40 blur-[120px] rounded-full' />
-        <div className='absolute w-[600px] h-[600px] bg-orange-500/5 bottom-0 left-0 blur-[120px] rounded-full' />
+        <div className='absolute w-[600px] h-[600px] bg-sky-500/5 bottom-0 left-0 blur-[120px] rounded-full' />
       </div>
 
       {/* Header Navigation */}
-      <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+      <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
         <AnimatePresence>
           {showAuthButtons && (
             <motion.div
-              initial={{ opacity: 1, y: 40, x: -50 }}
-              exit={{ opacity: 0, y: -50, x: -50 }}
+              initial={{ opacity: 1, y: 0, x: 0 }}
+              exit={{ opacity: 0, y: -30, x: 0 }}
             >
               <Suspense fallback={null}>
                 <AuthFloatingButtons />
@@ -1551,7 +1551,7 @@ export default function POPquiz ({
               </p>
               <button
                 onClick={() => setShowWarningModal(false)}
-                className='w-full py-2.5 bg-orange-500 text-white font-bold text-xs rounded-xl shadow-md hover:bg-orange-600 transition-all cursor-pointer'
+                className='w-full py-2.5 bg-sky-500 text-white font-bold text-xs rounded-xl shadow-md hover:bg-blue-600 transition-all cursor-pointer'
               >
                 I Understand & Return to Test
               </button>
@@ -1569,7 +1569,7 @@ export default function POPquiz ({
           <div className='flex items-center gap-3'>
             <h2 className='text-sm sm:text-base font-bold text-slate-800 flex items-center gap-2'>
               Technical Assessment
-              <span className='text-[10px] font-semibold bg-orange-50 text-orange-600 px-2 py-0.5 rounded-md border border-orange-200/60'>
+              <span className='text-[10px] font-semibold bg-sky-50 text-blue-600 px-2 py-0.5 rounded-md border border-sky-200/60'>
                 Placement Program
               </span>
             </h2>
@@ -1580,7 +1580,7 @@ export default function POPquiz ({
               type='button'
               onClick={() => handleSubmitTest(false)}
               disabled={isSubmitting}
-              className='px-4 py-1.5 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition-all shadow-2xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer'
+              className='px-4 py-1.5 rounded-lg bg-sky-500 hover:bg-blue-600 text-white text-xs font-bold transition-all shadow-2xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer'
             >
               {isSubmitting ? (
                 <Loader2 className='w-3 h-3 animate-spin' />
@@ -1610,7 +1610,7 @@ export default function POPquiz ({
               >
                 <div className='flex items-center justify-between mb-4'>
                   <div className='flex items-center gap-2'>
-                    <span className='px-2.5 py-0.5 rounded-md bg-orange-50 text-orange-600 font-bold text-xs border border-orange-200/60'>
+                    <span className='px-2.5 py-0.5 rounded-md bg-sky-50 text-blue-600 font-bold text-xs border border-sky-200/60'>
                       Q{currentQuestionIdx + 1} / {questionCount}
                     </span>
                     <span className='text-xs text-slate-400 hidden sm:inline-block'>
@@ -1651,7 +1651,7 @@ export default function POPquiz ({
                   <div className='relative bg-[#1e232a] rounded-lg border border-slate-800 p-3 font-mono text-xs text-slate-100 mb-4 overflow-x-auto select-none'>
                     <div className='flex items-center justify-between pb-1.5 mb-2 border-b border-slate-700/60 text-slate-400 text-[10px]'>
                       <span className='flex items-center gap-1'>
-                        <Code2 className='w-3 h-3 text-orange-400' />
+                        <Code2 className='w-3 h-3 text-sky-400' />
                         Code Sample
                       </span>
                     </div>
@@ -1708,7 +1708,7 @@ export default function POPquiz ({
                           }
                           className={`w-full text-left px-3.5 py-3 rounded-xl border transition-all flex items-center justify-between cursor-pointer ${
                             isSelected
-                              ? 'bg-orange-50/90 border-orange-500 text-slate-900 shadow-2xs font-semibold'
+                              ? 'bg-sky-50/90 border-sky-500 text-slate-900 shadow-2xs font-semibold'
                               : 'bg-slate-50/60 border-slate-200/80 hover:border-slate-300 hover:bg-slate-100/60 text-slate-700'
                           }`}
                         >
@@ -1716,7 +1716,7 @@ export default function POPquiz ({
                             <div
                               className={`w-6 h-6 rounded-lg flex items-center justify-center font-bold text-xs transition-all shrink-0 ${
                                 isSelected
-                                  ? 'bg-orange-500 text-white'
+                                  ? 'bg-sky-500 text-white'
                                   : 'bg-slate-200 text-slate-600'
                               }`}
                             >
@@ -1729,7 +1729,7 @@ export default function POPquiz ({
                           <div
                             className={`w-4 h-4 rounded-full border flex items-center justify-center transition-all shrink-0 ${
                               isSelected
-                                ? 'border-orange-500 bg-orange-500'
+                                ? 'border-sky-500 bg-sky-500'
                                 : 'border-slate-300 bg-white'
                             }`}
                           >
@@ -1766,7 +1766,7 @@ export default function POPquiz ({
                         handleSubmitTest(false)
                       }
                     }}
-                    className='px-5 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold transition-all shadow-2xs flex items-center gap-1 cursor-pointer'
+                    className='px-5 py-2 rounded-lg bg-sky-500 hover:bg-blue-600 text-white text-xs font-bold transition-all shadow-2xs flex items-center gap-1 cursor-pointer'
                   >
                     {currentQuestionIdx < questionCount - 1 ? (
                       <>
@@ -1791,7 +1791,7 @@ export default function POPquiz ({
             <div className='bg-white border border-slate-200/90 rounded-xl p-4 shadow-2xs flex items-center justify-between'>
               <div>
                 <div className='flex items-center gap-1.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1'>
-                  <Clock className='w-3.5 h-3.5 text-orange-500' />
+                  <Clock className='w-3.5 h-3.5 text-sky-500' />
                   Time Remaining
                 </div>
                 <div
@@ -1822,7 +1822,7 @@ export default function POPquiz ({
                     r='19'
                     stroke='currentColor'
                     strokeWidth='4'
-                    className='text-orange-500 transition-all duration-300'
+                    className='text-sky-500 transition-all duration-300'
                     fill='transparent'
                     strokeDasharray={2 * Math.PI * 19}
                     strokeDashoffset={
@@ -1857,7 +1857,7 @@ export default function POPquiz ({
                   Answered
                 </div>
                 <div className='flex items-center gap-1.5'>
-                  <div className='w-2.5 h-2.5 rounded-md bg-orange-500' />
+                  <div className='w-2.5 h-2.5 rounded-md bg-sky-500' />
                   Current
                 </div>
                 <div className='flex items-center gap-1.5'>
@@ -1885,7 +1885,7 @@ export default function POPquiz ({
 
                   if (isCurrent) {
                     style =
-                      'bg-orange-500 text-white font-extrabold shadow-2xs border-orange-600'
+                      'bg-sky-500 text-white font-extrabold shadow-2xs border-blue-600'
                   } else if (isAnswered) {
                     style =
                       'bg-emerald-100 text-emerald-800 font-bold border-emerald-200'

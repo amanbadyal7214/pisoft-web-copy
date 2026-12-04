@@ -137,10 +137,10 @@ export function Example() {
               <div className="text-3xl sm:text-5xl md:text-7xl font-bebas tracking-wide bg-clip-text text-transparent bg-white/80">
                 Pisoft
               </div>
-              <div className="text-3xl sm:text-5xl md:text-7xl font-bebas tracking-wide bg-clip-text text-transparent bg-orange-400/80">
+              <div className="text-3xl sm:text-5xl md:text-7xl font-bebas tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5]">
                 Informatics
               </div>
-              <div className="text-xl sm:text-2xl md:text-6xl font-bebas tracking-wide bg-clip-text text-transparent bg-orange-400/80">
+              <div className="text-xl sm:text-2xl md:text-6xl font-bebas tracking-wide bg-clip-text text-transparent bg-sky-400/90">
                 Contact
               </div>
               <div className="text-base sm:text-lg md:text-2xl font-bebas tracking-wide bg-clip-text text-transparent bg-white/80">

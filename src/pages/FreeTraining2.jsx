@@ -43,7 +43,7 @@ import { SiTensorflow } from 'react-icons/si';
 /* ---------- Data ---------- */
 
 const technologies = [
-  { title: 'Java Development', desc: 'Core Java, Spring Boot, Microservices & OOP architecture', icon: FaJava, tone: '#F07C22', tag: 'High Demand' },
+  { title: 'Java Development', desc: 'Core Java, Spring Boot, Microservices & OOP architecture', icon: FaJava, tone: '#0EA5E9', tag: 'High Demand' },
   { title: 'Python Programming', desc: 'Data structures, scripting, automation & backend APIs', icon: FaPython, tone: '#2563EB', tag: 'Versatile' },
   { title: 'Data Science', desc: 'Statistical modeling, wrangling, Pandas, NumPy & visuals', icon: Compass, tone: '#059669', tag: 'Trending' },
   { title: 'MERN Stack', desc: 'Full stack with MongoDB, Express.js, React & Node.js', icon: FaReact, tone: '#0891B2', tag: 'Industry Standard' },
@@ -171,7 +171,7 @@ function CertificateCard() {
             initial={{ opacity: 0, scale: 2.6, rotate: -30 }}
             animate={{ opacity: 1, scale: 1, rotate: -14 }}
             transition={{ delay: 1.5, type: 'spring', stiffness: 260, damping: 14 }}
-            className='flex h-20 w-20 flex-col items-center justify-center rounded-full border-[3px] border-[#F07C22] text-[#F07C22]'
+            className='flex h-20 w-20 flex-col items-center justify-center rounded-full border-[3px] border-[#0EA5E9] text-[#0EA5E9]'
           >
             <Stamp className='h-6 w-6' />
             <span className='mt-1 font-INB text-[11px] leading-tight font-bold'>CERTIFIED</span>
@@ -181,7 +181,7 @@ function CertificateCard() {
 
       <motion.div
         aria-hidden
-        className='absolute -left-3 -top-4 rounded-xl border-2 border-[#081f5c] bg-[#F07C22] px-3.5 py-1.5 font-INB text-xs sm:text-sm text-white sm:-left-5 shadow-sm'
+        className='absolute -left-3 -top-4 rounded-xl border-2 border-[#081f5c] bg-[#0EA5E9] px-3.5 py-1.5 font-INB text-xs sm:text-sm text-white sm:-left-5 shadow-sm'
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0, rotate: -3 }}
         transition={{ delay: 1, duration: 0.6, ease }}
@@ -204,7 +204,7 @@ function Ticker() {
       >
         {items.map((t, i) => (
           <span key={i} className='flex items-center gap-2 font-INB text-sm text-white'>
-            <t.icon className='h-5 w-5 text-[#F07C22]' />
+            <t.icon className='h-5 w-5 text-[#0EA5E9]' />
             {t.title}
           </span>
         ))}
@@ -221,7 +221,7 @@ function TechRow({ tech, open, onToggle }) {
       <button
         onClick={onToggle}
         aria-expanded={open}
-        className='flex w-full items-center gap-4 py-3.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#F07C22]'
+        className='flex w-full items-center gap-4 py-3.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#0EA5E9]'
       >
         <motion.span
           animate={{ backgroundColor: open ? tech.tone : '#eef3ff', color: open ? '#fff' : tech.tone }}
@@ -233,7 +233,7 @@ function TechRow({ tech, open, onToggle }) {
         <span className='hidden rounded-full border border-[#081f5c]/25 px-2.5 py-0.5 font-in text-xs text-[#081f5c]/70 sm:block'>
           {tech.tag}
         </span>
-        <motion.span animate={{ rotate: open ? 90 : 0 }} className='text-[#F07C22]'>
+        <motion.span animate={{ rotate: open ? 90 : 0 }} className='text-[#0EA5E9]'>
           <ArrowRight className='h-4 w-4' />
         </motion.span>
       </button>
@@ -268,7 +268,7 @@ export default function FreeTraining() {
   const bar = useSpring(pageProgress, { stiffness: 120, damping: 25 });
 
   return (
-    <main className='relative w-full overflow-clip bg-[#f5f8ff] text-[#081f5c] selection:bg-[#F07C22] selection:text-white'>
+    <main className='relative w-full overflow-clip bg-[#f5f8ff] text-[#081f5c] selection:bg-[#0EA5E9] selection:text-white'>
       <Helmet>
         <title>Free Training Program | Be Certified Technology Expert | Pisoft Informatics</title>
         <meta
@@ -286,17 +286,17 @@ export default function FreeTraining() {
       </Helmet>
 
       {/* Reading progress */}
-      <motion.div style={{ scaleX: bar }} className='fixed left-0 top-0 z-[60] h-1 w-full origin-left bg-[#F07C22]' />
+      <motion.div style={{ scaleX: bar }} className='fixed left-0 top-0 z-[60] h-1 w-full origin-left bg-[#0EA5E9]' />
 
       <SocialLinks className='hidden lg:block' />
 
       {/* Desktop header */}
-      <div className='fixed -top-9 left-0 z-50 hidden w-full lg:block'>
+      <div className='fixed top-0 left-0 z-50 hidden w-full lg:block pt-2 px-4 xl:px-8'>
         <AnimatePresence>
           {showAuthButtons && (
             <motion.div
-              initial={{ opacity: 1, y: 40, x: -50 }}
-              exit={{ opacity: 0, y: -50, x: -50 }}
+              initial={{ opacity: 1, y: 0, x: 0 }}
+              exit={{ opacity: 0, y: -30, x: 0 }}
               transition={{ duration: 0.3 }}
             >
               <AuthFloatingButtons />
@@ -339,9 +339,9 @@ export default function FreeTraining() {
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease }}
-              className='mb-4 inline-flex items-center gap-2 rounded-full border border-[#F07C22]/30 bg-orange-50 px-4 py-1.5 font-INB text-xs text-[#c2560a]'
+              className='mb-4 inline-flex items-center gap-2 rounded-full border border-[#0EA5E9]/30 bg-sky-50 px-4 py-1.5 font-INB text-xs text-[#c2560a]'
             >
-              <Sparkles className='h-3.5 w-3.5 text-[#F07C22]' />
+              <Sparkles className='h-3.5 w-3.5 text-[#0EA5E9]' />
               <span>No Registration Fee, No course Fee.</span>
             </motion.div>
 
@@ -357,7 +357,7 @@ export default function FreeTraining() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.7, ease }}
-              className='mt-3 font-INB text-lg text-[#F07C22] sm:text-2xl'
+              className='mt-3 font-INB text-lg text-[#0EA5E9] sm:text-2xl'
             >
               Build your own Real Projects online
             </motion.h2>
@@ -373,7 +373,7 @@ export default function FreeTraining() {
                 href='https://www.careerlief.com'
                 target='_blank'
                 rel='noopener noreferrer'
-                className='font-bold text-[#F07C22] underline underline-offset-4 hover:text-[#081f5c] transition'
+                className='font-bold text-[#0EA5E9] underline underline-offset-4 hover:text-[#081f5c] transition'
               >
                 www.careerlief.com
               </a>{' '}
@@ -394,14 +394,14 @@ export default function FreeTraining() {
                 whileTap={{ x: 2, y: 2, boxShadow: '0px 0px 0 #081f5c' }}
                 initial={false}
                 style={{ boxShadow: '3px 3px 0 #081f5c' }}
-                className='inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#081f5c] bg-[#F07C22] px-6 py-3.5 font-INB text-sm text-white sm:text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#081f5c]'
+                className='inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#081f5c] bg-[#0EA5E9] px-6 py-3.5 font-INB text-sm text-white sm:text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#081f5c]'
               >
                 Join our Free Self Learning Program
                 <ExternalLink className='h-4 w-4' />
               </motion.a>
               <a
                 href='#features'
-                className='inline-flex items-center gap-2 px-3 py-2 font-in text-sm font-semibold text-[#081f5c] hover:text-[#F07C22] transition'
+                className='inline-flex items-center gap-2 px-3 py-2 font-in text-sm font-semibold text-[#081f5c] hover:text-[#0EA5E9] transition'
               >
                 Explore Features & Access
                 <ArrowRight className='h-4 w-4' />
@@ -437,7 +437,7 @@ export default function FreeTraining() {
               <p>
                 We are bringing <strong>Free Self Learning Program</strong> as a great opportunity for students to learn from the comfort of their homes, study at their own pace, test their knowledge and be a <strong>Certified Technology Expert</strong> much before your actual training starts.
               </p>
-              <div className='rounded-xl border-l-4 border-[#F07C22] bg-orange-50/80 p-4 text-[#081f5c] font-medium'>
+              <div className='rounded-xl border-l-4 border-[#0EA5E9] bg-sky-50/80 p-4 text-[#081f5c] font-medium'>
                 Certified Technology Experts shall work on real projects with industry expert’s guidance from the day one when their actual training starts.
               </div>
             </div>
@@ -446,7 +446,7 @@ export default function FreeTraining() {
           {/* Features Column */}
           <div id='features' className='space-y-4'>
             <div className='flex items-center gap-2 mb-3'>
-              <CheckCircle2 className='h-6 w-6 text-[#F07C22]' />
+              <CheckCircle2 className='h-6 w-6 text-[#0EA5E9]' />
               <h4 className='font-INB text-xl sm:text-2xl text-[#081f5c]'>Features:</h4>
             </div>
 
@@ -461,7 +461,7 @@ export default function FreeTraining() {
                   whileHover={{ x: 6 }}
                   className='flex items-start gap-4 rounded-2xl border-2 border-[#081f5c]/15 bg-white p-4 shadow-sm transition hover:shadow-md'
                 >
-                  <span className='flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-[#081f5c] text-[#F07C22]'>
+                  <span className='flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-[#081f5c] text-[#0EA5E9]'>
                     <p.icon className='h-5 w-5' />
                   </span>
                   <div>
@@ -479,7 +479,7 @@ export default function FreeTraining() {
       <section className='bg-white px-4 py-12 sm:px-6 sm:py-16 lg:px-8 border-y-2 border-[#081f5c]/10'>
         <div className='mx-auto max-w-4xl'>
           <div className='text-center mb-8'>
-            <span className='inline-block rounded-full bg-orange-100 px-3 py-1 font-INB text-xs text-[#c2560a] uppercase tracking-wider mb-2'>
+            <span className='inline-block rounded-full bg-sky-100 px-3 py-1 font-INB text-xs text-[#c2560a] uppercase tracking-wider mb-2'>
               Technologies
             </span>
             <h2 className='font-INB text-2xl sm:text-3xl text-[#081f5c]'>Pick a technology. Start learning.</h2>
@@ -498,7 +498,7 @@ export default function FreeTraining() {
       <section id='learning-path' className='px-4 py-12 sm:px-6 sm:py-16 lg:px-8 bg-[#f5f8ff]'>
         <div className='mx-auto max-w-4xl'>
           <div className='flex items-center gap-2 mb-2'>
-            <Award className='h-6 w-6 text-[#F07C22]' />
+            <Award className='h-6 w-6 text-[#0EA5E9]' />
             <h2 className='font-INB text-2xl sm:text-3xl text-[#081f5c]'>After registration you get access to:</h2>
           </div>
           <p className='max-w-xl font-in text-sm text-slate-600'>
@@ -509,7 +509,7 @@ export default function FreeTraining() {
             <div className='absolute bottom-0 left-[21px] top-0 w-0.5 rounded bg-[#081f5c]/10' />
             <motion.div
               style={{ scaleY: line }}
-              className='absolute bottom-0 left-[21px] top-0 w-0.5 origin-top rounded bg-[#F07C22]'
+              className='absolute bottom-0 left-[21px] top-0 w-0.5 origin-top rounded bg-[#0EA5E9]'
             />
 
             <ol className='space-y-6'>
@@ -524,7 +524,7 @@ export default function FreeTraining() {
                 >
                   <motion.span
                     initial={{ scale: 0.6, backgroundColor: '#ffffff' }}
-                    whileInView={{ scale: 1, backgroundColor: '#F07C22' }}
+                    whileInView={{ scale: 1, backgroundColor: '#0EA5E9' }}
                     viewport={{ once: true, margin: '-25% 0px -25% 0px' }}
                     transition={{ type: 'spring', stiffness: 260, damping: 16 }}
                     className='relative z-10 flex h-11 w-11 flex-none items-center justify-center rounded-full border-2 border-[#081f5c] text-white'
@@ -556,12 +556,12 @@ export default function FreeTraining() {
             aria-hidden
             animate={{ rotate: 360 }}
             transition={{ duration: 40, ease: 'linear', repeat: Infinity }}
-            className='pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border-[3px] border-dashed border-[#F07C22]/50'
+            className='pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border-[3px] border-dashed border-[#0EA5E9]/50'
           />
           <h2 className='relative font-INB text-2xl leading-tight sm:text-3xl lg:text-4xl'>
             Be Certified Technology Expert
           </h2>
-          <p className='relative font-INB text-base sm:text-lg text-[#F07C22] mt-2'>
+          <p className='relative font-INB text-base sm:text-lg text-[#0EA5E9] mt-2'>
             Build your own Real Projects online
           </p>
           <p className='relative mx-auto mt-3 max-w-xl font-in text-sm text-white/85 leading-relaxed'>
@@ -575,7 +575,7 @@ export default function FreeTraining() {
               rel='noopener noreferrer'
               whileHover={{ scale: 1.05, rotate: -1 }}
               whileTap={{ scale: 0.97 }}
-              className='inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F07C22] px-7 py-3.5 font-INB text-sm text-white sm:w-auto shadow-lg'
+              className='inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0EA5E9] px-7 py-3.5 font-INB text-sm text-white sm:w-auto shadow-lg'
             >
               Join our Free Self Learning Program
               <ExternalLink className='h-4 w-4' />

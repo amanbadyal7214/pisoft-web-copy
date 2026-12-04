@@ -86,7 +86,7 @@ const ImageComponent = ({ card }) => {
         className='object-cover absolute inset-0 h-full w-full transition duration-200'
         alt={card.alt || 'thumbnail'}
       />
-      <div className='absolute inset-0 text-center flex items-center justify-center bg-orange-300 bg-opacity-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg pointer-events-none z-20'>
+      <div className='absolute inset-0 text-center flex items-center justify-center bg-sky-300 bg-opacity-100 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-lg pointer-events-none z-20'>
         <span className='text-blue-950 font-INB text-2xl text-center'>
           {card.title}
         </span>

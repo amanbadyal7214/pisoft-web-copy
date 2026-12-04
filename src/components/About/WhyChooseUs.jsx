@@ -50,7 +50,7 @@ const WhyUs = () => {
       />
 
       <div className="flex flex-row justify-center items-center gap-12">
-        <div className="bg-orange-100 hidden rounded-full w-[200px] h-[200px] lg:w-[250px] lg:h-[250px] lg:flex flex-col items-center justify-center text-gray-800 text-sm md:text-[0.9rem] px-5 text-center shadow-inner hover:scale-105 transform transition-all ease-in-out">
+        <div className="bg-sky-100 hidden rounded-full w-[200px] h-[200px] lg:w-[250px] lg:h-[250px] lg:flex flex-col items-center justify-center text-gray-800 text-sm md:text-[0.9rem] px-5 text-center shadow-inner hover:scale-105 transform transition-all ease-in-out">
           <p className="mb-2">We provide exceptional service with unmatched dedication.</p>
           <p>Your satisfaction is our mission. Discover the difference.</p>
         </div>
@@ -58,7 +58,7 @@ const WhyUs = () => {
         <div className="flex flex-col gap-6">
           {features.map((feature, index) => {
             const Icon = iconList[index % iconList.length] || FaQuestion;
-            const bgColor = ['bg-blue-950', 'bg-orange-400', 'bg-blue-950', 'bg-orange-400'][index % 4];
+            const bgColor = ['bg-blue-950', 'bg-sky-400', 'bg-blue-950', 'bg-sky-400'][index % 4];
 
             return (
               <div key={feature.id || index} className="feature-item flex items-start gap-4">

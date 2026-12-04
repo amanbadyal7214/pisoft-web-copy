@@ -166,7 +166,7 @@ const ClientProjects = ({ filterCategory, showAll = false }) => {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className={`px-6 py-2.5 rounded-full font-INB text-xs md:text-sm transition-all duration-300 ${activeTab === tab.id
-                  ? 'bg-orange-500 text-white shadow-lg scale-105'
+                  ? 'bg-sky-500 text-white shadow-lg scale-105'
                   : 'bg-white text-blue-950 border border-blue-100 hover:bg-blue-50 shadow-sm'
                   }`}
               >
@@ -197,7 +197,7 @@ const ClientProjects = ({ filterCategory, showAll = false }) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4, delay: (index % 3) * 0.08 }}
                 viewport={{ once: true, margin: '-30px' }}
-                className={`relative group break-inside-avoid rounded-xl border-2 border-slate-200/80 hover:border-[#F07C22] bg-white p-1 transition-all duration-300 transform hover:shadow-xl ${isStaggered}`}
+                className={`relative group break-inside-avoid rounded-xl border-2 border-slate-200/80 hover:border-[#0EA5E9] bg-white p-1 transition-all duration-300 transform hover:shadow-xl ${isStaggered}`}
               >
                 {/* Background Image (Original with Asymmetric Frame Fit) */}
                 <div className={`w-full overflow-hidden rounded-lg ${currentAspect} relative bg-slate-900 flex items-center justify-center`}>
@@ -223,7 +223,7 @@ const ClientProjects = ({ filterCategory, showAll = false }) => {
                   <div className="absolute inset-0 bg-white/30 backdrop-blur-[2px]"></div>
 
                   {/* Pop Out Card */}
-                  <div className="relative w-[85%] h-[85%] border-[6px] border-[#F07C22] shadow-2xl transform scale-90 group-hover:scale-100 transition-transform duration-500 pointer-events-auto overflow-hidden">
+                  <div className="relative w-[85%] h-[85%] border-[6px] border-[#0EA5E9] shadow-2xl transform scale-90 group-hover:scale-100 transition-transform duration-500 pointer-events-auto overflow-hidden">
                     <img
                       src={project.image_url}
                       alt={project.caption || 'Project'}
@@ -265,7 +265,7 @@ const ClientProjects = ({ filterCategory, showAll = false }) => {
         <div className="mt-12 flex justify-center">
           <button
             onClick={() => navigate(filterCategory ? `/all-projects?category=${encodeURIComponent(filterCategory)}` : '/all-projects')}
-            className="px-8 py-3 bg-blue-950 text-white font-INB rounded-full hover:bg-blue-900 border-2 border-transparent hover:border-[#F07C22] transition-all shadow-lg"
+            className="px-8 py-3 bg-blue-950 text-white font-INB rounded-full hover:bg-blue-900 border-2 border-transparent hover:border-[#0EA5E9] transition-all shadow-lg"
           >
             SHOW MORE
           </button>

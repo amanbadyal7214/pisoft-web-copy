@@ -52,14 +52,14 @@ export const Timeline = ({ data }) => {
                 <div className="h-10 absolute left-3 md:left-3 w-10 rounded-full bg-[#fef9f5] flex items-center justify-center">
                   <div className="h-4 w-4 rounded-full bg-[#eca762] border border-[#f08419] p-2" />
                 </div>
-                <div className="hidden md:block text-xl md:pl-20 md:text-3xl font-INB text-[#F07C22]">
+                <div className="hidden md:block text-xl md:pl-20 md:text-3xl font-INB text-[#0EA5E9]">
                   {item.title}
                 </div>
               </div>
 
               {/* Content block */}
               <div className="relative pl-20 pr-4 md:pl-4 w-full">
-                <div className="md:hidden block text-2xl mb-4 text-left font-INB text-[#F07C22]">
+                <div className="md:hidden block text-2xl mb-4 text-left font-INB text-[#0EA5E9]">
                   {item.title}
                 </div>
                 {item.content}

@@ -140,7 +140,7 @@ function Form() {
                             value={formData.firstName}
                             onChange={handleChange}
                             required
-                            className="w-full border-b border-gray-400 placeholder-gray-700 bg-transparent focus:outline-none focus:border-orange-500 p-1 placeholder:font-INB tracking-widest"
+                            className="w-full border-b border-gray-400 placeholder-gray-700 bg-transparent focus:outline-none focus:border-sky-500 p-1 placeholder:font-INB tracking-widest"
                         />
                     </div>
 
@@ -155,7 +155,7 @@ function Form() {
                             value={formData.lastName}
                             onChange={handleChange}
                             required
-                            className="w-full border-b border-gray-400 placeholder-gray-700 bg-transparent focus:outline-none focus:border-orange-500 p-1 placeholder:font-INB tracking-widest"
+                            className="w-full border-b border-gray-400 placeholder-gray-700 bg-transparent focus:outline-none focus:border-sky-500 p-1 placeholder:font-INB tracking-widest"
                         />
                     </div>
                 </div>
@@ -173,7 +173,7 @@ function Form() {
                             value={formData.email}
                             onChange={handleChange}
                             required
-                            className="w-full border-b border-gray-400 placeholder-gray-700 bg-transparent focus:outline-none focus:border-orange-500 p-1 placeholder:font-INB tracking-widest"
+                            className="w-full border-b border-gray-400 placeholder-gray-700 bg-transparent focus:outline-none focus:border-sky-500 p-1 placeholder:font-INB tracking-widest"
                         />
                     </div>
 
@@ -188,7 +188,7 @@ function Form() {
                             value={formData.mobileNo}
                             onChange={handleChange}
                             required
-                            className="w-full border-b border-gray-400 placeholder-gray-700 bg-transparent focus:outline-none focus:border-orange-500 p-1 placeholder:font-INB tracking-widest"
+                            className="w-full border-b border-gray-400 placeholder-gray-700 bg-transparent focus:outline-none focus:border-sky-500 p-1 placeholder:font-INB tracking-widest"
                         />
                     </div>
                 </div>
@@ -204,7 +204,7 @@ function Form() {
                         value={formData.subject}
                         onChange={handleChange}
                         required
-                        className="w-full border-b border-gray-400 placeholder-gray-700 bg-transparent focus:outline-none focus:border-orange-500 p-1 placeholder:font-INB tracking-widest"
+                        className="w-full border-b border-gray-400 placeholder-gray-700 bg-transparent focus:outline-none focus:border-sky-500 p-1 placeholder:font-INB tracking-widest"
                     />
                 </div>
 
@@ -219,7 +219,7 @@ function Form() {
                         value={formData.message}
                         onChange={handleChange}
                         required
-                        className="w-full border-b border-gray-400 placeholder-gray-700 bg-transparent focus:outline-none focus:border-orange-500 p-1 resize-none placeholder:font-INB tracking-widest"
+                        className="w-full border-b border-gray-400 placeholder-gray-700 bg-transparent focus:outline-none focus:border-sky-500 p-1 resize-none placeholder:font-INB tracking-widest"
                     />
                 </div>
 
@@ -230,7 +230,7 @@ function Form() {
 
                 <button
                     type="submit"
-                    className="bg-orange-500 hover:bg-orange-600 text-white font-semibold font-INB tracking-widest py-2 px-4 rounded-md"
+                    className="bg-sky-500 hover:bg-blue-600 text-white font-semibold font-INB tracking-widest py-2 px-4 rounded-md"
                 >
                     Submit
                 </button>

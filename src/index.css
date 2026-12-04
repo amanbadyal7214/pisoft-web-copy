@@ -34,6 +34,10 @@
 
 
 :root {
+  --brand-navy: #091642;
+  --brand-cyan: #00B4FF;
+  --brand-blue: #0066FF;
+  --brand-violet: #8B2CF5;
   font-family: inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;

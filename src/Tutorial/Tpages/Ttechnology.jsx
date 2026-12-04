@@ -210,7 +210,7 @@ function CodeSnippetCompiler({ initialCode, label, defaultLangId, techName }) {
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between px-3 sm:px-4 py-2 bg-[#161b22] border-b border-slate-800 text-xs gap-2">
         <div className="flex items-center gap-2">
-          <span className="w-4 h-4 rounded bg-orange-500 text-white font-INB text-[8px] flex items-center justify-center">
+          <span className="w-4 h-4 rounded bg-sky-500 text-white font-INB text-[8px] flex items-center justify-center">
             &lt;&gt;
           </span>
           <span className="text-slate-300 font-INB truncate">
@@ -275,7 +275,7 @@ function CodeSnippetCompiler({ initialCode, label, defaultLangId, techName }) {
           onChange={(e) => setCode(e.target.value)}
           spellCheck="false"
           rows={Math.max(4, lineNumbers.length)}
-          className="w-full bg-transparent text-slate-100 font-mono focus:outline-none resize-none leading-relaxed border-none p-0 selection:bg-orange-500/30"
+          className="w-full bg-transparent text-slate-100 font-mono focus:outline-none resize-none leading-relaxed border-none p-0 selection:bg-sky-500/30"
         />
       </div>
 
@@ -284,7 +284,7 @@ function CodeSnippetCompiler({ initialCode, label, defaultLangId, techName }) {
         <div className="border-t border-slate-800 bg-[#090d12] p-3 font-mono text-xs">
           <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-slate-800/60">
             <div className="flex items-center gap-2 text-slate-800 font-INB text-[10px] uppercase tracking-wider">
-              <Terminal className="w-3.5 h-3.5 text-orange-400" /> Output Console
+              <Terminal className="w-3.5 h-3.5 text-sky-400" /> Output Console
             </div>
             <div className="flex items-center gap-2 text-[10px]">
               {executionTime && (
@@ -308,7 +308,7 @@ function CodeSnippetCompiler({ initialCode, label, defaultLangId, techName }) {
 
           {isRunning && (
             <div className="flex items-center gap-2 text-slate-800 py-1 italic">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-orange-500" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-500" />
               <span>Compiling and executing code...</span>
             </div>
           )}
@@ -694,7 +694,7 @@ export default function Ttechnology() {
     <div className="flex flex-col h-full min-h-0 overflow-hidden bg-white font-in">
       <div className="p-4 border-b border-gray-100 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-orange-500 text-white font-INB text-xs flex items-center justify-center shadow-xs">
+          <div className="w-8 h-8 rounded-lg bg-sky-500 text-white font-INB text-xs flex items-center justify-center shadow-xs">
             PI
           </div>
           <h2 className="font-INB text-black text-base tracking-tight">
@@ -717,7 +717,7 @@ export default function Ttechnology() {
       >
         {isSidebarLoading ? (
           <div className="flex flex-col items-center justify-center py-12 text-slate-800 text-xs gap-2 font-in">
-            <Loader2 className="w-5 h-5 animate-spin text-orange-500" />
+            <Loader2 className="w-5 h-5 animate-spin text-sky-500" />
             <span>Loading modules...</span>
           </div>
         ) : groupedSections.length === 0 ? (
@@ -793,14 +793,14 @@ export default function Ttechnology() {
             <main className="flex-1 w-full bg-white rounded-2xl border border-gray-200/70 p-4 sm:p-6 lg:p-8 shadow-xs min-w-0 flex flex-col justify-between min-h-[500px]">
               {isSidebarLoading || isContentLoading ? (
                 <div className="flex flex-col items-center justify-center my-auto py-24 text-slate-800 gap-3">
-                  <Loader2 className="w-8 h-8 animate-spin text-orange-500" />
+                  <Loader2 className="w-8 h-8 animate-spin text-sky-500" />
                   <span className="text-sm font-INB">
                     Fetching technology details...
                   </span>
                 </div>
               ) : hasNoData ? (
                 <div className="flex flex-col items-center justify-center my-auto py-16 px-4 text-center">
-                  <div className="w-16 h-16 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center mb-4 border border-orange-100 shadow-xs">
+                  <div className="w-16 h-16 rounded-2xl bg-sky-50 text-sky-500 flex items-center justify-center mb-4 border border-sky-100 shadow-xs">
                     <Layers className="w-8 h-8" />
                   </div>
                   <h2 className="text-xl sm:text-2xl font-INB text-black mb-2">
@@ -834,7 +834,7 @@ export default function Ttechnology() {
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={handleTakeTest}
-                        className="px-3 py-1 bg-orange-500 hover:bg-orange-600 text-white rounded-lg text-xs font-INB transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
+                        className="px-3 py-1 bg-sky-500 hover:bg-blue-600 text-white rounded-lg text-xs font-INB transition-all shadow-xs flex items-center gap-1.5 cursor-pointer"
                       >
                         <Award className="w-3.5 h-3.5" />
                         <span>Take a Test</span>
@@ -862,7 +862,7 @@ export default function Ttechnology() {
 
                   {/* Title Banner */}
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="w-9 h-9 rounded-xl bg-orange-500 py-2 text-white font-INB text-xs flex items-center justify-center shadow-xs shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-sky-500 py-2 text-white font-INB text-xs flex items-center justify-center shadow-xs shrink-0">
                       {(
                         activeTopicContent.technologyName || 'java'
                       )
@@ -871,7 +871,7 @@ export default function Ttechnology() {
                     </div>
                     <div>
                       {activeTopicContent.topicName && (
-                        <span className="text-xs font-INB text-orange-600 tracking-wide uppercase">
+                        <span className="text-xs font-INB text-blue-600 tracking-wide uppercase">
                           {activeTopicContent.topicName}
                         </span>
                       )}
@@ -892,7 +892,7 @@ export default function Ttechnology() {
                     activeTopicContent.images.length > 0 && (
                       <div className="my-8 space-y-4">
                         <h3 className="text-xs font-INB uppercase tracking-wider text-black flex items-center gap-1.5">
-                          <ImageIcon className="w-4 h-4 text-orange-500" /> Topic
+                          <ImageIcon className="w-4 h-4 text-sky-500" /> Topic
                           Diagrams & Visuals
                         </h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -949,17 +949,17 @@ export default function Ttechnology() {
                   {nextTopic && (
                     <button
                       onClick={() => selectTopic(nextTopic)}
-                      className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-INB text-xs sm:text-sm shadow-xs transition-all active:scale-98 cursor-pointer group ml-auto"
+                      className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs sm:text-sm shadow-xs transition-all active:scale-98 cursor-pointer group ml-auto"
                     >
                       <div className="text-right truncate max-w-[200px]">
-                        <span className="block text-[10px] uppercase tracking-wider text-orange-200 font-INB">
+                        <span className="block text-[10px] uppercase tracking-wider text-sky-200 font-INB">
                           Next Topic
                         </span>
                         <span className="truncate block font-in">
                           {nextTopic.title}
                         </span>
                       </div>
-                      <ChevronRight className="w-4 h-4 text-orange-200 group-hover:text-white transition-colors" />
+                      <ChevronRight className="w-4 h-4 text-sky-200 group-hover:text-white transition-colors" />
                     </button>
                   )}
                 </div>

@@ -39,7 +39,7 @@ function Technology() {
       <section className='w-full flex flex-col items-start bg-transparent sm:px-2 ml-5 py-4 lg:py-1 mb-3'>
         <BlurText
           text='Explore Our Technologies'
-          className='text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-in text-[#F07C22] leading-tight text-left sm:text-center'
+          className='text-2xl sm:text-3xl md:text-4xl lg:text-4xl font-in text-[#0EA5E9] leading-tight text-left sm:text-center'
           delay={110}
           duration={0.7}
           ease='power3.out'

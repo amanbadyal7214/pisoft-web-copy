@@ -31,7 +31,7 @@ const SocialLinks = () => {
       name: 'Location',
       icon: <FaLocationDot size={18} />,
       href: '/location',
-      style: 'bg-orange-400',
+      style: 'bg-sky-400',
     },
   ];
 

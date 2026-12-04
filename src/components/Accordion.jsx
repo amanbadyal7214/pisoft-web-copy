@@ -20,7 +20,7 @@ export default function Accordion({ title, children, initiallyOpen = false }) {
         className={`overflow-hidden transition-all duration-300 ease-in-out w-full ${isOpen ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
           }`}
       >
-        <div className="py-2 text-sm text-orange-400 text-center">
+        <div className="py-2 text-sm text-sky-400 text-center">
           {children}
         </div>
       </div>

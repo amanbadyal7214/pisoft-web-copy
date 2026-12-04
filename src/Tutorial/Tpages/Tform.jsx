@@ -754,16 +754,16 @@ export default function TForm () {
       {/* Background Effects */}
       <div className='hidden md:fixed inset-0 pointer-events-none overflow-hidden z-0'>
         <div className='absolute w-[800px] h-[800px] bg-blue-600/5 -top-40 -right-40 blur-[120px] rounded-full' />
-        <div className='absolute w-[600px] h-[600px] bg-orange-500/5 bottom-0 left-0 blur-[120px] rounded-full' />
+        <div className='absolute w-[600px] h-[600px] bg-sky-500/5 bottom-0 left-0 blur-[120px] rounded-full' />
       </div>
 
       {/* Header Navigation */}
-      <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+      <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
         <AnimatePresence>
           {showAuthButtons && (
             <Motion.div
-              initial={{ opacity: 1, y: 40, x: -50 }}
-              exit={{ opacity: 0, y: -50, x: -50 }}
+              initial={{ opacity: 1, y: 0, x: 0 }}
+              exit={{ opacity: 0, y: -30, x: 0 }}
             >
               <Suspense fallback={null}>
                 <AuthFloatingButtons />
@@ -806,7 +806,7 @@ export default function TForm () {
         >
           {/* Header Banner */}
           <div className='bg-[#16224f] px-8 py-8 text-white relative overflow-hidden'>
-            <div className='absolute -right-10 -bottom-10 w-48 h-48 bg-orange-500/10 rounded-full blur-2xl pointer-events-none' />
+            <div className='absolute -right-10 -bottom-10 w-48 h-48 bg-sky-500/10 rounded-full blur-2xl pointer-events-none' />
             <h2 className='text-2xl sm:text-3xl font-INB tracking-tight'>
               Placement Oriented Program (POP)
             </h2>
@@ -918,7 +918,7 @@ export default function TForm () {
                             type='button'
                             onClick={sendMobileOtp}
                             disabled={sendingMobileOtp || !formData.mobileNo}
-                            className='w-full sm:w-auto px-4 py-3 rounded-xl bg-orange-500 text-white text-xs font-semibold hover:bg-orange-600 transition disabled:opacity-50 disabled:cursor-not-allowed'
+                            className='w-full sm:w-auto px-4 py-3 rounded-xl bg-sky-500 text-white text-xs font-semibold hover:bg-blue-600 transition disabled:opacity-50 disabled:cursor-not-allowed'
                           >
                             {sendingMobileOtp
                               ? 'Sending OTP...'
@@ -1397,7 +1397,7 @@ export default function TForm () {
                       </p>
                     )}
                   </div>
-                  <div className='font-INB bg-orange-50 py-2 px-4 rounded-full inline-block text-blue-900'>
+                  <div className='font-INB bg-sky-50 py-2 px-4 rounded-full inline-block text-blue-900'>
                     Rate Yourself in below fields
                   </div>
 
@@ -1411,7 +1411,7 @@ export default function TForm () {
                             ? `Technical Skills in ${selectedTechName}`
                             : 'Technology Rating'}
                         </label>
-                        <span className='px-2 py-0.5 bg-orange-100 text-[#ff6b00] font-INB text-xs rounded-md'>
+                        <span className='px-2 py-0.5 bg-sky-100 text-[#ff6b00] font-INB text-xs rounded-md'>
                           {formData.technologyRating} / 10
                         </span>
                       </div>
@@ -1440,7 +1440,7 @@ export default function TForm () {
                           <MessageSquare className='w-3.5 h-3.5 text-[#ff6b00]' />{' '}
                           Communication Skills Rating
                         </label>
-                        <span className='px-2 py-0.5 bg-orange-100 text-[#ff6b00] font-INB text-xs rounded-md'>
+                        <span className='px-2 py-0.5 bg-sky-100 text-[#ff6b00] font-INB text-xs rounded-md'>
                           {formData.communicationSkillsRating} / 10
                         </span>
                       </div>
@@ -1556,7 +1556,7 @@ export default function TForm () {
                     <button
                       type='submit'
                       disabled={loading || isFormLocked}
-                      className='w-full py-4 bg-[#ff6b00] hover:bg-[#e05e00] text-white font-INB text-xs tracking-wider uppercase rounded-xl transition-all shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
+                      className='w-full py-4 bg-[#ff6b00] hover:bg-[#e05e00] text-white font-INB text-xs tracking-wider uppercase rounded-xl transition-all shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed'
                     >
                       {loading ? (
                         <>

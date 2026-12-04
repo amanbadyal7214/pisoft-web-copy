@@ -209,12 +209,14 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
             
             {/* Brand Logo */}
             <Link to="/Tutorials" className="flex-shrink-0 flex items-center gap-2 cursor-pointer">
-              <div className="w-9 h-9 bg-orange-500 rounded-lg flex items-center justify-center shadow-md shadow-orange-500/20">
-                <span className="text-white font-extrabold text-xl font-mono">&lt;/&gt;</span>
-              </div>
+              <img
+                src="/Logo.png"
+                alt="Pisoft logo"
+                className="w-9 h-9 object-contain"
+              />
               <div className="flex flex-col">
                 <span className="text-xl font-bold tracking-tight text-gray-900">
-                  PI<span className="text-orange-500">Tutorial</span>
+                  PI<span className="text-sky-500">Tutorial</span>
                 </span>
               </div>
             </Link>
@@ -228,10 +230,10 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
                   onMouseEnter={() => setActiveDropdown(index)}
                   onMouseLeave={() => setActiveDropdown(null)}
                 >
-                  <button className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-gray-700 hover:text-orange-500 transition-colors rounded-md group">
+                  <button className="flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-gray-700 hover:text-sky-500 transition-colors rounded-md group">
                     {item.title}
                     {item.hasDropdown && (
-                      <ChevronDown className="w-4 h-4 text-gray-400 group-hover:text-orange-500 group-hover:rotate-180 transition-transform duration-200" />
+                      <ChevronDown className="w-4 h-4 text-gray-400 group-hover:text-sky-500 group-hover:rotate-180 transition-transform duration-200" />
                     )}
                   </button>
 
@@ -243,9 +245,9 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
                           <button
                             key={sIdx}
                             onClick={() => handleTopicClick(subItem)}
-                            className="w-full text-left block px-3 py-2.5 rounded-lg hover:bg-orange-50/60 transition-colors group"
+                            className="w-full text-left block px-3 py-2.5 rounded-lg hover:bg-sky-50/60 transition-colors group"
                           >
-                            <div className="text-sm font-semibold text-gray-800 group-hover:text-orange-600">
+                            <div className="text-sm font-semibold text-gray-800 group-hover:text-blue-600">
                               {subItem.label}
                             </div>
                             <div className="text-xs text-gray-500 mt-0.5 line-clamp-1">
@@ -273,7 +275,7 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
                   }
                 }}
               >
-                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-orange-500">
+                <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400 group-focus-within:text-sky-500">
                   <Search className="w-4 h-4" />
                 </div>
                 <input
@@ -285,7 +287,7 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
                     setShowSuggestions(true);
                   }}
                   onFocus={() => setShowSuggestions(true)}
-                  className="w-48 lg:w-56 pl-9 pr-14 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 transition-all text-gray-800 placeholder-gray-400"
+                  className="w-48 lg:w-56 pl-9 pr-14 py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all text-gray-800 placeholder-gray-400"
                 />
                 <div className="absolute inset-y-0 right-0 pr-2 flex items-center pointer-events-none">
                   <kbd className="px-1.5 py-0.5 text-[10px] font-semibold text-gray-400 bg-gray-100 border border-gray-200 rounded">
@@ -302,7 +304,7 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
                           <button
                             key={topic.id}
                             onClick={() => handleSuggestionClick(topic)}
-                            className="w-full text-left px-4 py-2.5 text-xs font-medium text-gray-700 hover:bg-orange-50 hover:text-orange-600 transition-colors"
+                            className="w-full text-left px-4 py-2.5 text-xs font-medium text-gray-700 hover:bg-sky-50 hover:text-blue-600 transition-colors"
                           >
                             {topic.technologyName}
                           </button>
@@ -322,9 +324,9 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
                 <div className="relative">
                   <button
                     onClick={() => setIsUserMenuOpen(!isUserMenuOpen)}
-                    className="flex items-center gap-2 pl-2 pr-3 py-1 rounded-full border border-gray-200 hover:border-orange-300 transition-all bg-gray-50/50"
+                    className="flex items-center gap-2 pl-2 pr-3 py-1 rounded-full border border-gray-200 hover:border-sky-300 transition-all bg-gray-50/50"
                   >
-                    <div className="w-7 h-7 rounded-full bg-orange-500 text-white font-bold text-xs flex items-center justify-center uppercase">
+                    <div className="w-7 h-7 rounded-full bg-sky-500 text-white font-bold text-xs flex items-center justify-center uppercase">
                       {(user.fullName || user.name) ? (user.fullName || user.name).charAt(0) : 'U'}
                     </div>
                     <span className="text-xs font-semibold text-gray-800 max-w-[100px] truncate">
@@ -343,9 +345,9 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
 
                       <button
                         onClick={handleOpenSlots}
-                        className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-gray-700 hover:bg-orange-50 rounded-lg transition-colors"
+                        className="w-full flex items-center gap-2 px-3 py-2 text-xs font-medium text-gray-700 hover:bg-sky-50 rounded-lg transition-colors"
                       >
-                        <CalendarCheck className="w-3.5 h-3.5 text-orange-500" />
+                        <CalendarCheck className="w-3.5 h-3.5 text-sky-500" />
                         My Slots
                       </button>
 
@@ -363,13 +365,13 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
                 <>
                   <Link 
                     to="/TAuth" 
-                    className="px-4 py-1.5 text-xs font-semibold text-gray-700 hover:text-orange-500 border border-gray-200 hover:border-gray-300 rounded-lg transition-all"
+                    className="px-4 py-1.5 text-xs font-semibold text-gray-700 hover:text-sky-500 border border-gray-200 hover:border-gray-300 rounded-lg transition-all"
                   >
                     Sign In
                   </Link>
                   <Link 
                     to="/TAuth" 
-                    className="px-4 py-1.5 text-xs font-semibold text-white bg-orange-500 hover:bg-orange-600 rounded-lg shadow-sm shadow-orange-500/30 transition-all"
+                    className="px-4 py-1.5 text-xs font-semibold text-white bg-sky-500 hover:bg-blue-600 rounded-lg shadow-sm shadow-sky-500/30 transition-all"
                   >
                     Sign Up
                   </Link>
@@ -395,7 +397,7 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center h-10 gap-1 sm:gap-2 whitespace-nowrap text-xs">
           {isLoadingTopics ? (
             <div className="flex items-center gap-2 text-slate-400 text-xs py-1">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-orange-500" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-500" />
               <span>Loading technologies...</span>
             </div>
           ) : (
@@ -412,7 +414,7 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
                   }}
                   className={`px-3 py-1 rounded transition-colors font-medium ${
                     isActive
-                      ? 'bg-orange-500 text-white font-semibold shadow-sm'
+                      ? 'bg-sky-500 text-white font-semibold shadow-sm'
                       : 'text-slate-300 hover:text-white hover:bg-slate-800'
                   }`}
                 >
@@ -438,7 +440,7 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
                   placeholder="Search tutorials..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 text-sm bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-orange-500 text-gray-800"
+                  className="w-full pl-9 pr-4 py-2 text-sm bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:border-sky-500 text-gray-800"
                 />
               </div>
 
@@ -449,7 +451,7 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
                       <button
                         key={topic.id}
                         onClick={() => handleSuggestionClick(topic)}
-                        className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-orange-50 hover:text-orange-600 transition-colors border-b border-gray-50 last:border-0"
+                        className="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-sky-50 hover:text-blue-600 transition-colors border-b border-gray-50 last:border-0"
                       >
                         {topic.technologyName}
                       </button>
@@ -473,7 +475,7 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
                     <button
                       key={sIdx}
                       onClick={() => handleTopicClick(sub)}
-                      className="block w-full text-left text-xs text-gray-600 hover:text-orange-500 py-1"
+                      className="block w-full text-left text-xs text-gray-600 hover:text-sky-500 py-1"
                     >
                       {sub.label}
                     </button>
@@ -509,7 +511,7 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
                   <Link 
                     to="/TAuth" 
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="w-full text-center py-2 text-xs font-semibold text-white bg-orange-500 rounded-lg"
+                    className="w-full text-center py-2 text-xs font-semibold text-white bg-sky-500 rounded-lg"
                   >
                     Sign Up
                   </Link>
@@ -527,7 +529,7 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
             {/* Panel Header */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100 shrink-0">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-lg bg-orange-500 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center">
                   <CalendarCheck className="w-4 h-4 text-white" />
                 </div>
                 <div>
@@ -547,7 +549,7 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
             <div className="flex-1 overflow-y-auto p-4 space-y-3">
               {slotsLoading && (
                 <div className="flex items-center justify-center py-10 gap-2 text-slate-400 text-sm">
-                  <Loader2 className="w-5 h-5 animate-spin text-orange-500" />
+                  <Loader2 className="w-5 h-5 animate-spin text-sky-500" />
                   Loading your bookings...
                 </div>
               )}
@@ -568,14 +570,14 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
 
               {!slotsLoading && mySlots.map((slot, idx) => (
                 <div key={slot.bookingId || slot.slotId || idx}
-                  className="bg-gradient-to-br from-orange-50 to-amber-50 border border-orange-200/70 rounded-xl p-4 space-y-2.5">
+                  className="bg-gradient-to-br from-sky-50 to-violet-50 border border-sky-200/70 rounded-xl p-4 space-y-2.5">
                   {/* Status badge */}
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">
                       ✓ Confirmed
                     </span>
                     {slot.technologyName && (
-                      <span className="text-[10px] font-bold text-orange-600 bg-orange-100 px-2 py-0.5 rounded-md">
+                      <span className="text-[10px] font-bold text-blue-600 bg-sky-100 px-2 py-0.5 rounded-md">
                         {slot.technologyName}
                       </span>
                     )}
@@ -583,15 +585,15 @@ export default function THeader({ selectedTech, onSelectTech, isTestActive }) {
                   {/* Details */}
                   <div className="space-y-1.5 text-xs text-slate-700">
                     <div className="flex items-center gap-2">
-                      <Calendar className="w-3.5 h-3.5 text-orange-500 shrink-0" />
+                      <Calendar className="w-3.5 h-3.5 text-sky-500 shrink-0" />
                       <span className="font-semibold">{formatSlotDate(slot.slotDate)}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <Clock className="w-3.5 h-3.5 text-orange-500 shrink-0" />
+                      <Clock className="w-3.5 h-3.5 text-sky-500 shrink-0" />
                       <span className="font-semibold">{formatSlotTime(slot.slotTime)}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <MapPin className="w-3.5 h-3.5 text-orange-500 shrink-0" />
+                      <MapPin className="w-3.5 h-3.5 text-sky-500 shrink-0" />
                       <span className="font-semibold">{slot.centerLocation}</span>
                     </div>
                   </div>

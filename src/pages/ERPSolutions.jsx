@@ -280,9 +280,9 @@ export default function ERPSolutions() {
       code: 'REMS',
       badge: 'Real Estate & Builder ERP',
       icon: Building2,
-      accentColor: 'from-amber-500 to-rose-600',
-      bgColor: 'bg-amber-50',
-      borderColor: 'border-amber-200',
+      accentColor: 'from-violet-600 to-rose-600',
+      bgColor: 'bg-violet-50',
+      borderColor: 'border-violet-200',
       textColor: 'text-amber-700',
       mainImage: '/pibuilding.avif',
       subImage: '/LeadManagement.webp',
@@ -330,10 +330,10 @@ export default function ERPSolutions() {
       code: 'SMS',
       badge: 'Education Sector ERP',
       icon: GraduationCap,
-      accentColor: 'from-orange-500 to-rose-500',
-      bgColor: 'bg-orange-50',
-      borderColor: 'border-orange-200',
-      textColor: 'text-orange-600',
+      accentColor: 'from-sky-500 to-rose-500',
+      bgColor: 'bg-sky-50',
+      borderColor: 'border-sky-200',
+      textColor: 'text-blue-600',
       mainImage: '/SCHOOL.webp',
       subImage: '/Education.webp',
       subImageLabel: 'Campus Cloud Portal',
@@ -626,10 +626,10 @@ export default function ERPSolutions() {
         code: codeMatch || base?.code || 'ERP',
         badge: platform.heading || base?.badge || 'Enterprise ERP',
         icon: base?.icon || Layers,
-        accentColor: base?.accentColor || 'from-orange-500 to-amber-600',
-        bgColor: base?.bgColor || 'bg-orange-50',
-        borderColor: base?.borderColor || 'border-orange-200',
-        textColor: base?.textColor || 'text-orange-700',
+        accentColor: base?.accentColor || 'from-sky-500 to-violet-700',
+        bgColor: base?.bgColor || 'bg-sky-50',
+        borderColor: base?.borderColor || 'border-sky-200',
+        textColor: base?.textColor || 'text-sky-700',
         mainImage: formatPlatformImage(
           platform.image,
           platform.imageContentType,
@@ -902,7 +902,7 @@ export default function ERPSolutions() {
   ]
 
   return (
-    <main className='overflow-x-hidden w-full max-w-full bg-white font-in text-slate-800 selection:bg-orange-500 selection:text-white'>
+    <main className='overflow-x-hidden w-full max-w-full bg-white font-in text-slate-800 selection:bg-sky-500 selection:text-white'>
       <Helmet>
         <title>Enterprise ERP Solutions & Services | Pisoft Informatics Mohali</title>
         <meta
@@ -934,7 +934,7 @@ export default function ERPSolutions() {
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.7, ease: 'easeOut' }}
             >
-              <span className='inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase bg-orange-100 text-orange-600 mb-3'>
+              <span className='inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase bg-sky-100 text-blue-600 mb-3'>
                 Enterprise Resource Planning
               </span>
               <h1 className='text-3xl sm:text-5xl md:text-6xl font-INB text-blue-950 tracking-tight'>
@@ -951,12 +951,12 @@ export default function ERPSolutions() {
       {introComplete && (
         <>
           {/* Desktop Navbars */}
-          <div className='fixed -top-9 left-0 w-full z-40 hidden lg:block'>
+          <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-40 hidden lg:block'>
             <AnimatePresence>
               {showAuthButtons && (
                 <motion.div
-                  initial={{ opacity: 1, y: 40, x: -50 }}
-                  exit={{ opacity: 0, y: -50, x: -50 }}
+                  initial={{ opacity: 1, y: 0, x: 0 }}
+                  exit={{ opacity: 0, y: -30, x: 0 }}
                   transition={{ duration: 0.3 }}
                 >
                   <AuthFloatingButtons />
@@ -995,8 +995,8 @@ export default function ERPSolutions() {
                 {/* Left Column: Heading, Value Proposition & Prominent CTAs */}
                 <div className='w-full min-w-0 max-w-full lg:col-span-6 xl:col-span-6 text-center lg:text-left'>
                   {/* Badge */}
-                  <div className='inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-orange-100 text-orange-700 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-3.5 sm:mb-4 border border-orange-200/80 shadow-xs max-w-full'>
-                    <Sparkles size={13} className='text-orange-500 flex-shrink-0' />
+                  <div className='inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-sky-100 text-sky-700 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-3.5 sm:mb-4 border border-sky-200/80 shadow-xs max-w-full'>
+                    <Sparkles size={13} className='text-sky-500 flex-shrink-0' />
                     <span className='truncate sm:hidden'>Custom Enterprise ERP</span>
                     <span className='hidden sm:inline'>Custom Enterprise ERP Software • Mohali, Punjab</span>
                   </div>
@@ -1004,7 +1004,7 @@ export default function ERPSolutions() {
                   {/* Title */}
                   <h1 className='text-2xl sm:text-3xl md:text-4xl lg:text-[2.65rem] xl:text-[3.25rem] 2xl:text-[3.75rem] font-INB text-blue-950 leading-[1.22] sm:leading-[1.14] tracking-tight mb-3.5 sm:mb-4 w-full min-w-0 break-words'>
                     Unified ERP Systems <br />
-                    <span className='text-orange-500'>Engineered for Growth</span> <br className='sm:hidden' />
+                    <span className='text-sky-500'>Engineered for Growth</span> <br className='sm:hidden' />
                     <span className='block sm:inline mt-1 sm:mt-0'>& Complete Automation</span>
                   </h1>
 
@@ -1021,7 +1021,7 @@ export default function ERPSolutions() {
                       rel='noopener noreferrer'
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className='w-full sm:w-auto px-4 sm:px-8 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-orange-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer'
+                      className='w-full sm:w-auto px-4 sm:px-8 py-3.5 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer'
                     >
                       <span className='sm:hidden'>Take a Free Trial / Register</span>
                       <span className='hidden sm:inline'>Take a Free Trial / Client Register</span>
@@ -1032,7 +1032,7 @@ export default function ERPSolutions() {
                       href='tel:+918288029916'
                       className='w-full sm:w-auto px-4 sm:px-6 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-blue-950 font-bold text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center gap-2'
                     >
-                      <PhoneCall size={15} className='text-orange-500 flex-shrink-0' />
+                      <PhoneCall size={15} className='text-sky-500 flex-shrink-0' />
                       <span>+91 82880 29916</span>
                     </a>
                   </div>
@@ -1072,7 +1072,7 @@ export default function ERPSolutions() {
                       <div className='text-[10px] sm:text-[11px] text-slate-500 leading-tight truncate'>Cloud Uptime</div>
                     </div>
                     <div className='p-2.5 sm:p-3 rounded-xl bg-slate-50 border border-slate-200 min-w-0'>
-                      <div className='font-INB text-base sm:text-lg text-orange-600 truncate'>100%</div>
+                      <div className='font-INB text-base sm:text-lg text-blue-600 truncate'>100%</div>
                       <div className='text-[10px] sm:text-[11px] text-slate-500 leading-tight truncate'>GST / Audit Ready</div>
                     </div>
                   </div>
@@ -1098,7 +1098,7 @@ export default function ERPSolutions() {
                         }}
                         className={`px-2.5 py-1.5 sm:px-3 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold transition-all whitespace-nowrap flex-shrink-0 cursor-pointer ${
                           heroFeatured === item.id
-                            ? 'bg-orange-500 text-white shadow-xs'
+                            ? 'bg-sky-500 text-white shadow-xs'
                             : 'bg-white text-slate-700 hover:text-blue-950 hover:bg-slate-200/60 border border-slate-200/80'
                         }`}
                       >
@@ -1149,7 +1149,7 @@ export default function ERPSolutions() {
             <div className='w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12'>
               <div className='flex flex-col sm:flex-row items-center justify-between gap-3 mb-6 text-center sm:text-left'>
                 <div>
-                  <span className='text-orange-600 font-bold uppercase tracking-wider text-xs'>
+                  <span className='text-blue-600 font-bold uppercase tracking-wider text-xs'>
                     Specialized Industry Solutions
                   </span>
                   <h2 className='text-2xl sm:text-3xl font-INB text-blue-950 mt-0.5'>
@@ -1160,7 +1160,7 @@ export default function ERPSolutions() {
                   href='/clientRegister'
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='text-xs sm:text-sm font-bold text-orange-600 hover:text-orange-700 flex items-center gap-1.5 transition cursor-pointer'
+                  className='text-xs sm:text-sm font-bold text-blue-600 hover:text-sky-700 flex items-center gap-1.5 transition cursor-pointer'
                 >
                   <span>Register Your Industry Profile</span>
                   <ChevronRight size={16} />
@@ -1191,7 +1191,7 @@ export default function ERPSolutions() {
                           const el = document.getElementById('industry-suites')
                           if (el) el.scrollIntoView({ behavior: 'smooth' })
                         }}
-                        className='group cursor-pointer rounded-2xl relative overflow-hidden min-h-[260px] sm:min-h-[290px] border border-slate-200 hover:border-orange-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between p-4.5 sm:p-5'
+                        className='group cursor-pointer rounded-2xl relative overflow-hidden min-h-[260px] sm:min-h-[290px] border border-slate-200 hover:border-sky-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between p-4.5 sm:p-5'
                       >
                         {/* Full-Height Photographic Visual */}
                         <img
@@ -1212,13 +1212,13 @@ export default function ERPSolutions() {
 
                         {/* Bottom Details */}
                         <div className='relative z-10 mt-auto pt-6'>
-                          <h4 className='font-INB text-sm sm:text-base text-white group-hover:text-orange-400 transition-colors'>
+                          <h4 className='font-INB text-sm sm:text-base text-white group-hover:text-sky-400 transition-colors'>
                             {card.title}
                           </h4>
                           <p className='text-xs text-slate-200 mt-1 leading-snug line-clamp-2'>
                             {card.highlight}
                           </p>
-                          <div className='mt-3 flex items-center justify-between text-xs text-orange-400 font-bold pt-2 border-t border-white/20'>
+                          <div className='mt-3 flex items-center justify-between text-xs text-sky-400 font-bold pt-2 border-t border-white/20'>
                             <span>Explore Suite</span>
                             <ArrowRight size={13} className='group-hover:translate-x-1 transition-transform' />
                           </div>
@@ -1233,7 +1233,7 @@ export default function ERPSolutions() {
           <section className='py-4 sm:py-6 bg-white border-b border-slate-200'>
             <div className='w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12'>
               <div className='max-w-4xl mb-5 sm:mb-6 text-center sm:text-left'>
-                <span className='text-orange-600 font-bold uppercase tracking-wider text-xs'>
+                <span className='text-blue-600 font-bold uppercase tracking-wider text-xs'>
                   The Practical Choice
                 </span>
                 <h2 className='text-2xl sm:text-3xl md:text-4xl font-INB text-blue-950 mt-1'>
@@ -1330,10 +1330,10 @@ export default function ERPSolutions() {
                 </div>
 
                 {/* Card 4: Pisoft Solution (Clean White with Orange Accent) */}
-                <div className='p-5 sm:p-6 rounded-2xl bg-orange-50/50 border-2 border-orange-300 shadow-md relative overflow-hidden flex flex-col justify-between'>
+                <div className='p-5 sm:p-6 rounded-2xl bg-sky-50/50 border-2 border-sky-300 shadow-md relative overflow-hidden flex flex-col justify-between'>
                   <div>
                     <div className='flex items-center gap-3 sm:gap-3.5 mb-3.5'>
-                      <div className='w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-orange-500 text-white flex items-center justify-center font-bold text-lg flex-shrink-0'>
+                      <div className='w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-sky-500 text-white flex items-center justify-center font-bold text-lg flex-shrink-0'>
                         <CheckCircle2 size={22} />
                       </div>
                       <h3 className='text-base sm:text-lg font-INB text-blue-950 leading-snug'>
@@ -1344,15 +1344,15 @@ export default function ERPSolutions() {
                       We engineer an owned, modular ERP precisely tuned to your industry rules. You choose your modules, own your data, and enjoy direct technical support from engineers in Mohali.
                     </p>
                   </div>
-                  <ul className='space-y-2 text-xs text-slate-700 font-medium pt-2 border-t border-orange-200/60'>
+                  <ul className='space-y-2 text-xs text-slate-700 font-medium pt-2 border-t border-sky-200/60'>
                     <li className='flex items-center gap-2'>
-                      <Check size={14} className='text-orange-600 flex-shrink-0' /> Indian statutory, GST & RERA compliant
+                      <Check size={14} className='text-blue-600 flex-shrink-0' /> Indian statutory, GST & RERA compliant
                     </li>
                     <li className='flex items-center gap-2'>
-                      <Check size={14} className='text-orange-600 flex-shrink-0' /> Modular: activate only what you use
+                      <Check size={14} className='text-blue-600 flex-shrink-0' /> Modular: activate only what you use
                     </li>
                     <li className='flex items-center gap-2'>
-                      <Check size={14} className='text-orange-600 flex-shrink-0' /> Direct call support from real developers
+                      <Check size={14} className='text-blue-600 flex-shrink-0' /> Direct call support from real developers
                     </li>
                   </ul>
                 </div>
@@ -1364,7 +1364,7 @@ export default function ERPSolutions() {
           <section id='industry-suites' className='py-5 sm:py-8 bg-slate-50/60'>
             <div className='w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12'>
               <div className='text-center max-w-4xl mx-auto mb-5 sm:mb-6'>
-                <span className='text-orange-600 font-bold uppercase tracking-wider text-xs'>
+                <span className='text-blue-600 font-bold uppercase tracking-wider text-xs'>
                   Deep Dive Explorer
                 </span>
                 <h2 className='text-2xl sm:text-3xl md:text-4xl font-INB text-blue-950 mt-1'>
@@ -1393,11 +1393,11 @@ export default function ERPSolutions() {
                           onClick={() => setActiveTab(suite.id)}
                           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-INB text-xs sm:text-sm whitespace-nowrap transition-all cursor-pointer ${
                             isActive
-                              ? 'bg-blue-950 text-white shadow-md ring-2 ring-orange-400'
+                              ? 'bg-blue-950 text-white shadow-md ring-2 ring-sky-400'
                               : 'bg-white text-slate-700 hover:bg-slate-100 border border-slate-200'
                           }`}
                         >
-                          <Icon size={16} className={isActive ? 'text-orange-400' : 'text-slate-500'} />
+                          <Icon size={16} className={isActive ? 'text-sky-400' : 'text-slate-500'} />
                           <span>{suite.shortTitle}</span>
                         </button>
                       )
@@ -1424,7 +1424,7 @@ export default function ERPSolutions() {
                       <div className='px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-blue-950 text-xs font-bold border border-white/60 shadow-md'>
                         {currentSuite.code} Suite
                       </div>
-                      <span className='px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-orange-500/90 backdrop-blur-md text-white shadow-xs'>
+                      <span className='px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-500/90 backdrop-blur-md text-white shadow-xs'>
                         Live System
                       </span>
                     </div>
@@ -1433,8 +1433,8 @@ export default function ERPSolutions() {
                     <div className='relative z-10 space-y-3 mt-auto pt-20'>
                       {/* Operational Metrics */}
                       <div>
-                        <div className='text-[11px] uppercase tracking-wider text-orange-400 font-bold mb-2 flex items-center gap-1.5'>
-                          <span className='w-1.5 h-1.5 rounded-full bg-orange-400 animate-pulse' />
+                        <div className='text-[11px] uppercase tracking-wider text-sky-400 font-bold mb-2 flex items-center gap-1.5'>
+                          <span className='w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse' />
                           <span>Operational Impact Metrics</span>
                         </div>
                         <div className='grid grid-cols-3 gap-2 text-center'>
@@ -1468,12 +1468,12 @@ export default function ERPSolutions() {
                     <div>
                       {/* Badge & Link */}
                       <div className='flex flex-wrap items-center justify-between gap-2 mb-3'>
-                        <span className='px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 text-orange-800 border border-orange-200'>
+                        <span className='px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-100 text-sky-800 border border-sky-200'>
                           {currentSuite.badge}
                         </span>
                         <Link
                           to={currentSuite.pageUrl}
-                          className='text-xs text-blue-950 font-bold hover:text-orange-600 flex items-center gap-1 transition'
+                          className='text-xs text-blue-950 font-bold hover:text-blue-600 flex items-center gap-1 transition'
                         >
                           <span>Dedicated Sector Page</span>
                           <ExternalLink size={13} />
@@ -1483,7 +1483,7 @@ export default function ERPSolutions() {
                       <h3 className='text-2xl sm:text-3xl font-INB text-blue-950 mb-1'>
                         {currentSuite.title}
                       </h3>
-                      <p className='text-orange-600 font-semibold text-xs sm:text-sm mb-4'>
+                      <p className='text-blue-600 font-semibold text-xs sm:text-sm mb-4'>
                         {currentSuite.tagline}
                       </p>
 
@@ -1502,7 +1502,7 @@ export default function ERPSolutions() {
                             className='p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 hover:border-slate-300 transition'
                           >
                             <div className='flex items-start gap-2.5'>
-                              <span className='w-4 h-4 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center text-[10px] font-bold flex-shrink-0 mt-0.5'>
+                              <span className='w-4 h-4 rounded-full bg-sky-100 text-blue-600 flex items-center justify-center text-[10px] font-bold flex-shrink-0 mt-0.5'>
                                 ✓
                               </span>
                               <div>
@@ -1521,7 +1521,7 @@ export default function ERPSolutions() {
                         href='/clientRegister'
                         target='_blank'
                         rel='noopener noreferrer'
-                        className='w-full sm:w-auto px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-INB text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer'
+                        className='w-full sm:w-auto px-6 py-3.5 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition active:scale-95 flex items-center justify-center gap-2 cursor-pointer'
                       >
                         <Sparkles size={15} />
                         <span>Request Demo & Register on Client Portal</span>
@@ -1545,7 +1545,7 @@ export default function ERPSolutions() {
           <section className='py-5 sm:py-8 bg-white border-b border-slate-200'>
             <div className='w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12'>
               <div className='max-w-4xl mx-auto text-center mb-5 sm:mb-6'>
-                <span className='text-orange-600 font-bold uppercase tracking-wider text-xs'>
+                <span className='text-blue-600 font-bold uppercase tracking-wider text-xs'>
                   Interactive Architecture Planner
                 </span>
                 <h2 className='text-2xl sm:text-3xl md:text-4xl font-INB text-blue-950 mt-1'>
@@ -1570,7 +1570,7 @@ export default function ERPSolutions() {
                           onClick={() => setCfgSector(s.id)}
                           className={`w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center justify-between ${
                             cfgSector === s.id
-                              ? 'bg-orange-500 text-white font-bold shadow-xs'
+                              ? 'bg-sky-500 text-white font-bold shadow-xs'
                               : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
                           }`}
                         >
@@ -1600,7 +1600,7 @@ export default function ERPSolutions() {
                               onClick={() => setCfgUsers(u.id)}
                               className={`w-full text-left p-3 rounded-lg text-xs transition cursor-pointer ${
                                 cfgUsers === u.id
-                                  ? 'bg-orange-500 text-white font-bold shadow-xs'
+                                  ? 'bg-sky-500 text-white font-bold shadow-xs'
                                   : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
                               }`}
                             >
@@ -1633,7 +1633,7 @@ export default function ERPSolutions() {
                               onClick={() => setCfgDeployment(h.id)}
                               className={`w-full text-left p-3.5 rounded-xl text-xs transition cursor-pointer ${
                                 cfgDeployment === h.id
-                                  ? 'bg-orange-500 text-white font-bold shadow-xs'
+                                  ? 'bg-sky-500 text-white font-bold shadow-xs'
                                   : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
                               }`}
                             >
@@ -1653,7 +1653,7 @@ export default function ERPSolutions() {
                 {/* Estimate Summary & Direct Link to Client Register */}
                 <div className='pt-6 flex flex-col lg:flex-row items-center justify-between gap-6'>
                   <div className='space-y-1.5 text-center lg:text-left'>
-                    <div className='text-xs uppercase tracking-wider text-orange-600 font-bold'>
+                    <div className='text-xs uppercase tracking-wider text-blue-600 font-bold'>
                       Selected Architecture Plan
                     </div>
                     <div className='text-base sm:text-lg font-INB text-blue-950'>
@@ -1671,11 +1671,11 @@ export default function ERPSolutions() {
                             <span>Calculating estimated price...</span>
                           </div>
                         ) : (
-                          <div className='inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-orange-200 shadow-2xs'>
+                          <div className='inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white border border-sky-200 shadow-2xs'>
                             <span className='text-[11px] font-bold uppercase tracking-wider text-slate-500'>
                               Estimated Price:
                             </span>
-                            <span className='text-base sm:text-lg font-INB text-orange-600'>
+                            <span className='text-base sm:text-lg font-INB text-blue-600'>
                               {formattedEstimatedPrice}
                             </span>
                             {estimatedPrice?.billingCycle && (
@@ -1693,7 +1693,7 @@ export default function ERPSolutions() {
                     href='/clientRegister'
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='w-full sm:w-auto px-7 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-INB text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer'
+                    className='w-full sm:w-auto px-7 py-3.5 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer'
                   >
                     <span>Configure in Client Portal (/clientRegister)</span>
                     <ArrowRight size={15} />
@@ -1707,7 +1707,7 @@ export default function ERPSolutions() {
           <section className='py-5 sm:py-8 bg-slate-50/70 border-b border-slate-200'>
             <div className='w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12'>
               <div className='max-w-4xl mb-5 sm:mb-6 text-center sm:text-left'>
-                <span className='text-orange-600 font-bold uppercase tracking-wider text-xs'>
+                <span className='text-blue-600 font-bold uppercase tracking-wider text-xs'>
                   Architectural Foundation
                 </span>
                 <h2 className='text-2xl sm:text-3xl md:text-4xl font-INB text-blue-950 mt-1'>
@@ -1755,10 +1755,10 @@ export default function ERPSolutions() {
                   return (
                     <div
                       key={i}
-                      className='p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 hover:border-orange-400 hover:shadow-lg transition-all duration-300'
+                      className='p-5 sm:p-6 rounded-2xl bg-white border border-slate-200 hover:border-sky-400 hover:shadow-lg transition-all duration-300'
                     >
                       <div className='flex items-center gap-3.5 mb-3'>
-                        <div className='w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0'>
+                        <div className='w-11 h-11 rounded-xl bg-sky-100 text-blue-600 flex items-center justify-center flex-shrink-0'>
                           <Icon size={20} />
                         </div>
                         <h3 className='text-base font-INB text-blue-950 leading-snug'>{cap.title}</h3>
@@ -1775,7 +1775,7 @@ export default function ERPSolutions() {
           <section className='py-5 sm:py-8 bg-white border-b border-slate-200'>
             <div className='w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12'>
               <div className='text-center max-w-4xl mx-auto mb-5 sm:mb-6'>
-                <span className='text-orange-600 font-bold uppercase tracking-wider text-xs'>
+                <span className='text-blue-600 font-bold uppercase tracking-wider text-xs'>
                   Transparent Execution
                 </span>
                 <h2 className='text-2xl sm:text-3xl md:text-4xl font-INB text-blue-950 mt-1'>
@@ -1815,7 +1815,7 @@ export default function ERPSolutions() {
                 ].map((s, idx) => (
                   <div key={idx} className='p-6 rounded-2xl bg-slate-50 border border-slate-200 shadow-2xs'>
                     <div className='text-3xl font-black text-slate-300 mb-2'>{s.step}</div>
-                    <div className='text-xs font-bold uppercase tracking-wider text-orange-600 mb-1'>{s.days}</div>
+                    <div className='text-xs font-bold uppercase tracking-wider text-blue-600 mb-1'>{s.days}</div>
                     <h3 className='text-base font-INB text-blue-950 mb-1'>{s.phase}</h3>
                     <p className='text-slate-600 text-xs leading-relaxed'>{s.desc}</p>
                   </div>
@@ -1825,15 +1825,15 @@ export default function ERPSolutions() {
           </section>
 
           {/* DEDICATED "CONTACT US FOR OUR ERP SERVICES" (ALL LIGHT THEME) */}
-          <section id='contact-erp' className='py-6 sm:py-8 bg-gradient-to-b from-slate-50 via-white to-orange-50/30 border-b border-slate-200'>
+          <section id='contact-erp' className='py-6 sm:py-8 bg-gradient-to-b from-slate-50 via-white to-sky-50/30 border-b border-slate-200'>
             <div className='w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12'>
               <div className='text-center max-w-4xl mx-auto mb-5 sm:mb-6'>
-                <span className='inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 text-orange-700 mb-3'>
+                <span className='inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-100 text-sky-700 mb-3'>
                   Get Started With Pisoft ERP
                 </span>
                 <h2 className='text-3xl sm:text-4xl md:text-5xl font-INB text-blue-950 leading-tight'>
                   Ready to Automate Your Operations? <br />
-                  <span className='text-orange-500'>Contact Us for ERP Services</span>
+                  <span className='text-sky-500'>Contact Us for ERP Services</span>
                 </h2>
                 <p className='text-slate-600 mt-3 text-sm sm:text-base'>
                   Use our self-service Client Registration portal to configure your modules directly, or connect with our software architects in Mohali for a personalized walkthrough.
@@ -1843,14 +1843,14 @@ export default function ERPSolutions() {
               {/* DUAL CARDS (ALL LIGHT THEME) */}
               <div className='grid lg:grid-cols-12 gap-8 items-stretch'>
                 {/* CARD 1: CLIENT REGISTRATION GATEWAY */}
-                <div className='lg:col-span-6 rounded-3xl p-6 sm:p-10 bg-white border-2 border-orange-400 shadow-xl flex flex-col justify-between relative'>
-                  <div className='absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-orange-500 text-white text-[11px] font-bold uppercase tracking-wider shadow-xs'>
+                <div className='lg:col-span-6 rounded-3xl p-6 sm:p-10 bg-white border-2 border-sky-400 shadow-xl flex flex-col justify-between relative'>
+                  <div className='absolute -top-3.5 right-6 px-3.5 py-1 rounded-full bg-sky-500 text-white text-[11px] font-bold uppercase tracking-wider shadow-xs'>
                     Recommended Direct Route
                   </div>
 
                   <div>
                     <div className='flex items-center gap-4 mb-4'>
-                      <div className='w-12 h-12 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0'>
+                      <div className='w-12 h-12 rounded-2xl bg-sky-100 text-blue-600 flex items-center justify-center flex-shrink-0'>
                         <Building2 size={26} />
                       </div>
                       <h3 className='text-xl sm:text-2xl font-INB text-blue-950 leading-snug'>
@@ -1881,7 +1881,7 @@ export default function ERPSolutions() {
                       href='/clientRegister'
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='w-full py-4 px-6 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-INB text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer'
+                      className='w-full py-4 px-6 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer'
                     >
                       <span>Proceed to Client Registration Portal</span>
                       <ArrowRight size={17} />
@@ -1913,7 +1913,7 @@ export default function ERPSolutions() {
                         href='tel:+918288029916'
                         className='p-3.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 transition flex items-center gap-3'
                       >
-                        <div className='w-9 h-9 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0'>
+                        <div className='w-9 h-9 rounded-lg bg-sky-100 text-blue-600 flex items-center justify-center flex-shrink-0'>
                           <Phone size={17} />
                         </div>
                         <div className='overflow-hidden'>
@@ -1946,7 +1946,7 @@ export default function ERPSolutions() {
                         </p>
                         <button
                           onClick={() => setFormSubmitted(false)}
-                          className='mt-3 text-xs text-orange-600 underline font-bold cursor-pointer'
+                          className='mt-3 text-xs text-blue-600 underline font-bold cursor-pointer'
                         >
                           Submit another inquiry
                         </button>
@@ -1960,7 +1960,7 @@ export default function ERPSolutions() {
                             placeholder='Your Name *'
                             value={inquiryData.name}
                             onChange={handleInquiryChange}
-                            className='w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs focus:outline-none focus:border-orange-500'
+                            className='w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs focus:outline-none focus:border-sky-500'
                             required
                           />
                           <input
@@ -1969,7 +1969,7 @@ export default function ERPSolutions() {
                             placeholder='Phone / WhatsApp *'
                             value={inquiryData.phone}
                             onChange={handleInquiryChange}
-                            className='w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs focus:outline-none focus:border-orange-500'
+                            className='w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs focus:outline-none focus:border-sky-500'
                             required
                           />
                         </div>
@@ -1981,7 +1981,7 @@ export default function ERPSolutions() {
                             placeholder='Email Address *'
                             value={inquiryData.email}
                             onChange={handleInquiryChange}
-                            className='w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs focus:outline-none focus:border-orange-500'
+                            className='w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs focus:outline-none focus:border-sky-500'
                             required
                           />
                           <input
@@ -1990,7 +1990,7 @@ export default function ERPSolutions() {
                             placeholder='Organization Name'
                             value={inquiryData.organization}
                             onChange={handleInquiryChange}
-                            className='w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs focus:outline-none focus:border-orange-500'
+                            className='w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs focus:outline-none focus:border-sky-500'
                           />
                         </div>
 
@@ -1999,7 +1999,7 @@ export default function ERPSolutions() {
                             name='erpPlatformId'
                             value={inquiryData.erpPlatformId}
                             onChange={handleInquiryChange}
-                            className='w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-xs focus:outline-none focus:border-orange-500'
+                            className='w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 text-xs focus:outline-none focus:border-sky-500'
                           >
                             {erpSuites.map((s) => (
                               <option key={s.apiId || s.id} value={String(s.apiId || s.id)}>
@@ -2013,7 +2013,7 @@ export default function ERPSolutions() {
                             placeholder='Specific requirements?'
                             value={inquiryData.message}
                             onChange={handleInquiryChange}
-                            className='w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs focus:outline-none focus:border-orange-500'
+                            className='w-full px-3.5 py-2.5 rounded-lg bg-slate-50 border border-slate-200 text-slate-800 placeholder-slate-400 text-xs focus:outline-none focus:border-sky-500'
                           />
                         </div>
 
@@ -2024,7 +2024,7 @@ export default function ERPSolutions() {
                           disabled={formSubmitting}
                           className='w-full py-3 rounded-lg bg-blue-950 hover:bg-blue-900 text-white font-bold text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 cursor-pointer'
                         >
-                          <Send size={14} className='text-orange-400' />
+                          <Send size={14} className='text-sky-400' />
                           <span>{formSubmitting ? 'Submitting...' : 'Request Architecture Consultation Callback'}</span>
                         </button>
                       </form>
@@ -2032,7 +2032,7 @@ export default function ERPSolutions() {
                   </div>
 
                   <div className='pt-4 border-t border-slate-100 mt-4 text-center text-xs text-slate-500 flex items-center justify-center gap-1.5'>
-                    <MapPin size={13} className='text-orange-500' />
+                    <MapPin size={13} className='text-sky-500' />
                     <span>Pisoft Informatics • F-468, Industrial Focal Point, Phase 8-B, S.A.S. Nagar, Mohali, Punjab, 140307, India</span>
                   </div>
                 </div>
@@ -2044,7 +2044,7 @@ export default function ERPSolutions() {
           <section className='py-5 sm:py-8 bg-white'>
             <div className='w-full max-w-5xl mx-auto px-4 sm:px-6 md:px-8 lg:px-10'>
               <div className='text-center mb-5 sm:mb-6'>
-                <span className='text-orange-600 font-bold uppercase tracking-wider text-xs'>
+                <span className='text-blue-600 font-bold uppercase tracking-wider text-xs'>
                   Clear Answers
                 </span>
                 <h2 className='text-2xl sm:text-3xl md:text-4xl font-INB text-blue-950 mt-1'>
@@ -2062,20 +2062,20 @@ export default function ERPSolutions() {
                     <div
                       key={index}
                       className={`rounded-xl sm:rounded-2xl border transition-colors overflow-hidden ${
-                        isOpen ? 'border-orange-400 bg-white shadow-xs' : 'border-slate-200 hover:border-orange-300'
+                        isOpen ? 'border-sky-400 bg-white shadow-xs' : 'border-slate-200 hover:border-sky-300'
                       }`}
                     >
                       <button
                         onClick={() => setOpenFaq(isOpen ? null : index)}
-                        className='w-full py-2.5 sm:py-3 px-4 sm:px-5 text-left font-INB text-blue-950 hover:text-orange-600 transition flex items-center justify-between gap-4 bg-slate-50/70 hover:bg-slate-100 cursor-pointer'
+                        className='w-full py-2.5 sm:py-3 px-4 sm:px-5 text-left font-INB text-blue-950 hover:text-blue-600 transition flex items-center justify-between gap-4 bg-slate-50/70 hover:bg-slate-100 cursor-pointer'
                       >
-                        <span className={`text-xs sm:text-sm md:text-[15px] leading-snug ${isOpen ? 'text-orange-600' : 'text-blue-950'}`}>
+                        <span className={`text-xs sm:text-sm md:text-[15px] leading-snug ${isOpen ? 'text-blue-600' : 'text-blue-950'}`}>
                           {faq.q}
                         </span>
                         <ChevronDown
                           size={16}
                           className={`text-slate-400 flex-shrink-0 transition-transform duration-300 ${
-                            isOpen ? 'rotate-180 text-orange-500' : ''
+                            isOpen ? 'rotate-180 text-sky-500' : ''
                           }`}
                         />
                       </button>
@@ -2112,8 +2112,8 @@ export default function ERPSolutions() {
               >
                 <div className='p-4 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200 shadow-2xl flex items-center justify-between gap-3'>
                   <div>
-                    <div className='text-xs font-bold text-orange-600 flex items-center gap-1.5'>
-                      <span className='w-2 h-2 rounded-full bg-orange-500 animate-ping' />
+                    <div className='text-xs font-bold text-blue-600 flex items-center gap-1.5'>
+                      <span className='w-2 h-2 rounded-full bg-sky-500 animate-ping' />
                       <span>Ready to Deploy Your ERP?</span>
                     </div>
                     <div className='text-xs text-slate-500 truncate'>Call: +91 82880 29916</div>
@@ -2122,7 +2122,7 @@ export default function ERPSolutions() {
                     href='/clientRegister'
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-INB text-xs uppercase tracking-wider shadow-md hover:scale-105 active:scale-95 transition flex items-center gap-1.5 flex-shrink-0 cursor-pointer'
+                    className='px-4 py-2 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs uppercase tracking-wider shadow-md hover:scale-105 active:scale-95 transition flex items-center gap-1.5 flex-shrink-0 cursor-pointer'
                   >
                     <span>Register Now</span>
                     <ArrowRight size={13} />

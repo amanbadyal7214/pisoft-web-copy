@@ -370,7 +370,7 @@ export default function InternshipEnquiry() {
       )}
 
       {/* Decorative Background */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-orange-100/50 rounded-full blur-3xl -z-10 -mr-40 -mt-20" />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-sky-100/50 rounded-full blur-3xl -z-10 -mr-40 -mt-20" />
       <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-50/50 rounded-full blur-3xl -z-10 -ml-40 -mb-20" />
 
       {pageLoading && (
@@ -381,10 +381,10 @@ export default function InternshipEnquiry() {
 
       {/* Navigation */}
       <div className='bg-white w-full overflow-x-hidden'>
-        <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+        <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
           <AnimatePresence>
             {showAuthButtons && (
-              <motion.div initial={{ opacity: 1, y: 40, x: -50 }} animate={{ opacity: 1, y: 40, x: -50 }} exit={{ opacity: 0, y: -50, x: -50 }} transition={{ duration: 0.3 }}>
+              <motion.div initial={{ opacity: 1, y: 0, x: 0 }} animate={{ opacity: 1, y: 0, x: 0 }} exit={{ opacity: 0, y: -30, x: 0 }} transition={{ duration: 0.3 }}>
                 <AuthFloatingButtons />
               </motion.div>
             )}
@@ -403,21 +403,21 @@ export default function InternshipEnquiry() {
         <div className='w-full lg:w-[60%]'>
           <div className='mb-8'>
             <motion.h2 initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className='text-xl sm:text-2xl lg:text-3xl font-bold font-INB mb-2'>
-              <span className='text-[#F07C22] mr-3'>Apply For</span>
+              <span className='text-[#0EA5E9] mr-3'>Apply For</span>
               <span className='text-[#002147]'>Internship</span>
             </motion.h2>
-            <div className='h-1.5 w-24 bg-[#F07C22] rounded-full'></div>
+            <div className='h-1.5 w-24 bg-[#0EA5E9] rounded-full'></div>
           </div>
 
           <form onSubmit={(e) => { e.preventDefault(); setIsModalOpen(true); }} className='space-y-8 bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-xl border border-white'>
             <div className='space-y-8'>
               <div>
-                <h3 className='flex items-center gap-2 text-orange-600 font-bold text-sm uppercase mb-6 tracking-widest'><User size={16} /> Personal Details</h3>
+                <h3 className='flex items-center gap-2 text-blue-600 font-bold text-sm uppercase mb-6 tracking-widest'><User size={16} /> Personal Details</h3>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
-                  <input type='text' name='name' value={formData.name} onChange={handleChange} required placeholder="Full Name" className='border-b-2 border-gray-100 outline-none py-2 focus:border-orange-500 bg-transparent transition-all' />
-                  <input type='email' name='email' value={formData.email} onChange={handleChange} required placeholder="Email Address" className='border-b-2 border-gray-100 outline-none py-2 focus:border-orange-500 bg-transparent transition-all' />
-                  <input type='tel' name='mobileNo' value={formData.mobileNo} onChange={handleChange} required placeholder="10-digit Mobile No" className='border-b-2 border-gray-100 outline-none py-2 focus:border-orange-500 bg-transparent transition-all' />
-                  <select name='university' value={formData.university} onChange={handleChange} required className='border-b-2 border-gray-100 outline-none py-2 focus:border-orange-500 bg-transparent transition-all'>
+                  <input type='text' name='name' value={formData.name} onChange={handleChange} required placeholder="Full Name" className='border-b-2 border-gray-100 outline-none py-2 focus:border-sky-500 bg-transparent transition-all' />
+                  <input type='email' name='email' value={formData.email} onChange={handleChange} required placeholder="Email Address" className='border-b-2 border-gray-100 outline-none py-2 focus:border-sky-500 bg-transparent transition-all' />
+                  <input type='tel' name='mobileNo' value={formData.mobileNo} onChange={handleChange} required placeholder="10-digit Mobile No" className='border-b-2 border-gray-100 outline-none py-2 focus:border-sky-500 bg-transparent transition-all' />
+                  <select name='university' value={formData.university} onChange={handleChange} required className='border-b-2 border-gray-100 outline-none py-2 focus:border-sky-500 bg-transparent transition-all'>
                     <option value=''>Select University</option>
                     {universities.map(u => <option key={u.id} value={u.id}>{u.name}</option>)}
                   </select>
@@ -425,13 +425,13 @@ export default function InternshipEnquiry() {
               </div>
 
               <div>
-                <h3 className='flex items-center gap-2 text-orange-600 font-bold text-sm uppercase mb-6 tracking-widest'><GraduationCap size={16} /> Academic info</h3>
+                <h3 className='flex items-center gap-2 text-blue-600 font-bold text-sm uppercase mb-6 tracking-widest'><GraduationCap size={16} /> Academic info</h3>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
-                  <select name='className' value={formData.className} onChange={handleChange} required className='border-b-2 border-gray-100 outline-none py-2 focus:border-orange-500 bg-transparent transition-all' disabled={!formData.university}>
+                  <select name='className' value={formData.className} onChange={handleChange} required className='border-b-2 border-gray-100 outline-none py-2 focus:border-sky-500 bg-transparent transition-all' disabled={!formData.university}>
                     <option value=''>Select Class</option>
                     {classes.map(cl => <option key={cl.id} value={cl.id}>{cl.name}</option>)}
                   </select>
-                  <select name='semester' value={formData.semester} onChange={handleChange} className='border-b-2 border-gray-100 outline-none py-2 focus:border-orange-500 bg-transparent transition-all'>
+                  <select name='semester' value={formData.semester} onChange={handleChange} className='border-b-2 border-gray-100 outline-none py-2 focus:border-sky-500 bg-transparent transition-all'>
                     <option value=''>Select Semester</option>
                     {semesters.map(s => <option key={s.id} value={s.id}>{s.name}</option>)}
                   </select>
@@ -439,18 +439,18 @@ export default function InternshipEnquiry() {
               </div>
 
               <div>
-                <h3 className='flex items-center gap-2 text-orange-600 font-bold text-sm uppercase mb-6 tracking-widest'><Book size={16} /> Course Selection</h3>
+                <h3 className='flex items-center gap-2 text-blue-600 font-bold text-sm uppercase mb-6 tracking-widest'><Book size={16} /> Course Selection</h3>
                 <div className='grid grid-cols-1 md:grid-cols-2 gap-8'>
-                  <select name='category' onChange={handleChange} required className='border-b-2 border-gray-100 outline-none py-2 focus:border-orange-500 bg-transparent transition-all'>
+                  <select name='category' onChange={handleChange} required className='border-b-2 border-gray-100 outline-none py-2 focus:border-sky-500 bg-transparent transition-all'>
                     <option value=''>Select Category</option>
                     {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
                   </select>
-                  <select name='technology' onChange={handleChange} required className='border-b-2 border-gray-100 outline-none py-2 focus:border-orange-500 bg-transparent transition-all'>
+                  <select name='technology' onChange={handleChange} required className='border-b-2 border-gray-100 outline-none py-2 focus:border-sky-500 bg-transparent transition-all'>
                     <option value=''>Select Technology</option>
                     {technologies.map(t => <option key={t.id} value={t.id}>{t.technologyName}</option>)}
                   </select>
                 </div>
-                <select name='courseId' onChange={handleChange} required className='w-full border-b-2 border-gray-100 outline-none py-2 mt-8 focus:border-orange-500 bg-transparent transition-all'>
+                <select name='courseId' onChange={handleChange} required className='w-full border-b-2 border-gray-100 outline-none py-2 mt-8 focus:border-sky-500 bg-transparent transition-all'>
                   <option value=''>Select Specific Course Duration</option>
                   {courses.map(c => <option key={c.courseId} value={c.courseId}>{c.courseName}</option>)}
                 </select>
@@ -458,7 +458,7 @@ export default function InternshipEnquiry() {
 
               <div>
                 <div className='flex items-center justify-between mb-4'>
-                  <h3 className='flex items-center gap-2 text-orange-600 font-bold text-sm uppercase tracking-widest'>
+                  <h3 className='flex items-center gap-2 text-blue-600 font-bold text-sm uppercase tracking-widest'>
                     <FileText size={16} /> Upload CV / Resume
                   </h3>
                   <span className='text-[11px] font-semibold text-slate-400'>
@@ -467,12 +467,12 @@ export default function InternshipEnquiry() {
                 </div>
 
                 {!formData.cv ? (
-                  <label className='flex flex-col sm:flex-row items-center justify-center gap-3 p-4 sm:p-5 border-2 border-dashed border-gray-200 hover:border-orange-400 rounded-2xl cursor-pointer bg-slate-50/60 hover:bg-orange-50/40 transition-all group'>
-                    <div className='w-10 h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform'>
+                  <label className='flex flex-col sm:flex-row items-center justify-center gap-3 p-4 sm:p-5 border-2 border-dashed border-gray-200 hover:border-sky-400 rounded-2xl cursor-pointer bg-slate-50/60 hover:bg-sky-50/40 transition-all group'>
+                    <div className='w-10 h-10 rounded-xl bg-sky-100 text-blue-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform'>
                       <Upload size={18} />
                     </div>
                     <div className='text-center sm:text-left'>
-                      <p className='text-xs sm:text-sm font-bold text-slate-700 group-hover:text-orange-600 transition-colors'>
+                      <p className='text-xs sm:text-sm font-bold text-slate-700 group-hover:text-blue-600 transition-colors'>
                         Click to browse or drag & drop your CV
                       </p>
                       <p className='text-[11px] text-slate-400 mt-0.5'>
@@ -489,9 +489,9 @@ export default function InternshipEnquiry() {
                     />
                   </label>
                 ) : (
-                  <div className='flex items-center justify-between p-3.5 sm:p-4 bg-orange-50/80 border border-orange-200 rounded-2xl'>
+                  <div className='flex items-center justify-between p-3.5 sm:p-4 bg-sky-50/80 border border-sky-200 rounded-2xl'>
                     <div className='flex items-center gap-3 min-w-0'>
-                      <div className='w-10 h-10 rounded-xl bg-orange-500 text-white flex items-center justify-center flex-shrink-0'>
+                      <div className='w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center flex-shrink-0'>
                         <FileText size={18} />
                       </div>
                       <div className='min-w-0'>
@@ -506,7 +506,7 @@ export default function InternshipEnquiry() {
                     <button
                       type='button'
                       onClick={() => setFormData(f => ({ ...f, cv: null }))}
-                      className='p-1.5 hover:bg-orange-200/60 text-slate-500 hover:text-red-500 rounded-lg transition-colors flex-shrink-0 ml-2'
+                      className='p-1.5 hover:bg-sky-200/60 text-slate-500 hover:text-red-500 rounded-lg transition-colors flex-shrink-0 ml-2'
                       title='Remove file'
                     >
                       <X size={16} />
@@ -515,7 +515,7 @@ export default function InternshipEnquiry() {
                 )}
               </div>
 
-              <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} type='submit' className='bg-[#F07C22] text-white font-bold py-4 px-12 rounded-2xl transition-all shadow-xl shadow-orange-200'>
+              <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} type='submit' className='bg-[#0EA5E9] text-white font-bold py-4 px-12 rounded-2xl transition-all shadow-xl shadow-sky-200'>
                 PROCEED TO SUMMARY
               </motion.button>
             </div>
@@ -535,34 +535,34 @@ export default function InternshipEnquiry() {
 
             <motion.div initial={{ scale: 0.7, y: 20 }} animate={{ scale: 0.8, y: 0 }} exit={{ scale: 0.9, y: 20 }} className="relative bg-white w-full max-w-sm rounded-[2rem] shadow-2xl overflow-hidden border border-gray-100">
               <div className="bg-[#002147] p-4 text-white flex justify-between items-center">
-                <h2 className='font-bold text-base flex items-center gap-2'><Receipt size={16} className='text-orange-400' /> Order Summary</h2>
+                <h2 className='font-bold text-base flex items-center gap-2'><Receipt size={16} className='text-sky-400' /> Order Summary</h2>
                 <button onClick={() => setIsModalOpen(false)} className='p-1.5 hover:bg-white/10 rounded-full transition-colors'><X size={18} className='text-gray-300' /></button>
               </div>
 
               <div className="p-5">
                 {/* --- IMPROVED SCHOLARSHIP SECTION --- */}
                 {!isCouponApplied ? (
-                  <div className='mb-6 p-4 bg-gradient-to-br from-orange-50 to-white border-2 border-orange-400 border-dashed rounded-2xl relative overflow-hidden'>
+                  <div className='mb-6 p-4 bg-gradient-to-br from-sky-50 to-white border-2 border-sky-400 border-dashed rounded-2xl relative overflow-hidden'>
                     <div className='flex items-center justify-between mb-3'>
                       <div className='flex items-center gap-2'>
                         <span className="relative flex h-3 w-3">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-                          <span className="relative inline-flex rounded-full h-3 w-3 bg-orange-500"></span>
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-3 w-3 bg-sky-500"></span>
                         </span>
-                        <p className='text-[13px] font-black text-orange-800 uppercase tracking-tighter'>Exclusive Scholarship</p>
+                        <p className='text-[13px] font-black text-sky-800 uppercase tracking-tighter'>Exclusive Scholarship</p>
                       </div>
-                      <div className="bg-orange-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full animate-bounce">
+                      <div className="bg-blue-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full animate-bounce">
                         SAVE ₹2000
                       </div>
                     </div>
 
-                    <div className="bg-white border border-orange-200 rounded-xl p-3 shadow-sm mb-3">
+                    <div className="bg-white border border-sky-200 rounded-xl p-3 shadow-sm mb-3">
                       <p className='text-[10px] t  ext-gray-800 mb-1 font-bold'>USE CODE:</p>
                       <div className='flex items-center justify-between'>
                         <span className='text-xl font-black text-[#002147] tracking-widest'>{getDynamicCoupon()}</span>
                         <button 
                           onClick={() => setCoupon(getDynamicCoupon())}
-                          className="text-[10px] bg-orange-100 text-orange-700 px-2 py-1 rounded font-bold"
+                          className="text-[10px] bg-sky-100 text-sky-700 px-2 py-1 rounded font-bold"
                         >
                           TAP TO FILL
                         </button>
@@ -570,7 +570,7 @@ export default function InternshipEnquiry() {
                     </div>
 
                     <div className='flex gap-2'>
-                      <input type="text" placeholder="Enter Code" value={coupon} onChange={(e) => setCoupon(e.target.value)} className='flex-1 border-2 border-orange-200 rounded-lg px-3 py-2 outline-none focus:border-orange-500 text-sm uppercase font-bold shadow-inner' />
+                      <input type="text" placeholder="Enter Code" value={coupon} onChange={(e) => setCoupon(e.target.value)} className='flex-1 border-2 border-sky-200 rounded-lg px-3 py-2 outline-none focus:border-sky-500 text-sm uppercase font-bold shadow-inner' />
                       <button onClick={handleApplyCoupon} className='bg-[#002147] text-white px-4 py-2 rounded-lg font-bold text-xs hover:bg-black transition-all active:scale-95'>APPLY</button>
                     </div>
 
@@ -595,11 +595,11 @@ export default function InternshipEnquiry() {
                 {/* Scarcity Progress Bar */}
                 <div className='mb-4'>
                     <div className='flex justify-between items-center mb-1'>
-                        <p className='text-[10px] font-bold text-gray-800 uppercase flex items-center gap-1'><Zap size={10} className='text-orange-500' /> Registration Status</p>
-                        <p className='text-[10px] font-bold text-orange-600 italic'>85% Full</p>
+                        <p className='text-[10px] font-bold text-gray-800 uppercase flex items-center gap-1'><Zap size={10} className='text-sky-500' /> Registration Status</p>
+                        <p className='text-[10px] font-bold text-blue-600 italic'>85% Full</p>
                     </div>
                     <div className='h-1.5 w-full bg-gray-100 rounded-full overflow-hidden'>
-                        <motion.div initial={{ width: "0%" }} animate={{ width: "85%" }} className='h-full bg-gradient-to-r from-orange-400 to-orange-600' />
+                        <motion.div initial={{ width: "0%" }} animate={{ width: "85%" }} className='h-full bg-gradient-to-r from-sky-400 to-blue-600' />
                     </div>
                 </div>
 
@@ -621,7 +621,7 @@ export default function InternshipEnquiry() {
                     <span className='text-[12px] font-bold text-slate-500 uppercase'>Custom Pay:</span>
                     <div className='relative'>
                       <span className='absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs'>₹</span>
-                      <input type="number" value={userPayableAmount} onChange={handleAmountChange} className={`w-24 pl-5 pr-2 py-1.5 border-2 rounded-xl font-bold text-sm outline-none ${userPayableAmount < 1 || userPayableAmount > discountedTotal ? 'border-red-500 text-red-600' : 'border-orange-400 text-orange-600'}`} />
+                      <input type="number" value={userPayableAmount} onChange={handleAmountChange} className={`w-24 pl-5 pr-2 py-1.5 border-2 rounded-xl font-bold text-sm outline-none ${userPayableAmount < 1 || userPayableAmount > discountedTotal ? 'border-red-500 text-red-600' : 'border-sky-400 text-blue-600'}`} />
                     </div>
                   </div>
                   <div className='grid grid-cols-2 gap-2'>
@@ -638,7 +638,7 @@ export default function InternshipEnquiry() {
                     <button onClick={handleEnquirySubmit} className='text-[#002147] border border-[#002147]/20 py-2.5 rounded-xl font-bold text-[10px] hover:bg-slate-50 flex items-center justify-center gap-1'>
                       <MessageSquare size={12} /> ENQUIRE ONLY
                     </button>
-                    <button onClick={handleSyllabusNavigation} className='text-orange-600 border border-orange-200 py-2.5 rounded-xl font-bold text-[10px] hover:bg-orange-50 flex items-center justify-center gap-1'>
+                    <button onClick={handleSyllabusNavigation} className='text-blue-600 border border-sky-200 py-2.5 rounded-xl font-bold text-[10px] hover:bg-sky-50 flex items-center justify-center gap-1'>
                       <Search size={12} /> SYLLABUS
                     </button>
                   </div>

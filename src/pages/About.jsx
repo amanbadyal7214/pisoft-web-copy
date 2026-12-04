@@ -124,11 +124,11 @@ function About() {
       <main className='w-full overflow-hidden p-2 lg:p-4'>
         <div className='w-full flex flex-col bg-white relative'>
           {/* Navbar */}
-          <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+          <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
             <AnimatePresence>
               {showAuthButtons && (
                 <motion.div
-                  initial={{ opacity: 1, y: 40 }}
+                  initial={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -50 }}
                   transition={{ duration: 0.3 }}
                 >
@@ -201,7 +201,7 @@ function About() {
                   delay={200}
                   animateBy='words'
                   direction='top'
-                  className='mt-6 font-INB text-2xl sm:text-3xl md:text-4xl text-[#F07C22]'
+                  className='mt-6 font-INB text-2xl sm:text-3xl md:text-4xl text-[#0EA5E9]'
                 />
               </h1>
             </Suspense>

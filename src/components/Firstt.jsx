@@ -15,7 +15,6 @@ const Button = lazy(() => import('./Button'))
 const Marquee = lazy(() => import('./Marquee'))
 const Horizontal = lazy(() => import('./HorizontalScroll'))
 const ScrollT = lazy(() => import('./Page'))
-const TrueFocus = lazy(() => import('./FocusText'))
 const Footer = lazy(() => import('./Footer'))
 const Hover = lazy(() => import('./HoverCard2'))
 const SwipableCardCarousel = lazy(() => import('./SwipableCardCarousel'))
@@ -26,10 +25,18 @@ import AccordionMenu from './ServiceCard'
 import { NavbarDemo } from './navbar/Navbar2'
 import { motion, AnimatePresence } from 'framer-motion'
 import Navbar from './Navbar'
-import CountUp from './Intern/counter'
 import { Example } from './Corn'
 import ScrollButtons from './TopBottomButtons'
 import { Helmet } from 'react-helmet'
+import {
+  Building2,
+  CheckCircle2,
+  Cloud,
+  Code2,
+  Layers,
+  ShoppingCart,
+  ShieldCheck
+} from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -43,6 +50,31 @@ export default function Firstt() {
   const outerref = useRef(null)
   const triggerRef = useRef(null)
   const textRef = useRef(null)
+  const videoRef = useRef(null)
+  const [isVideoReady, setIsVideoReady] = useState(false)
+
+  const handleVideoReady = useCallback(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    const playPromise = video.play()
+    if (playPromise !== undefined) {
+      playPromise
+        .then(() => setIsVideoReady(true))
+        .catch(() => {
+          // Keep fallback image visible if autoplay is blocked
+        })
+    } else {
+      setIsVideoReady(true)
+    }
+  }, [])
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (video && video.readyState >= 3) {
+      handleVideoReady()
+    }
+  }, [handleVideoReady])
 
   function useArrayRef() {
     const letterRefs = useRef([])
@@ -114,11 +146,38 @@ export default function Firstt() {
   //   return () => window.removeEventListener('scroll', handleScroll)
   // }, [])
 
-  const stats = useMemo(
+  const introCapabilities = useMemo(
     () => [
-      { to: 350, label: 'Total no. of Clients Served' },
-      { to: 50, label: 'Ongoing Projects' },
-      { to: 450, label: 'Total no. of Projects' }
+      {
+        icon: Code2,
+        title: 'Custom Product Engineering',
+        desc: 'End-to-end web, SaaS, and mobile software built for speed, reliability, and clean scalable architecture.'
+      },
+      {
+        icon: Layers,
+        title: 'Enterprise ERP & Automation',
+        desc: 'Tailored ERP suites for Education, Finance, Healthcare, Automobile, and Tour & Travel operations.'
+      },
+      {
+        icon: Cloud,
+        title: 'Legacy Modernization & Cloud',
+        desc: 'Upgrading legacy systems into resilient, cloud-native microservices and high-availability APIs.'
+      },
+      {
+        icon: ShoppingCart,
+        title: 'Data-Driven eCommerce & Portals',
+        desc: 'High-conversion digital storefronts, B2B/B2C web portals, and real-time business intelligence.'
+      }
+    ],
+    []
+  )
+
+  const introTrustItems = useMemo(
+    () => [
+      { label: 'Established 2016', value: 'Mohali, Punjab' },
+      { label: 'Core Tech Stack', value: 'MERN • Java • Python • Next.js' },
+      { label: 'Clients Served', value: '350+ Global & Indian Brands' },
+      { label: 'Delivered Solutions', value: '450+ Production Projects' }
     ],
     []
   )
@@ -142,19 +201,51 @@ export default function Firstt() {
         className='relative min-h-screen w-full flex justify-center overflow-hidden'
       >
         <div className='relative w-full h-screen overflow-hidden'>
-          <div className='absolute top-0 left-0 w-full bg-gradient-to-br from-orange-50 via-orange-100 to-sky-100 h-full z-[-1] flex items-center justify-center'>
+          {/* Background Development Video with Luminous Translucent White Overlay */}
+          <div className='absolute inset-0 w-full h-full overflow-hidden z-[-1] bg-white'>
+            <img
+              src='/website-Photo.webp'
+              alt='Pisoft Informatics engineering team background'
+              fetchPriority='high'
+              decoding='async'
+              className={`absolute inset-0 w-full h-full object-cover object-center scale-105 filter contrast-[1.12] brightness-[1.02] transition-opacity duration-500 ${
+                isVideoReady ? 'opacity-0 pointer-events-none' : 'opacity-100'
+              }`}
+            />
             <video
+              ref={videoRef}
               autoPlay
               muted
               loop
               playsInline
-              preload='true'
-              className='w-full h-[65vh] object-cover md:h-full bg-gradient-to-br from-orange-50 via-orange-100 to-sky-100 md:object-cover'
+              preload='auto'
+              poster='/website-Photo.webp'
+              onCanPlay={handleVideoReady}
+              onPlaying={() => setIsVideoReady(true)}
+              onError={() => setIsVideoReady(false)}
+              className={`absolute inset-0 w-full h-full object-cover object-center scale-105 filter contrast-[1.12] brightness-[1.02] transition-opacity duration-500 ${
+                isVideoReady ? 'opacity-100' : 'opacity-0'
+              }`}
             >
-              <source src='https://firebasestorage.googleapis.com/v0/b/carrier-lief.firebasestorage.app/o/bannerVideo%2Fp2.mp4?alt=media&token=ef681c2f-bf7a-4f77-8ab3-ae9f1554e20e' type='video/mp4' />
+              {/* Official engineering video */}
+              <source
+                src='https://firebasestorage.googleapis.com/v0/b/carrier-lief.firebasestorage.app/o/bannerVideo%2Fp2.mp4?alt=media&token=ef681c2f-bf7a-4f77-8ab3-ae9f1554e20e'
+                type='video/mp4'
+              />
             </video>
-            {/* Overlay to dim or fade video */}
-            <div className='absolute top-0 left-0 w-full h-full bg-black/5 hidden md:block' />
+
+            {/* Translucent Frosted Glass Overlay (Video is clearly visible underneath) */}
+            <div className='absolute inset-0 bg-gradient-to-b from-white/30 via-white/18 to-white/35 pointer-events-none' />
+            <div className='absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-100/20 via-violet-100/10 to-transparent pointer-events-none' />
+
+            {/* Subtle Tech Hex/Grid Pattern */}
+            <div
+              className='absolute inset-0 opacity-10 pointer-events-none'
+              style={{
+                backgroundImage: `radial-gradient(rgba(15, 23, 42, 0.2) 1px, transparent 0)`,
+                backgroundSize: '24px 24px'
+              }}
+            />
           </div>
 
           {/* SVG Mask Text */}
@@ -201,7 +292,9 @@ export default function Firstt() {
             className='absolute bottom-15 left-4 sm:bottom-6 sm:left-6 md:bottom-9 md:left-8 p-2 sm:p-4 text-black z-10 max-w-[90%]'
           >
             <div className='font-in font-bold leading-snug text-[9vw] sm:text-[7vw] md:text-[5.5vw] lg:text-[4vw] flex flex-wrap'>
-              <span className='text-[#F07C22] mr-2'>Engineering</span>
+              <span className='bg-gradient-to-r from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] bg-clip-text text-transparent mr-2'>
+                Engineering
+              </span>
               Excellence in
             </div>
             <div className='font-in font-bold leading-snug text-[8vw] sm:text-[6vw] md:text-[5vw] lg:text-[3.5vw] flex flex-wrap'>
@@ -212,35 +305,185 @@ export default function Firstt() {
       </div>
 
       {/* Introduction Section */}
-      <section className='w-full max-w-[1900px] px-5 mx-auto pt-16 rounded-t-2xl border-2 border-white'>
-        <div className='flex flex-col md:flex-row justify-between gap-6'>
-          <div className='w-full md:w-1/2 pl-2 md:pl-6'>
-            <div className='font-INB text-[9vw] sm:text-[4vw] md:text-[5.5vw] lg:text-[4vw] text-blue-950 leading-tight'>
-              Turning Code into
-            </div>
-            <div className='font-INB text-[9vw] sm:text-[4vw] md:text-[5.5vw] lg:text-[4vw] text-[#F07C22] leading-tight'>
-              Impact.
-            </div>
-            <div className='mt-6 font-in text-base md:text-xl text-blue-950 text-justify'>
-              <h3> Pisoft Informatics is a leading custom software
-                development company specializing in product development, legacy
-                system modernization, and data-driven eCommerce solutions. We also
-                provide expert web and mobile app development, ERP implementation,
-                and cloud-based software services. Our team is committed to
-                delivering innovative, scalable, and tailored IT solutions to help
-                businesses grow efficiently.</h3>
+      <section className='relative w-full bg-gradient-to-b from-white via-slate-50/70 to-white py-4 sm:py-5 lg:py-6 overflow-hidden border-t border-slate-100'>
+        {/* Subtle Ambient Background & Tech Grid */}
+        <div
+          className='absolute inset-0 opacity-[0.06] pointer-events-none'
+          style={{
+            backgroundImage: 'radial-gradient(#182b67 1px, transparent 1px)',
+            backgroundSize: '28px 28px'
+          }}
+        />
+        <div className='absolute -top-24 -right-24 w-96 h-96 rounded-full bg-violet-100/50 blur-3xl pointer-events-none' />
+        <div className='absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-sky-100/50 blur-3xl pointer-events-none' />
+
+        <div className='relative z-10 w-full max-w-[1850px] mx-auto px-5 sm:px-8 md:px-10 lg:px-14'>
+          {/* Enterprise Section Header */}
+          <div className='flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-3 border-b border-slate-200/80'>
+            <div className='max-w-4xl'>
+              <div className='inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-sky-50 border border-sky-200/80 text-sky-700 text-xs font-bold uppercase tracking-widest mb-4 shadow-2xs'>
+                <span className='relative flex h-2 w-2'>
+                  <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0EA5E9] opacity-75' />
+                  <span className='relative inline-flex rounded-full h-2 w-2 bg-[#0EA5E9]' />
+                </span>
+                <span>Pisoft Informatics • Enterprise IT &amp; Software Engineering</span>
+              </div>
+
+              <h1 className='font-INB text-4xl sm:text-5xl md:text-6xl xl:text-7xl text-[#091642] leading-[1.06] tracking-tight'>
+                Turning Code into{' '}
+                <span className='bg-gradient-to-r from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] bg-clip-text text-transparent block sm:inline'>
+                  Enterprise Impact.
+                </span>
+              </h1>
             </div>
 
-            <div className='mt-6'>
-              <Suspense fallback={fallbackLoader}>
-                <Button />
-              </Suspense>
+            <div className='grid grid-cols-3 gap-3 sm:gap-5 bg-white/90 backdrop-blur-sm border border-slate-200/90 rounded-2xl p-4 sm:p-5 shadow-sm lg:min-w-[380px]'>
+              <div className='text-center lg:text-left'>
+                <div className='font-INB text-2xl sm:text-3xl text-[#091642]'>350+</div>
+                <div className='text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5'>Clients Served</div>
+              </div>
+              <div className='text-center lg:text-left border-x border-slate-200 px-2 sm:px-4'>
+                <div className='font-INB text-2xl sm:text-3xl bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] bg-clip-text text-transparent'>450+</div>
+                <div className='text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5'>Projects Delivered</div>
+              </div>
+              <div className='text-center lg:text-left'>
+                <div className='font-INB text-2xl sm:text-3xl text-[#091642]'>50+</div>
+                <div className='text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5'>Ongoing Builds</div>
+              </div>
             </div>
           </div>
-          <div className='w-full md:w-1/2 mt-10'>
-            <Suspense fallback={fallbackLoader}>
-              <Hover />
-            </Suspense>
+
+          {/* Main 2-Column Content */}
+          <div className='grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center pt-3 lg:pt-4'>
+            {/* Left: Rich Editorial Narrative & Capability Matrix */}
+            <div className='lg:col-span-7 space-y-4'>
+              <div className='space-y-4 font-in text-base sm:text-lg text-slate-700 leading-relaxed text-justify'>
+                <p>
+                  <strong className='text-blue-950 font-semibold'>
+                    Pisoft Informatics
+                  </strong>{' '}
+                  is a leading custom software development and enterprise IT solutions
+                  company founded in <strong className='text-blue-950'>2016</strong> in{' '}
+                  <strong className='text-blue-950'>Mohali, Punjab</strong>. We partner
+                  with ambitious startups, educational institutions, and large-scale
+                  enterprises to architect high-performance digital products, modernize
+                  legacy infrastructure, and build data-driven eCommerce ecosystems.
+                </p>
+                <p>
+                  From full-stack web platforms and native/cross-platform mobile
+                  applications to mission-critical ERP implementations and cloud-based
+                  software services, our engineering teams combine{' '}
+                  <strong className='text-blue-950'>
+                    MERN Stack, Java Spring Boot, Python, and Next.js
+                  </strong>{' '}
+                  to deliver secure, scalable technology built for measurable business
+                  growth.
+                </p>
+              </div>
+
+              {/* 2x2 Capabilities Grid */}
+              <div className='grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1'>
+                {introCapabilities.map((item) => (
+                  <div
+                    key={item.title}
+                    className='group rounded-2xl bg-white border border-slate-200/90 p-4 shadow-2xs hover:shadow-md hover:border-sky-300 transition-all duration-300'
+                  >
+                    <div className='flex items-start gap-3.5'>
+                      <div className='shrink-0 w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-[#0EA5E9] group-hover:bg-gradient-to-br group-hover:from-[#00B4FF] group-hover:to-[#8B2CF5] group-hover:text-white transition-colors'>
+                        <item.icon className='w-5 h-5' />
+                      </div>
+                      <div>
+                        <h3 className='font-INB text-base sm:text-lg text-[#091642] leading-snug'>
+                          {item.title}
+                        </h3>
+                        <p className='font-in text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed'>
+                          {item.desc}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Action & Verification Strip */}
+              <div className='flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 pt-3'>
+                <Suspense fallback={fallbackLoader}>
+                  <Button />
+                </Suspense>
+                <div className='flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-slate-600'>
+                  <span className='inline-flex items-center gap-1.5'>
+                    <CheckCircle2 className='w-4 h-4 text-[#0EA5E9] shrink-0' />
+                    Scalable Cloud Architecture
+                  </span>
+                  <span className='inline-flex items-center gap-1.5'>
+                    <ShieldCheck className='w-4 h-4 text-[#8B2CF5] shrink-0' />
+                    Dedicated Engineering Support
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Right: Framed Leadership & Strategic Showcase */}
+            <div className='lg:col-span-5'>
+              <div className='relative rounded-3xl bg-gradient-to-br from-white via-sky-50/50 to-violet-50/50 border border-slate-200/90 p-5 sm:p-7 shadow-lg'>
+                <div className='flex items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-200/80'>
+                  <div className='flex items-center gap-2.5'>
+                    <div className='w-9 h-9 rounded-xl bg-[#091642] text-white flex items-center justify-center'>
+                      <Building2 className='w-4 h-4' />
+                    </div>
+                    <div>
+                      <div className='font-INB text-sm sm:text-base text-[#091642] leading-tight'>
+                        Leadership &amp; Partnerships
+                      </div>
+                      <div className='text-xs text-slate-500 font-in'>
+                        Industry &amp; University Collaborations
+                      </div>
+                    </div>
+                  </div>
+                  <span className='px-3 py-1 rounded-full bg-white border border-sky-200 text-[11px] font-semibold text-[#0EA5E9] shadow-2xs shrink-0'>
+                    Hover / Tap Card
+                  </span>
+                </div>
+
+                <Suspense fallback={fallbackLoader}>
+                  <Hover />
+                </Suspense>
+
+                <div className='mt-5 pt-4 border-t border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3'>
+                  <p className='font-in text-xs sm:text-sm text-slate-600 leading-snug'>
+                    Building long-term technology partnerships across India and global markets.
+                  </p>
+                  <div className='flex flex-wrap gap-1.5 shrink-0'>
+                    <span className='px-2.5 py-1 rounded-md bg-white border border-slate-200 text-[11px] font-semibold text-blue-950'>
+                      ERP
+                    </span>
+                    <span className='px-2.5 py-1 rounded-md bg-white border border-slate-200 text-[11px] font-semibold text-blue-950'>
+                      Web & App
+                    </span>
+                    <span className='px-2.5 py-1 rounded-md bg-white border border-slate-200 text-[11px] font-semibold text-blue-950'>
+                      Cloud
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Enterprise Credentials Bar */}
+          <div className='mt-4 lg:mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-[#091642] text-white rounded-2xl p-4 shadow-md'>
+            {introTrustItems.map(({ label, value }) => (
+              <div
+                key={label}
+                className='flex flex-col justify-center sm:border-l sm:first:border-l-0 border-white/15 sm:pl-5 sm:first:pl-0'
+              >
+                <span className='text-[11px] uppercase tracking-widest text-sky-300 font-semibold'>
+                  {label}
+                </span>
+                <span className='font-INB text-sm sm:text-base text-white mt-1'>
+                  {value}
+                </span>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -263,12 +506,12 @@ export default function Firstt() {
       <ScrollButtons />
 
       {/* Desktop Navbar */}
-      <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+      <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
         <AnimatePresence>
           {showAuthButtons && (
             <motion.div
-              initial={{ opacity: 1, y: 40, x: -50 }}
-              exit={{ opacity: 0, y: -50, x: -50 }}
+              initial={{ opacity: 1, y: 0, x: 0 }}
+              exit={{ opacity: 0, y: -30, x: 0 }}
               transition={{ duration: 0.3 }}
             >
               <AuthFloatingButtons />
@@ -276,60 +519,31 @@ export default function Firstt() {
           )}
         </AnimatePresence>
 
-        <div className='flex items-center justify-center lg:justify-center xl:justify-center'>
+        <div className='flex items-center justify-between gap-4 max-w-[1650px] mx-auto'>
           <Navbar />
           <NavbarDemo />
         </div>
       </div>
 
-      {/* Horizontal Scroll Projects */}
-      <section className='mt-12'>
+      {/* Capabilities & Featured Portfolio */}
+      <section className='mt-0'>
         <Suspense fallback={fallbackLoader}>
           <Horizontal />
         </Suspense>
 
-        <div className='px-4 sm:px-6 md:px-8 mb-6'>
-          <div className='flex justify-center mb-4 sm:mb-6'>
-            <div className='text-md sm:text-base md:text-xl font-in text-center tracking-normal'>
-              A Few of our National and International Project
-            </div>
-          </div>
-          <Suspense fallback={fallbackLoader}>
-            <TrueFocus
-              sentence='Results Matters'
-              manualMode={false}
-              blurAmount={2}
-              borderColor='#022f66'
-              text='orange'
-              animationDuration={2}
-              pauseBetweenAnimations={1}
-            />
-          </Suspense>
-
-          <div className='mx-auto max-w-4xl mt-6 sm:mt-8 md:mt-10'>
-            <div className='font-in text-base sm:text-lg md:text-xl text-justify font-normal mt-6 mb-15 sm:mt-8 md:text-center'>
-              Discover how our customized software solutions have delivered
-              measurable business outcomes for clients across diverse
-              industries. Each case study highlights the strategic impact of our
-              work, transforming challenges into growth opportunities.
-            </div>
-          </div>
-        </div>
-        <section className='px-4 sm:px-6 mt-12 lg:pt-20'>
-          <Suspense fallback={fallbackLoader}>
-            <ScrollT />
-          </Suspense>
-        </section>
+        <Suspense fallback={fallbackLoader}>
+          <ScrollT />
+        </Suspense>
       </section>
 
       {/* Marquee */}
-      <div className='sm:pt-14 md:pt-1 lg:pt-15 lg:-mt-16'>
-        <div className='text-orange-400'>
-          <span className='block text-center lg:mt-5 lg:pt-2 xl:mt-15 ml-0 xl:ml-230 text-lg font-medium'>
+      <div className='pt-1'>
+        <div className='text-sky-600'>
+          <span className='block text-center mt-1 ml-0 xl:ml-230 text-lg font-medium'>
             Many More...
           </span>
         </div>
-        <div className='text-center font-INB pt-8 text-md md:text-2xl text-blue-950'>
+        <div className='text-center font-INB pt-1 text-md md:text-2xl text-[#091642]'>
           A Few of our Projects
         </div>
         <Suspense fallback={fallbackLoader}>
@@ -338,75 +552,22 @@ export default function Firstt() {
       </div>
 
       {/* Testimonials */}
-      <div className='max-w-[2500px] mx-auto px-5 mt-10'>
-        <Suspense fallback={fallbackLoader}>
-          <motion.h2
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              delay: 0.1,
-              duration: 0.6,
-              ease: 'easeOut'
-            }}
-            className='text-2xl md:text-4xl font-INB text-center lg:text-left text-[#F07C22]'
-          >
-            A Word From Our Satisfied Clients
-          </motion.h2>
-        </Suspense>
-        <p className='mt-10 font-in text-base sm:text-lg md:text-xl font-normal leading-6 text-black tracking-wider text-justify sm:text-left'>
-          <h2>  Hear directly from our partners and clients about how our innovative
-            solutions have made a lasting impact. We pride ourselves on building
-            strong relationships that go beyond simply delivering projects.</h2>
-        </p>
-
+      <div className='mt-2'>
         <Suspense fallback={fallbackLoader}>
           <Testimonial />
         </Suspense>
       </div>
 
       {/* Latest Insights */}
-      <section className='max-w-[2500px] mx-auto overflow-hidden px-10 mt-20'>
+      <section className='max-w-[2500px] mx-auto overflow-hidden px-4 sm:px-8 mt-4 sm:mt-5'>
         <Suspense fallback={fallbackLoader}>
           <SwipableCardCarousel />
         </Suspense>
       </section>
 
       {/* FAQs and Accordion */}
-      <section className='flex max-w-[2000px] mx-auto flex-col lg:flex-row justify-center items-center'>
-        <div className='w-full md:w-1/2 hidden lg:block'>
-          <img
-            src='/FAQ.webp'
-            alt='Illustration showing frequently asked questions'
-            width='626'
-            height='626'
-            className='rounded-lg w-full object-contain'
-            loading='lazy'
-          />
-        </div>
-        <div className='w-full lg:w-1/2'>
-          <AccordionMenu />
-        </div>
-      </section>
-
-      {/* Stats / Counters */}
-      <div className='flex flex-wrap justify-center gap-16 py-16 text-blue-950'>
-        {stats.map(({ to, label }, idx) => (
-          <div key={idx} className='flex flex-col items-center'>
-            <div>
-              <CountUp
-                from={0}
-                to={to}
-                direction='up'
-                duration={1}
-                className='text-6xl font-extrabold text-[#F07C22]'
-              />
-              <span className='text-6xl font-extrabold text-[#F07C22]'>+</span>
-            </div>
-            <p className='mt-4 text-center text-lg sm:text-xl font-medium'>
-              {label}
-            </p>
-          </div>
-        ))}
+      <div className='mt-3'>
+        <AccordionMenu />
       </div>
 
       {/* Footer */}

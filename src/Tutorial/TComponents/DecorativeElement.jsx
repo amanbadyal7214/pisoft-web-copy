@@ -1,6 +1,6 @@
 // DotGrid.jsx
 export const DotGrid = ({
-  color = "#f07c22",
+  color = "#0EA5E9",
   className = "",
 }) => (
   <svg
@@ -45,7 +45,7 @@ export const StarShape = ({ className = "" }) => (
 
 export const CircleDot = ({
   size = 20,
-  color = "#f07c22",
+  color = "#0EA5E9",
   className = "",
 }) => (
   <svg
