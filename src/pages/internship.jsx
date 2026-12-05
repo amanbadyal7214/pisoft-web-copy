@@ -1,6 +1,4 @@
-import React, { useEffect, useRef } from 'react'
-import { Suspense } from 'react'
-import { useState } from 'react'
+import React, { Suspense } from 'react'
 import gsap from 'gsap'
 import ScrollTrigger from 'gsap/ScrollTrigger'
 import Navbar from '../components/Navbar'
@@ -13,7 +11,7 @@ import CountUp from '../components/Intern/counter'
 import { TimelineDemo } from '../components/Intern/timelineDemo'
 import { NavbarDemo } from '../components/navbar/Navbar2'
 import Technology from '../components/Intern/Technology'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import AuthFloatingButtons from '../components/AuthFloatingButtons'
 import ScrollButtons from '../components/TopBottomButtons'
 import SocialLinks from '../components/SocialLinks'
@@ -25,8 +23,6 @@ import { ArrowRight, CheckCircle2 } from 'lucide-react'
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Internship () {
-  const [showAuthButtons, setShowAuthButtons] = useState(true)
-
   const handleApplyClick = () => {
     window.location.href = '/applyforinternship'
   }
@@ -57,25 +53,21 @@ export default function Internship () {
       <SocialLinks className='hidden lg:block' />
 
       {/* Background */}
-      <ParallaxBackground className={`mt-2 lg:mt-10 backdrop-blur-2xl`} />
+      <ParallaxBackground />
 
       {/* Hero Section */}
-      <div className={`relative z-20 pt-18 md:pt-2 bg-white/20 text-center`}>
+      <div className='relative z-20 pt-16 sm:pt-20 lg:pt-24 xl:pt-28 bg-white/20 text-center'>
         <HeroText />
       </div>
 
       <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
-        <AnimatePresence>
-          {showAuthButtons && (
-            <motion.div
-              initial={{ opacity: 1, y: 0, x: 0 }}
-              exit={{ opacity: 0, y: -30, x: 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              <AuthFloatingButtons />
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <motion.div
+          initial={{ opacity: 1, y: 0, x: 0 }}
+          exit={{ opacity: 0, y: -30, x: 0 }}
+          transition={{ duration: 0.3 }}
+        >
+          <AuthFloatingButtons />
+        </motion.div>
 
         <div
           className={`
@@ -94,31 +86,29 @@ export default function Internship () {
       <div className='fixed top-4 right-4 z-50 max-w-[90%] sm:max-w-none lg:hidden'>
         <Example />
       </div>
-      {showAuthButtons && (
-        <div className='block lg:hidden'>
-          <AuthFloatingButtons />
-        </div>
-      )}
+      <div className='block lg:hidden'>
+        <AuthFloatingButtons />
+      </div>
 
       <div>
         <ScrollButtons />
       </div>
 
       {/* Text Reveal Section */}
-      <section className='w-full max-w-[2000px] mx-auto flex flex-row flex-wrap justify-start items-start bg-transparent'>
-        <div className='lg:w-2/3 pl-4 pr-4 w-full mt-15 md:mt-0'>
-          <div className='mt-20 lg:mt-2 ml-0 lg:ml-4'>
+      <section className='w-full max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 flex flex-col lg:flex-row justify-between items-start gap-8 xl:gap-12 bg-transparent'>
+        <div className='lg:w-2/3 w-full mt-12 md:mt-6 lg:mt-4'>
+          <div className='mt-6 lg:mt-2'>
             
             <BlurText
               text='Learn, Build, and Grow with Us!'
               delay={200}
               animateBy='words'
               direction='top'
-              className='font-INB text-3xl sm:text-4xl md:text-5xl text-blue-950 mb-2'
+              className='font-INB text-3xl sm:text-4xl md:text-5xl xl:text-[3.25rem] text-blue-950 mb-2'
             />
           </div>
 
-          <div className='relative z-30 mx-auto md:px-5 rounded-xl max-w-screen sm:mt-5 text-start font-in text-blue-950'>
+          <div className='relative z-30 rounded-xl w-full sm:mt-4 text-start font-in text-blue-950'>
             {/* Learn, Build, and Grow with Us! */}
             <div className='mt-6 space-y-4'>
               <p className='font-in text-base md:text-lg lg:text-xl text-blue-950 leading-relaxed text-justify'>
@@ -244,7 +234,7 @@ export default function Internship () {
             </div>
           </div>
         </div>
-        <div className='lg:w-1/3 hidden lg:block sticky top-28 self-start pt-8'>
+        <div className='lg:w-1/3 hidden lg:flex justify-center sticky top-28 xl:top-32 self-start pt-6 xl:pt-10'>
           <IconCloudDemo />
         </div>
       </section>
@@ -255,47 +245,47 @@ export default function Internship () {
       </section>
 
       {/* benefits */}
-      <section className='w-screen'>
+      <section className='w-full'>
         <TimelineDemo />
       </section>
 
       {/* Certificate Section */}
-      <div className='text-center space-y-1 w-full overflow-hidden'>
-        <div className='font-INB text-blue-950 text-2xl md:text-3xl lg:text-4xl leading-tight'>
+      <div className='text-center space-y-1 w-full max-w-[1600px] 2xl:max-w-[1760px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 overflow-hidden'>
+        <div className='font-INB text-blue-950 text-2xl md:text-3xl lg:text-4xl xl:text-5xl leading-tight'>
           Get a specialization certificate
         </div>
-        <div className='font-INB text-blue-950 text-2xl md:text-3xl lg:text-4xl leading-tight'>
+        <div className='font-INB text-blue-950 text-2xl md:text-3xl lg:text-4xl xl:text-5xl leading-tight'>
           upon completing your Internship.
         </div>
       </div>
 
-      <section className='relative z-10 bg-transparent py-7 lg:py-16 px-4 sm:px-8 lg:px-32 text-center'>
-        <div className='max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center text-left'>
-          <div className='flex flex-col items-center justify-center text-center'>
-            <div className='inline-block mb-4 bg-blue-100 text-blue-950 px-4 py-2 lg:px-6 lg:py-4 rounded-full text-md font-Cr'>
+      <section className='relative z-10 bg-transparent py-8 lg:py-14 xl:py-16 px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 text-center'>
+        <div className='max-w-[1440px] 2xl:max-w-[1600px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-14 xl:gap-20 items-center text-left'>
+          <div className='flex flex-col items-center md:items-start justify-center text-center md:text-left'>
+            <div className='inline-block mb-4 bg-blue-100 text-blue-950 px-4 py-2 lg:px-6 lg:py-3 rounded-full text-sm lg:text-base font-Cr'>
               Internship Certificate
             </div>
-            <div className='text-lg lg:text-4xl font-INB text-sky-500 mb-4 leading-tight'>
+            <div className='text-2xl sm:text-3xl lg:text-4xl xl:text-[2.65rem] font-INB text-sky-500 mb-4 leading-tight'>
               Showcase Your Success
             </div>
-            <p className='text-lg font-in text-blue-950 mb-6'>
+            <p className='text-base sm:text-lg xl:text-xl font-in text-blue-950 mb-6 max-w-xl'>
               Gain recognition for your hands-on experience with a certificate
               that highlights your skills and dedication.
             </p>
-            <ul className='space-y-3 text-blue-950 font-in text-center'>
+            <ul className='space-y-3 text-blue-950 font-in text-left text-base xl:text-lg'>
               {[
                 'Verified by industry experts',
                 'Shareable on LinkedIn and your resume',
                 'Available in digital and printable formats'
               ].map((item, idx) => (
-                <li key={idx} className='flex items-start gap-2'>
-                  <span className='text-sky-400 mt-1'>✔</span> {item}
+                <li key={idx} className='flex items-start gap-2.5'>
+                  <span className='text-sky-400 mt-0.5'>✔</span> {item}
                 </li>
               ))}
             </ul>
           </div>
 
-          <motion.div className='flex justify-center'>
+          <motion.div className='flex justify-center md:justify-end'>
             <Suspense fallback={null}>
               <Hover />
             </Suspense>
@@ -306,14 +296,14 @@ export default function Internship () {
           onClick={handleApplyClick}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className='mt-12 mb-5 md:mb-0 bg-blue-950 text-white px-6 py-3 rounded-lg font-medium shadow hover:bg-blue-800 transition hover:scale-110'
+          className='mt-12 mb-5 md:mb-0 bg-blue-950 text-white px-7 py-3.5 rounded-lg font-medium shadow hover:bg-blue-800 transition hover:scale-105 cursor-pointer text-base xl:text-lg'
         >
           Apply Today
         </motion.button>
       </section>
 
       {/* counters */}
-      <div className='w-full flex flex-wrap justify-center items-center gap-16 py-16 text-blue-950'>
+      <div className='w-full max-w-[1440px] 2xl:max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20 grid grid-cols-1 sm:grid-cols-3 gap-10 lg:gap-16 py-12 lg:py-16 text-blue-950'>
         {/* Counter 1 */}
         <div className='flex flex-col items-center'>
           <div>

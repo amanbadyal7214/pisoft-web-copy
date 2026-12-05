@@ -44,7 +44,7 @@ function WebPortals() {
   }, [])
 
   return (
-    <main className='overflow-x-hidden max-w-screen'>
+    <main className='overflow-x-hidden w-full'>
       <Helmet>
         <title>Portals Development | Enterprise & B2B Solutions | Pisoft</title>
         <meta

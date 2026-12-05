@@ -61,7 +61,7 @@ function ERPEducation() {
 
 
   return (
-    <main className='overflow-x-hidden max-w-screen'>
+    <main className='overflow-x-hidden w-full'>
       <Helmet>
         <title>
           SCHOOL MANAGEMENT SYSTEM (SMS) | School & College Management Software | Pisoft
@@ -250,7 +250,7 @@ function ERPEducation() {
             <FollowingPointerDemo />
           </div>
 
-          <footer className='w-screen z-10'>
+          <footer className='w-full z-10'>
             <Footer />
           </footer>
         </div>

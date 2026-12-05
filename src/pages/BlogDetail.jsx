@@ -153,7 +153,7 @@ function BlogDetails() {
                 <meta name="description" content={blogPost.content?.replace(/<[^>]+>/g, '').slice(0, 160)} />
             </Helmet>
 
-            <main className='max-w-screen overflow-hidden text-blue-950 font-IN bg-gray-50 min-h-screen'>
+            <main className='w-full overflow-hidden text-blue-950 font-IN bg-gray-50 min-h-screen'>
                 <SocialLinks className='hidden lg:block' />
                 <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
                     <AnimatePresence>

@@ -45,7 +45,7 @@ const Footer = () => {
   }, []);
 
   return (
-    <footer className="bg-[#091642] text-white px-6 sm:px-12 md:px-24 relative z-10 py-3 max-w-screen">
+    <footer className="bg-[#091642] text-white px-6 sm:px-12 md:px-24 relative z-10 py-3 w-full">
       <div className="max-w-[110rem] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-10 xl:gap-12 border-b border-gray-700 pb-12">
         
         {/* Branding */}

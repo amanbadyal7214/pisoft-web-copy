@@ -279,7 +279,7 @@ export function SidebarDemo() {
         )}
       </div>
 
-      <section className='w-screen overflow-hidden'>
+      <section className='w-full overflow-hidden'>
         <Footer />
       </section>
     </main>

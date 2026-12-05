@@ -80,7 +80,7 @@ function ERPFinance() {
   const navigate = useNavigate();
 
   return (
-    <main className='overflow-x-hidden max-w-screen'>
+    <main className='overflow-x-hidden w-full'>
       <Helmet>
         <title>CSMS: Credit Society Management System | Accounting & Portfolio Software</title>
         <meta

@@ -70,7 +70,7 @@ function ERPTourTravels() {
   const navigate = useNavigate();
 
   return (
-    <main className='overflow-x-hidden max-w-screen'>
+    <main className='overflow-x-hidden w-full'>
       <Helmet>
         <title>TTSME: Tours & Travel ERP | Booking Management Software | Pisoft</title>
         <meta
@@ -249,7 +249,7 @@ function ERPTourTravels() {
             <FollowingPointerDemo />
           </div>
 
-          <footer className='w-screen z-10'>
+          <footer className='w-full z-10'>
             <Footer />
           </footer>
         </div>

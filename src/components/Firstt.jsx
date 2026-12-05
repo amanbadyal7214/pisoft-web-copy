@@ -249,7 +249,7 @@ export default function Firstt() {
           </div>
 
           {/* SVG Mask Text */}
-          <svg className='relative w-screen max-w-screen h-full'>
+          <svg className='relative w-full h-full'>
             <defs>
               <linearGradient
                 id='gradientFill'

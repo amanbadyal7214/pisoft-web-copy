@@ -69,7 +69,7 @@ function OurValues() {
 
     return (
         <div className="flex flex-col justify-center items-center py-5 lg:py-7 px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
-            <div className="flex justify-center items-center max-w-screen mb-5 text-center">
+            <div className="flex justify-center items-center w-full mb-5 text-center">
                 <BlurText
                     text="Our Values"
                     delay={100}

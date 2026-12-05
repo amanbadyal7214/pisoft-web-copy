@@ -36,7 +36,7 @@ function Location() {
         <link rel="canonical" href="https://Pisoftinformatics.com/location" />
       </Helmet>
 
-      <main className='max-w-screen overflow-hidden text-blue-950 font-IN bg-white'>
+      <main className='w-full overflow-hidden text-blue-950 font-IN bg-white'>
         <SocialLinks className='hidden lg:block' />
         <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
           <AnimatePresence>

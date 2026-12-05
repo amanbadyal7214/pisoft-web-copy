@@ -1,13 +1,18 @@
 import React, { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
-import Internship from "./pages/internship";
-import { SidebarDemo } from "./components/Intern/ChoosenTechnology";
-import Gallery from "./pages/Gallery";
+import { DotLottieReact } from "@lottiefiles/dotlottie-react";
 
 // Lazy load all page components
 const Firstt = lazy(() => import("./components/Firstt"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
+const Internship = lazy(() => import("./pages/internship"));
+const SidebarDemo = lazy(() =>
+  import("./components/Intern/ChoosenTechnology").then((m) => ({
+    default: m.SidebarDemo,
+  }))
+);
+const Gallery = lazy(() => import("./pages/Gallery"));
 const ERPEducation = lazy(() => import("./pages/ERPEducation"));
 const ERPFinance = lazy(() => import("./pages/ERPFinance"));
 const ERPAutomobile = lazy(() => import("./pages/ERPAutomobile"));
@@ -22,26 +27,19 @@ const Bolgs = lazy(() => import("./pages/Bolgs"));
 const CareerWithUs = lazy(() => import("./pages/CareerWithUs"));
 const CareerApply = lazy(() => import("./pages/CareerApply"));
 const BlogDetail = lazy(() => import("./pages/BlogDetail"));
-const Location = lazy (()=> import("./pages/Location"))
-const Tutorial = lazy (()=>import("./../src/Tutorial/Tpages/THome"))
-const Ttechnology = lazy (()=>import("./../src/Tutorial/Tpages/Ttechnology"))
+const Location = lazy(() => import("./pages/Location"));
 const AllProjects = lazy(() => import("./pages/AllProjects"));
-const ERPSolutions = lazy(()=> import("./pages/ERPSolutions"))
-const WebPortals = lazy(()=> import("./pages/WebPortals"))
+const ERPSolutions = lazy(() => import("./pages/ERPSolutions"));
+const WebPortals = lazy(() => import("./pages/WebPortals"));
 const FreeTraining = lazy(() => import("./pages/FreeTraining"));
 const FreeTraining2 = lazy(() => import("./pages/FreeTraining2"));
-
-import PageNotFound from "./pages/NotFound";
-import { DotLottieReact } from "@lottiefiles/dotlottie-react";
-import RegistrationForm from "./pages/ClientRegister";
-import TermsAndConditions from "./pages/TandC";
-import PrivacyPolicy from "./pages/Privacy";
-// import CompilerPage from "./Tutorial/Tpages/CompilerPage";
-// import TAuth from "./Tutorial/TComponents/tAUTH.JSX";
-// import TQuiz from "./Tutorial/Tpages/TQuiz";
-import TForm from "./Tutorial/Tpages/Tform";
-import POPquiz from "./Tutorial/Tpages/POPquiz";
-import DigitalMarketing from "./pages/DigitalMarketing";
+const PageNotFound = lazy(() => import("./pages/NotFound"));
+const RegistrationForm = lazy(() => import("./pages/ClientRegister"));
+const TermsAndConditions = lazy(() => import("./pages/TandC"));
+const PrivacyPolicy = lazy(() => import("./pages/Privacy"));
+const TForm = lazy(() => import("./Tutorial/Tpages/Tform"));
+const POPquiz = lazy(() => import("./Tutorial/Tpages/POPquiz"));
+const DigitalMarketing = lazy(() => import("./pages/DigitalMarketing"));
 
 // A simple loading fallback component
 const Loader = () => (

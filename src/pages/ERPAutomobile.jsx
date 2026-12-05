@@ -77,7 +77,7 @@ function ERPAutoMobile() {
   const navigate = useNavigate();
 
   return (
-    <main className='overflow-x-hidden max-w-screen'>
+    <main className='overflow-x-hidden w-full'>
       <Helmet>
         <title>VWMS:Vehicle Workshop Management System | Pisoft</title>
         <meta

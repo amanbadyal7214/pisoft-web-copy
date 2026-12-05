@@ -319,7 +319,7 @@ function CareerWithUs() {
         <link rel="canonical" href="https://Pisoftinformatics.com/CareerWithUs" />
       </Helmet>
 
-      <div className="max-w-screen min-h-screen bg-slate-50/70 flex flex-col justify-between">
+      <div className="w-full min-h-screen bg-slate-50/70 flex flex-col justify-between">
         <div>
           <SocialLinks className="hidden lg:block" />
 
