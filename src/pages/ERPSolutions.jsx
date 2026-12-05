@@ -1,16 +1,10 @@
-import React, { useEffect, useState, useRef, useMemo } from 'react'
+import React, { useEffect, useState, useMemo } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useNavigate, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import {
   Building2,
   GraduationCap,
-  Coins,
-  Stethoscope,
-  Wrench,
-  Plane,
   ShieldCheck,
   CheckCircle2,
   ArrowRight,
@@ -60,12 +54,11 @@ import BlurText from '../components/BlurText'
 import TiltedCard from '../components/tiltedCard'
 import { piplApiBase } from '../../baseURL'
 
-gsap.registerPlugin(ScrollTrigger)
+const MotionDiv = motion.div
+const MotionA = motion.a
 
 export default function ERPSolutions() {
-  const navigate = useNavigate()
-  const [showAuthButtons, setShowAuthButtons] = useState(true)
-  const [introComplete, setIntroComplete] = useState(false)
+  const [showAuthButtons] = useState(true)
   const [activeTab, setActiveTab] = useState('real-estate')
   const [heroFeatured, setHeroFeatured] = useState('overview')
   const [showStickyBar, setShowStickyBar] = useState(false)
@@ -181,27 +174,6 @@ export default function ERPSolutions() {
     return () => window.removeEventListener('hashchange', handleHash)
   }, [])
 
-  const introRef = useRef(null)
-
-  // Splash intro animation
-  useEffect(() => {
-    if (introRef.current) {
-      gsap.fromTo(
-        introRef.current,
-        { opacity: 1, scale: 1 },
-        {
-          opacity: 0,
-          scale: 3,
-          duration: 1.2,
-          ease: 'power3.inOut',
-          onComplete: () => setIntroComplete(true)
-        }
-      )
-    } else {
-      setIntroComplete(true)
-    }
-  }, [])
-
   // Scroll listener for sticky CTA bar
   useEffect(() => {
     const handleScroll = () => {
@@ -271,259 +243,67 @@ export default function ERPSolutions() {
     }
   }
 
-  // Default fallback data for Industry ERP Suites
-  const defaultErpSuites = useMemo(() => [
-    {
-      id: 'real-estate',
-      title: 'Real Estate & Property Management ERP',
-      shortTitle: 'Real Estate ERP (REMS)',
-      code: 'REMS',
-      badge: 'Real Estate & Builder ERP',
-      icon: Building2,
-      accentColor: 'from-violet-600 to-rose-600',
-      bgColor: 'bg-violet-50',
-      borderColor: 'border-violet-200',
-      textColor: 'text-amber-700',
-      mainImage: '/pibuilding.avif',
-      subImage: '/LeadManagement.webp',
-      subImageLabel: 'Property Booking & Inventory Console',
-      pageUrl: '/clientRegister',
-      tagline: 'End-to-End Property Sales, Unit Inventory, Booking Portals & Tenant Management',
-      overview:
-        'Pisoft Real Estate ERP is engineered specifically for builders, real estate developers, property management firms, and real estate brokers. From master layout planning, block/unit inventory status, site visit booking, to payment milestone scheduling, automated commission disbursements, and tenant lease agreements, our platform simplifies complex real estate operations with 100% RERA compliance.',
-      metrics: [
-        { label: 'Unit Booking Velocity', value: '4x Faster' },
-        { label: 'Payment Milestone Tracking', value: '100% Automated' },
-        { label: 'RERA & GST Compliance', value: 'Built-in & Ready' }
-      ],
-      modules: [
-        {
-          name: 'Interactive Unit Layout & Inventory',
-          desc: 'Visual interactive floor plans, tower/phase categorization, live unit booking status (Available, Blocked, Booked, Registered), and rate card configuration.'
-        },
-        {
-          name: 'Lead Capture & Site Visit CRM',
-          desc: 'Omnichannel lead aggregation (99acres, MagicBricks, Meta ads, calls), automatic sales executive assignment, and site visit GPS check-in.'
-        },
-        {
-          name: 'Payment Milestone & Demand Letters',
-          desc: 'Automated milestone triggers (slab casting, brickwork, finishing), demand letter generation, GST calculations, and payment gateway links.'
-        },
-        {
-          name: 'Broker & Channel Partner Management',
-          desc: 'Channel partner registration, tiered commission tracking, payout reconciliation, and digital broker portal.'
-        },
-        {
-          name: 'Legal, RERA & Agreement Vault',
-          desc: 'Builder-buyer agreement generation, RERA project compliance tracking, stamp duty logs, and digital document locker.'
-        },
-        {
-          name: 'Tenant Lease & Property Maintenance',
-          desc: 'Lease agreement renewals, rent collection automation, society maintenance billing, visitor management, and maintenance work orders.'
-        }
-      ]
-    },
-    {
-      id: 'education',
-      title: 'Education Management System ERP',
-      shortTitle: 'Education ERP (SMS)',
-      code: 'SMS',
-      badge: 'Education Sector ERP',
-      icon: GraduationCap,
-      accentColor: 'from-sky-500 to-rose-500',
-      bgColor: 'bg-sky-50',
-      borderColor: 'border-sky-200',
-      textColor: 'text-blue-600',
-      mainImage: '/SCHOOL.webp',
-      subImage: '/Education.webp',
-      subImageLabel: 'Campus Cloud Portal',
-      pageUrl: '/ERPservices/Education',
-      tagline: 'Comprehensive Campus Automation from Admissions to Examinations',
-      overview:
-        'Pisoft SMS is a cloud-native education management ERP engineered for schools, colleges, and university campuses. Built in Mohali, Punjab, this centralized platform eliminates paper logbooks, simplifies fee reconciliation, automates CBSE/ICSE exam scoring, and connects teachers, students, and parents in real time.',
-      metrics: [
-        { label: 'Fee Collection Speed', value: '3x Faster' },
-        { label: 'Parent Engagement', value: '98% Portal Sync' },
-        { label: 'Report Generation', value: 'Instant & Accurate' }
-      ],
-      modules: [
-        {
-          name: 'Student 360 & Admissions',
-          desc: 'End-to-end digital admission forms, document vault, batch allocations, and profile tracking across all academic years.'
-        },
-        {
-          name: 'Automated Fee Management',
-          desc: 'Configurable fee slabs, installment schedules, fine automation, online payment gateway, and instant SMS receipts.'
-        },
-        {
-          name: 'CBSE/ICSE Grading & Exams',
-          desc: 'Dynamic grade cards, date-sheet generation, faculty mark entries, and automated percentage calculation compliant with board standards.'
-        },
-        {
-          name: 'Biometric & Bus RFID Attendance',
-          desc: 'Daily attendance with automated SMS to parents for absentees, integrated with biometric devices and school bus RFID tags.'
-        },
-        {
-          name: 'Student & Parent Portals',
-          desc: 'Dedicated web and Android application for homework, notices, fee receipts, timetable, and direct teacher communication.'
-        },
-        {
-          name: 'Financial Ledger & Daybook',
-          desc: 'Integrated institutional accounting, fee head allocations, expense vouchers, salary disbursements, and annual audit reports.'
-        }
-      ]
-    },
-    {
-      id: 'inventory',
-      title: 'Inventory & Warehouse Management ERP',
-      shortTitle: 'Inventory ERP (WMS)',
-      code: 'WMS',
-      badge: 'Inventory & Supply Chain ERP',
-      icon: Boxes,
-      accentColor: 'from-emerald-500 to-teal-600',
-      bgColor: 'bg-emerald-50',
-      borderColor: 'border-emerald-200',
-      textColor: 'text-emerald-700',
-      mainImage: '/InventoryManagement.webp',
-      subImage: '/Stocks.webp',
-      subImageLabel: 'Warehouse Stock & Barcode Console',
-      pageUrl: '/clientRegister',
-      tagline: 'Real-Time Multi-Warehouse Stock Control, Barcode Tracking & Procurement',
-      overview:
-        'Pisoft Inventory & Warehouse Management ERP optimizes your entire supply chain with multi-warehouse tracking, automated reorder thresholds, batch/serial lifecycle traceability, and purchase order fulfillment. Eliminate stockouts, prevent inventory shrinkage, and gain complete visibility into raw materials and finished goods.',
-      metrics: [
-        { label: 'Stock Audit Time', value: '-70% Reduction' },
-        { label: 'Inventory Accuracy', value: '99.8% Barcode Sync' },
-        { label: 'Dead Stock Prevention', value: 'Automated Alerts' }
-      ],
-      modules: [
-        {
-          name: 'Multi-Warehouse & Bin Management',
-          desc: 'Track stock across central hubs, branch godowns, transit bins, and retail locations with dynamic inter-warehouse transfer slips.'
-        },
-        {
-          name: 'Barcode & QR Code Scanning',
-          desc: 'Instant goods receipt note (GRN) generation, barcode labeling, handheld scanner integration, and fast stock audits.'
-        },
-        {
-          name: 'Batch, Lot & Expiry Traceability',
-          desc: 'Granular batch tracking for perishables and raw items with FIFO/LIFO dispatch logic and proactive expiry alerts.'
-        },
-        {
-          name: 'Automated Purchase Orders & Reorders',
-          desc: 'Set safety stock and minimum reorder levels per SKU with automatic vendor RFQs, purchase orders, and supplier rate contracts.'
-        },
-        {
-          name: 'Bill of Materials (BOM) & Kitting',
-          desc: 'Multi-level BOM for assembly lines, work order issuance, raw material consumption tracking, and finished goods valuation.'
-        },
-        {
-          name: 'Stock Ageing & Valuation Analytics',
-          desc: 'Detailed reports on fast vs slow-moving stock, holding costs, dead stock depreciation, and 100% GST-compliant e-way bill generation.'
-        }
-      ]
-    },
-    {
-      id: 'crm',
-      title: 'Enterprise CRM & Sales Pipeline ERP',
-      shortTitle: 'Enterprise CRM',
-      code: 'CRM',
-      badge: 'Customer & Sales Pipeline ERP',
-      icon: Users,
-      accentColor: 'from-blue-600 to-cyan-600',
-      bgColor: 'bg-blue-50',
-      borderColor: 'border-blue-200',
-      textColor: 'text-blue-700',
-      mainImage: '/CRM.webp',
-      subImage: '/LeadManagement.webp',
-      subImageLabel: 'Omnichannel Pipeline & Deal Flow',
-      pageUrl: '/clientRegister',
-      tagline: 'Lead Nurturing, Deal Velocity, Omnichannel Communication & Client Lifecycle Automation',
-      overview:
-        'Pisoft Enterprise CRM empowers high-performance sales and service teams to capture, qualify, and convert leads with precision. From multi-channel marketing attribution (Google, Meta, WhatsApp, Web forms) to visual Kanban pipelines, automated deal reminders, and customer support ticketing, close deals faster and build enduring customer relationships.',
-      metrics: [
-        { label: 'Lead Response Time', value: '< 5 Minutes' },
-        { label: 'Deal Conversion Rate', value: '+42% Pipeline Speed' },
-        { label: 'Customer Retention', value: '94% Repeat Engagement' }
-      ],
-      modules: [
-        {
-          name: 'Omnichannel Lead Capture',
-          desc: 'Aggregate enquiries instantly from web forms, WhatsApp Business API, incoming phone calls, and digital ad campaigns without duplicate entries.'
-        },
-        {
-          name: 'Visual Kanban Pipeline & Deal Stages',
-          desc: 'Drag-and-drop deals across customized sales stages with win-probability forecasting and revenue projection dashboards.'
-        },
-        {
-          name: 'Automated Follow-ups & Reminders',
-          desc: 'Smart drip campaigns, automated email/WhatsApp sequences, and salesperson task alerts so no customer enquiry ever goes cold.'
-        },
-        {
-          name: 'Quotation & Proposal Engine',
-          desc: 'Generate professional branded PDF quotations, apply volume discounts, track client view timestamps, and capture digital signatures.'
-        },
-        {
-          name: 'Customer Support & Helpdesk Tickets',
-          desc: 'Post-sale service ticketing, SLA escalation matrices, customer issue tracking, and knowledge base integration.'
-        },
-        {
-          name: 'Sales Performance & Commission MIS',
-          desc: 'Real-time executive performance leaderboards, target vs achievement graphs, and automated sales commission calculations.'
-        }
-      ]
-    },
-    {
-      id: 'hr',
-      title: 'Human Resources & Biometric Payroll ERP (HRMS)',
-      shortTitle: 'HRMS & Payroll ERP',
-      code: 'HRMS',
-      badge: 'Workforce & Payroll ERP',
-      icon: UserCheck,
-      accentColor: 'from-violet-600 to-purple-600',
-      bgColor: 'bg-violet-50',
-      borderColor: 'border-violet-200',
-      textColor: 'text-violet-700',
-      mainImage: '/HR.webp',
-      subImage: '/TaskManagement.webp',
-      subImageLabel: 'Employee Self-Service & Shift Desk',
-      pageUrl: '/clientRegister',
-      tagline: 'End-to-End Employee Lifecycle, Biometric Attendance, Compliance & 1-Click Payroll',
-      overview:
-        'Pisoft HRMS is an all-in-one workforce management ERP designed for modern Indian enterprises. Simplify recruitment onboarding, capture biometric and geofenced attendance, automate complex shift rosters, manage leaves, and execute 1-click payroll compliant with statutory PF, ESI, Professional Tax, and TDS regulations.',
-      metrics: [
-        { label: 'Payroll Processing Time', value: '10 Mins vs 3 Days' },
-        { label: 'Attendance Discrepancy', value: '0% Biometric Sync' },
-        { label: 'Statutory Compliance', value: '100% PF, ESI & TDS Ready' }
-      ],
-      modules: [
-        {
-          name: 'Employee 360 & Digital Onboarding',
-          desc: 'Paperless candidate onboarding, digital document locker, employment contract generation, and asset assignment tracking.'
-        },
-        {
-          name: 'Biometric & Geo-Fenced Attendance',
-          desc: 'Real-time sync with fingerprint/face-recognition hardware, mobile app check-in with GPS geofencing, and automated late-mark logic.'
-        },
-        {
-          name: 'Leave Management & Shift Rosters',
-          desc: 'Multi-tier leave approval hierarchies, compensatory off rules, paid leaves, and flexible rotational shift scheduling.'
-        },
-        {
-          name: '1-Click Statutory Payroll Engine',
-          desc: 'Automated salary computation with allowances, deductions, OT hours, PF (Provident Fund), ESIC, Professional Tax, and TDS calculations.'
-        },
-        {
-          name: 'Employee Self-Service (ESS) Portal',
-          desc: 'Web and Android portal for employees to download payslips, submit tax declarations (Form 16/12BB), and request leaves.'
-        },
-        {
-          name: 'Performance Appraisals & OKRs',
-          desc: '360-degree review cycles, goal/KPI tracking, continuous feedback loops, and appraisal hike recommendation matrices.'
-        }
-      ]
-    }
-  ], [])
+  // Visual icon & color theme lookup by ERP suite key (no dummy text/modules)
+  const suiteThemeMap = useMemo(
+    () => ({
+      'real-estate': {
+        code: 'REMS',
+        icon: Building2,
+        accentColor: 'from-[#091642] to-[#1e3a8a]',
+        bgColor: 'bg-sky-50',
+        borderColor: 'border-sky-200',
+        textColor: 'text-[#0EA5E9]',
+        mainImage: '/pibuilding.avif',
+        subImage: '/LeadManagement.webp',
+        pageUrl: '/clientRegister'
+      },
+      education: {
+        code: 'SMS',
+        icon: GraduationCap,
+        accentColor: 'from-[#00B4FF] to-[#2563EB]',
+        bgColor: 'bg-sky-50',
+        borderColor: 'border-sky-200',
+        textColor: 'text-[#0EA5E9]',
+        mainImage: '/SCHOOL.webp',
+        subImage: '/Education.webp',
+        pageUrl: '/ERPservices/Education'
+      },
+      inventory: {
+        code: 'WMS',
+        icon: Boxes,
+        accentColor: 'from-emerald-500 to-teal-600',
+        bgColor: 'bg-emerald-50',
+        borderColor: 'border-emerald-200',
+        textColor: 'text-emerald-700',
+        mainImage: '/InventoryManagement.webp',
+        subImage: '/Stocks.webp',
+        pageUrl: '/clientRegister'
+      },
+      crm: {
+        code: 'CRM',
+        icon: Users,
+        accentColor: 'from-[#00B4FF] to-[#8B2CF5]',
+        bgColor: 'bg-sky-50',
+        borderColor: 'border-sky-200',
+        textColor: 'text-[#0EA5E9]',
+        mainImage: '/CRM.webp',
+        subImage: '/LeadManagement.webp',
+        pageUrl: '/clientRegister'
+      },
+      hr: {
+        code: 'HRMS',
+        icon: UserCheck,
+        accentColor: 'from-[#8B2CF5] to-[#6366F1]',
+        bgColor: 'bg-violet-50',
+        borderColor: 'border-violet-200',
+        textColor: 'text-[#8B2CF5]',
+        mainImage: '/HR.webp',
+        subImage: '/TaskManagement.webp',
+        pageUrl: '/clientRegister'
+      }
+    }),
+    []
+  )
 
   const formatPlatformImage = (image, contentType, fallbackImage = '/pibuilding.avif') => {
     if (!image) return fallbackImage
@@ -546,54 +326,11 @@ export default function ERPSolutions() {
     return String(platform.id)
   }
 
-  const defaultSectorCards = useMemo(() => [
-    {
-      id: 'real-estate',
-      title: 'Real Estate & Property',
-      badge: 'Real Estate REMS',
-      image: '/pibuilding.avif',
-      link: '/clientRegister',
-      highlight: 'Units, Bookings, Milestones & RERA Agreements'
-    },
-    {
-      id: 'education',
-      title: 'Education Management ERP',
-      badge: 'Education SMS',
-      image: '/SCHOOL.webp',
-      link: '/ERPservices/Education',
-      highlight: 'Admissions, Fees, Exams & Student Portals'
-    },
-    {
-      id: 'inventory',
-      title: 'Inventory & Warehouse',
-      badge: 'Inventory WMS',
-      image: '/InventoryManagement.webp',
-      link: '/clientRegister',
-      highlight: 'Multi-Warehouse, Barcode Scanning & Reorders'
-    },
-    {
-      id: 'crm',
-      title: 'Enterprise Sales CRM',
-      badge: 'Pipeline CRM',
-      image: '/CRM.webp',
-      link: '/clientRegister',
-      highlight: 'Lead Capture, Deal Stages & Quotations'
-    },
-    {
-      id: 'hr',
-      title: 'HRMS & Payroll ERP',
-      badge: 'Workforce HRMS',
-      image: '/HR.webp',
-      link: '/clientRegister',
-      highlight: 'Biometric Attendance, Shifts & 1-Click Payroll'
-    }
-  ], [])
-
   const sectorCards = useMemo(() => {
     if (erpPlatforms.length === 0) return []
     return erpPlatforms.map((platform) => {
       const suiteId = getSuiteMatchId(platform)
-      const matchedDefault = defaultErpSuites.find((s) => s.id === suiteId)
+      const theme = suiteThemeMap[suiteId]
       return {
         id: suiteId,
         apiId: platform.id,
@@ -602,20 +339,20 @@ export default function ERPSolutions() {
         image: formatPlatformImage(
           platform.image,
           platform.imageContentType,
-          matchedDefault?.mainImage || '/erp3.webp'
+          theme?.mainImage || '/erp3.webp'
         ),
-        link: matchedDefault?.pageUrl || '/clientRegister',
+        link: theme?.pageUrl || '/clientRegister',
         highlight: platform.shortDescription || ''
       }
     })
-  }, [erpPlatforms, defaultErpSuites])
+  }, [erpPlatforms, suiteThemeMap])
 
   const erpSuites = useMemo(() => {
     if (erpPlatforms.length === 0) return []
 
     return erpPlatforms.map((platform) => {
       const suiteId = getSuiteMatchId(platform)
-      const base = defaultErpSuites.find((s) => s.id === suiteId)
+      const theme = suiteThemeMap[suiteId]
       const codeMatch = platform.name?.match(/\(([^)]+)\)/)?.[1]
 
       return {
@@ -623,25 +360,25 @@ export default function ERPSolutions() {
         apiId: platform.id,
         title: platform.subHeading || platform.name || '',
         shortTitle: platform.name || platform.subHeading || '',
-        code: codeMatch || base?.code || 'ERP',
+        code: codeMatch || theme?.code || 'ERP',
         badge: platform.heading || 'Enterprise ERP',
-        icon: base?.icon || Layers,
-        accentColor: base?.accentColor || 'from-sky-500 to-violet-700',
-        bgColor: base?.bgColor || 'bg-sky-50',
-        borderColor: base?.borderColor || 'border-sky-200',
-        textColor: base?.textColor || 'text-sky-700',
+        icon: theme?.icon || Layers,
+        accentColor: theme?.accentColor || 'from-[#00B4FF] to-[#8B2CF5]',
+        bgColor: theme?.bgColor || 'bg-sky-50',
+        borderColor: theme?.borderColor || 'border-sky-200',
+        textColor: theme?.textColor || 'text-[#0EA5E9]',
         mainImage: formatPlatformImage(
           platform.image,
           platform.imageContentType,
-          base?.mainImage || '/erp3.webp'
+          theme?.mainImage || '/erp3.webp'
         ),
         subImage: formatPlatformImage(
           platform.image,
           platform.imageContentType,
-          base?.subImage || '/erp3.webp'
+          theme?.subImage || '/erp3.webp'
         ),
         subImageLabel: `${platform.name || 'ERP'} Console`,
-        pageUrl: base?.pageUrl || '/clientRegister',
+        pageUrl: theme?.pageUrl || '/clientRegister',
         tagline: platform.shortDescription || '',
         overview: platform.longDescription || '',
         metrics: Array.isArray(platform.metrics) ? platform.metrics : [],
@@ -654,7 +391,7 @@ export default function ERPSolutions() {
             : []
       }
     })
-  }, [erpPlatforms, defaultErpSuites])
+  }, [erpPlatforms, suiteThemeMap])
 
   useEffect(() => {
     if (erpSuites.length > 0) {
@@ -678,16 +415,6 @@ export default function ERPSolutions() {
     return erpSuites.find((s) => s.id === activeTab) || erpSuites[0]
   }, [activeTab, erpSuites])
 
-  const defaultStaffSizes = useMemo(
-    () => [
-      { id: '1-15', label: '1 to 15 Users', desc: 'Single location branch' },
-      { id: '16-50', label: '16 to 50 Users', desc: 'Growing multi-counter enterprise' },
-      { id: '51-200', label: '51 to 200 Users', desc: 'Large campus / multi-branch' },
-      { id: '200+', label: '200+ Enterprise', desc: 'Multi-entity corporate network' }
-    ],
-    []
-  )
-
   const staffSizeOptions = useMemo(() => {
     if (staffSizes.length === 0) return []
     return staffSizes.map((item) => ({
@@ -705,22 +432,6 @@ export default function ERPSolutions() {
       setCfgUsers(staffSizeOptions[0].id)
     }
   }, [staffSizeOptions, cfgUsers])
-
-  const defaultHostingOptions = useMemo(
-    () => [
-      {
-        id: 'cloud',
-        label: 'Managed Cloud (99.9% SLA)',
-        desc: 'Automated daily backups, SSL encryption, zero local hardware maintenance.'
-      },
-      {
-        id: 'onprem',
-        label: 'On-Premises Local Server',
-        desc: 'Installed on your local office server for private air-gapped data retention.'
-      }
-    ],
-    []
-  )
 
   const hostingOptionItems = useMemo(() => {
     if (hostingOptions.length === 0) return []
@@ -741,45 +452,21 @@ export default function ERPSolutions() {
     }
   }, [hostingOptionItems, cfgDeployment])
 
-  // Configurator summary calculation
+  // Configurator summary calculation (strictly dynamic)
   const configuratorInfo = useMemo(() => {
-    const timelines = {
-      '1-15': '7 to 12 Working Days',
-      '16-50': '14 to 21 Working Days',
-      '51-200': '25 to 35 Working Days',
-      '200+': '35 to 50 Working Days'
-    }
-    const modulesCount = {
-      '1-15': '6 Core Modules Included',
-      '16-50': '8 Core + 4 Add-ons Included',
-      '51-200': 'Full Enterprise Suite + Multi-Branch',
-      '200+': 'Unlimited Modular Deployment'
-    }
     const matchedSector = erpSuites.find((s) => s.id === cfgSector)
     const matchedStaff = staffSizeOptions.find((u) => u.id === cfgUsers)
     const matchedHosting = hostingOptionItems.find((h) => h.id === cfgDeployment)
-
-    const resolveStaffKey = (staff) => {
-      if (!staff) return '16-50'
-      if (timelines[staff.id]) return staff.id
-      const text = (staff.label || '').toLowerCase()
-      if (text.includes('200+') || text.includes('corporate')) return '200+'
-      if (text.includes('51') || text.includes('200')) return '51-200'
-      if (text.includes('16') || text.includes('50')) return '16-50'
-      if (text.includes('1 to 15') || text.includes('15')) return '1-15'
-      return '16-50'
-    }
-    const staffKey = resolveStaffKey(matchedStaff)
 
     const erpPlatformId = Number(matchedSector?.apiId)
     const staffSizeId = Number(matchedStaff?.id)
     const hostingOptionId = Number(matchedHosting?.id)
 
     return {
-      sectorName: matchedSector?.shortTitle || 'Enterprise ERP',
-      timeline: matchedStaff?.timeline || timelines[staffKey] || '14 to 21 Working Days',
-      modules: matchedStaff?.modulesCount || modulesCount[staffKey] || '8 Modules Included',
-      hostingType: matchedHosting?.label || 'Managed Cloud (99.9% SLA)',
+      sectorName: matchedSector?.shortTitle || '—',
+      timeline: matchedStaff?.timeline || '—',
+      modules: matchedStaff?.modulesCount || '—',
+      hostingType: matchedHosting?.label || '—',
       erpPlatformId: Number.isFinite(erpPlatformId) && erpPlatformId > 0 ? erpPlatformId : null,
       staffSizeId: Number.isFinite(staffSizeId) && staffSizeId > 0 ? staffSizeId : null,
       hostingOptionId: Number.isFinite(hostingOptionId) && hostingOptionId > 0 ? hostingOptionId : null
@@ -920,45 +607,17 @@ export default function ERPSolutions() {
         <link rel='canonical' href='https://pisoftinformatics.com/ERPSolutions' />
       </Helmet>
 
-      {/* GSAP Intro Splash */}
-      {!introComplete && (
-        <div
-          ref={introRef}
-          className='fixed inset-0 flex items-center justify-center z-[9999] bg-white text-blue-950'
-        >
-          <div className='text-center px-4'>
-            <motion.div
-              initial={{ scale: 0.85, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.7, ease: 'easeOut' }}
-            >
-              <span className='inline-block px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase bg-sky-100 text-blue-600 mb-3'>
-                Enterprise Resource Planning
-              </span>
-              <h1 className='text-3xl sm:text-5xl md:text-6xl font-INB text-blue-950 tracking-tight'>
-                ERP Solutions & Services
-              </h1>
-              <p className='text-slate-500 text-xs sm:text-sm mt-2'>
-                Pisoft Informatics • Mohali, Punjab
-              </p>
-            </motion.div>
-          </div>
-        </div>
-      )}
-
-      {introComplete && (
-        <>
           {/* Desktop Navbars */}
           <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-40 hidden lg:block'>
             <AnimatePresence>
               {showAuthButtons && (
-                <motion.div
+                <MotionDiv
                   initial={{ opacity: 1, y: 0, x: 0 }}
                   exit={{ opacity: 0, y: -30, x: 0 }}
                   transition={{ duration: 0.3 }}
                 >
                   <AuthFloatingButtons />
-                </motion.div>
+                </MotionDiv>
               )}
             </AnimatePresence>
             <div className='flex items-center justify-center'>
@@ -1013,18 +672,18 @@ export default function ERPSolutions() {
 
                   {/* Dual Action Buttons (Highlighting /clientRegister) */}
                   <div className='flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-4 mb-5 sm:mb-6 w-full min-w-0'>
-                    <motion.a
+                    <MotionA
                       href='/clientRegister'
                       target='_blank'
                       rel='noopener noreferrer'
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className='w-full sm:w-auto px-4 sm:px-8 py-3.5 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer'
+                      className='w-full sm:w-auto px-4 sm:px-8 py-3.5 rounded-xl bg-[#091642] hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-blue-950/20 transition-all flex items-center justify-center gap-2 cursor-pointer'
                     >
                       <span className='sm:hidden'>Take a Free Trial / Register</span>
                       <span className='hidden sm:inline'>Take a Free Trial / Client Register</span>
                       <ArrowRight size={16} className='flex-shrink-0' />
-                    </motion.a>
+                    </MotionA>
 
                     <a
                       href='tel:+918288029916'
@@ -1281,7 +940,7 @@ export default function ERPSolutions() {
                 <div className='p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-slate-300 transition flex flex-col justify-between'>
                   <div>
                     <div className='flex items-center gap-3 sm:gap-3.5 mb-3.5'>
-                      <div className='w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg flex-shrink-0'>
+                      <div className='w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-sky-100 text-[#0EA5E9] flex items-center justify-center font-bold text-lg flex-shrink-0'>
                         <FileSpreadsheet size={22} />
                       </div>
                       <h3 className='text-base sm:text-lg font-INB text-blue-950 leading-snug'>
@@ -1597,18 +1256,22 @@ export default function ERPSolutions() {
                               className='h-10 rounded-lg bg-slate-200 animate-pulse'
                             />
                           ))
-                        : erpSuites.map((s) => (
+                        : erpSuites.length === 0 ? (
+                            <div className='rounded-lg border border-dashed border-slate-300 bg-white p-3 text-xs text-slate-500 text-center'>
+                              No ERP sectors available.
+                            </div>
+                          ) : erpSuites.map((s) => (
                             <button
                               key={s.apiId || s.id}
                               onClick={() => setCfgSector(s.id)}
                               className={`w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center justify-between ${
                                 cfgSector === s.id
-                                  ? 'bg-sky-500 text-white font-bold shadow-xs'
+                                  ? 'bg-[#091642] text-white font-bold shadow-xs'
                                   : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
                               }`}
                             >
                               <span>{s.shortTitle}</span>
-                              {cfgSector === s.id && <Check size={14} />}
+                              {cfgSector === s.id && <Check size={14} className='text-[#00B4FF]' />}
                             </button>
                           ))}
                     </div>
@@ -1627,19 +1290,23 @@ export default function ERPSolutions() {
                               className='h-14 rounded-lg bg-slate-200 animate-pulse'
                             />
                           ))
-                        : staffSizeOptions.map((u) => (
+                        : staffSizeOptions.length === 0 ? (
+                            <div className='rounded-lg border border-dashed border-slate-300 bg-white p-3 text-xs text-slate-500 text-center'>
+                              No staff size options available.
+                            </div>
+                          ) : staffSizeOptions.map((u) => (
                             <button
                               key={u.id}
                               onClick={() => setCfgUsers(u.id)}
                               className={`w-full text-left p-3 rounded-lg text-xs transition cursor-pointer ${
                                 cfgUsers === u.id
-                                  ? 'bg-sky-500 text-white font-bold shadow-xs'
+                                  ? 'bg-[#091642] text-white font-bold shadow-xs'
                                   : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
                               }`}
                             >
                               <div className='flex items-center justify-between font-bold'>
                                 <span>{u.label}</span>
-                                {cfgUsers === u.id && <Check size={14} />}
+                                {cfgUsers === u.id && <Check size={14} className='text-[#00B4FF]' />}
                               </div>
                               <div className={cfgUsers === u.id ? 'text-white/80' : 'text-slate-400'}>{u.desc}</div>
                             </button>
@@ -1660,19 +1327,23 @@ export default function ERPSolutions() {
                               className='h-20 rounded-xl bg-slate-200 animate-pulse'
                             />
                           ))
-                        : hostingOptionItems.map((h) => (
+                        : hostingOptionItems.length === 0 ? (
+                            <div className='rounded-xl border border-dashed border-slate-300 bg-white p-3 text-xs text-slate-500 text-center'>
+                              No hosting options available.
+                            </div>
+                          ) : hostingOptionItems.map((h) => (
                             <button
                               key={h.id}
                               onClick={() => setCfgDeployment(h.id)}
                               className={`w-full text-left p-3.5 rounded-xl text-xs transition cursor-pointer ${
                                 cfgDeployment === h.id
-                                  ? 'bg-sky-500 text-white font-bold shadow-xs'
+                                  ? 'bg-[#091642] text-white font-bold shadow-xs'
                                   : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'
                               }`}
                             >
                               <div className='font-bold flex items-center justify-between'>
                                 <span>{h.label}</span>
-                                {cfgDeployment === h.id && <Check size={14} className='text-white' />}
+                                {cfgDeployment === h.id && <Check size={14} className='text-[#00B4FF]' />}
                               </div>
                               <p className={`text-[11px] mt-1 ${cfgDeployment === h.id ? 'text-white/80' : 'text-slate-500'}`}>
                                 {h.desc}
@@ -1726,7 +1397,7 @@ export default function ERPSolutions() {
                     href='/clientRegister'
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='w-full sm:w-auto px-7 py-3.5 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 cursor-pointer'
+                    className='w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#091642] hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] text-white font-INB text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer'
                   >
                     <span>Configure in Client Portal (/clientRegister)</span>
                     <ArrowRight size={15} />
@@ -2114,7 +1785,7 @@ export default function ERPSolutions() {
                       </button>
                       <AnimatePresence>
                         {isOpen && (
-                          <motion.div
+                          <MotionDiv
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
@@ -2123,7 +1794,7 @@ export default function ERPSolutions() {
                             <div className='px-4 sm:px-5 py-3 pt-1 text-slate-600 text-xs sm:text-sm leading-relaxed bg-white border-t border-slate-100'>
                               {faq.a}
                             </div>
-                          </motion.div>
+                          </MotionDiv>
                         )}
                       </AnimatePresence>
                     </div>
@@ -2136,7 +1807,7 @@ export default function ERPSolutions() {
           {/* STICKY BOTTOM CONVERSION DOCK (LIGHT THEME) */}
           <AnimatePresence>
             {showStickyBar && (
-              <motion.div
+              <MotionDiv
                 initial={{ y: 80, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: 80, opacity: 0 }}
@@ -2155,20 +1826,18 @@ export default function ERPSolutions() {
                     href='/clientRegister'
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='px-4 py-2 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs uppercase tracking-wider shadow-md hover:scale-105 active:scale-95 transition flex items-center gap-1.5 flex-shrink-0 cursor-pointer'
+                    className='px-4 py-2 rounded-xl bg-[#091642] hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] text-white font-INB text-xs uppercase tracking-wider shadow-md hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-1.5 flex-shrink-0 cursor-pointer'
                   >
                     <span>Register Now</span>
                     <ArrowRight size={13} />
                   </a>
                 </div>
-              </motion.div>
+              </MotionDiv>
             )}
           </AnimatePresence>
 
           {/* FOOTER */}
           <Footer />
-        </>
-      )}
     </main>
   )
 }
