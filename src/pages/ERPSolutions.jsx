@@ -590,28 +590,28 @@ export default function ERPSolutions() {
   ], [])
 
   const sectorCards = useMemo(() => {
-    if (erpPlatforms.length === 0) return defaultSectorCards
+    if (erpPlatforms.length === 0) return []
     return erpPlatforms.map((platform) => {
       const suiteId = getSuiteMatchId(platform)
       const matchedDefault = defaultErpSuites.find((s) => s.id === suiteId)
       return {
         id: suiteId,
         apiId: platform.id,
-        title: platform.name || platform.subHeading || matchedDefault?.shortTitle || 'ERP Platform',
-        badge: platform.heading || matchedDefault?.badge || 'Enterprise ERP',
+        title: platform.name || platform.subHeading || '',
+        badge: platform.heading || 'Enterprise ERP',
         image: formatPlatformImage(
           platform.image,
           platform.imageContentType,
           matchedDefault?.mainImage || '/erp3.webp'
         ),
         link: matchedDefault?.pageUrl || '/clientRegister',
-        highlight: platform.shortDescription || matchedDefault?.tagline || ''
+        highlight: platform.shortDescription || ''
       }
     })
-  }, [erpPlatforms, defaultErpSuites, defaultSectorCards])
+  }, [erpPlatforms, defaultErpSuites])
 
   const erpSuites = useMemo(() => {
-    if (erpPlatforms.length === 0) return defaultErpSuites
+    if (erpPlatforms.length === 0) return []
 
     return erpPlatforms.map((platform) => {
       const suiteId = getSuiteMatchId(platform)
@@ -621,10 +621,10 @@ export default function ERPSolutions() {
       return {
         id: suiteId,
         apiId: platform.id,
-        title: platform.subHeading || platform.name || base?.title || 'Enterprise ERP',
-        shortTitle: platform.name || base?.shortTitle || platform.subHeading || 'ERP Platform',
+        title: platform.subHeading || platform.name || '',
+        shortTitle: platform.name || platform.subHeading || '',
         code: codeMatch || base?.code || 'ERP',
-        badge: platform.heading || base?.badge || 'Enterprise ERP',
+        badge: platform.heading || 'Enterprise ERP',
         icon: base?.icon || Layers,
         accentColor: base?.accentColor || 'from-sky-500 to-violet-700',
         bgColor: base?.bgColor || 'bg-sky-50',
@@ -635,25 +635,23 @@ export default function ERPSolutions() {
           platform.imageContentType,
           base?.mainImage || '/erp3.webp'
         ),
-        subImage:
-          base?.subImage ||
-          formatPlatformImage(platform.image, platform.imageContentType, '/erp3.webp'),
-        subImageLabel: base?.subImageLabel || `${platform.name || 'ERP'} Console`,
+        subImage: formatPlatformImage(
+          platform.image,
+          platform.imageContentType,
+          base?.subImage || '/erp3.webp'
+        ),
+        subImageLabel: `${platform.name || 'ERP'} Console`,
         pageUrl: base?.pageUrl || '/clientRegister',
-        tagline: platform.shortDescription || base?.tagline || '',
-        overview: platform.longDescription || base?.overview || '',
-        metrics: base?.metrics || [
-          { label: 'Process Automation', value: '100% Digital' },
-          { label: 'Cloud Reliability', value: '99.9% Uptime' },
-          { label: 'Compliance Ready', value: 'GST & Audit' }
-        ],
+        tagline: platform.shortDescription || '',
+        overview: platform.longDescription || '',
+        metrics: Array.isArray(platform.metrics) ? platform.metrics : [],
         modules:
-          Array.isArray(platform.functionalModules) && platform.functionalModules.length > 0
+          Array.isArray(platform.functionalModules)
             ? platform.functionalModules.map((m) => ({
                 name: m.name,
                 desc: m.description
               }))
-            : base?.modules || []
+            : []
       }
     })
   }, [erpPlatforms, defaultErpSuites])
@@ -691,7 +689,7 @@ export default function ERPSolutions() {
   )
 
   const staffSizeOptions = useMemo(() => {
-    if (staffSizes.length === 0) return defaultStaffSizes
+    if (staffSizes.length === 0) return []
     return staffSizes.map((item) => ({
       id: String(item.id),
       label: item.title || '',
@@ -700,7 +698,7 @@ export default function ERPSolutions() {
       timeline: item.timeline,
       modulesCount: item.modulesCount
     }))
-  }, [staffSizes, defaultStaffSizes])
+  }, [staffSizes])
 
   useEffect(() => {
     if (staffSizeOptions.length > 0 && !staffSizeOptions.some((u) => u.id === cfgUsers)) {
@@ -725,14 +723,14 @@ export default function ERPSolutions() {
   )
 
   const hostingOptionItems = useMemo(() => {
-    if (hostingOptions.length === 0) return defaultHostingOptions
+    if (hostingOptions.length === 0) return []
     return hostingOptions.map((item) => ({
       id: String(item.id),
       label: item.title || '',
       desc: item.description || '',
       displayOrder: item.displayOrder
     }))
-  }, [hostingOptions, defaultHostingOptions])
+  }, [hostingOptions])
 
   useEffect(() => {
     if (
@@ -1183,7 +1181,12 @@ export default function ERPSolutions() {
                         </div>
                       </div>
                     ))
-                  : sectorCards.map((card) => (
+                  : sectorCards.length === 0 ? (
+                      <div className='col-span-full rounded-2xl border border-dashed border-slate-300 bg-white/80 p-8 text-center text-sm text-slate-500'>
+                        No ERP platforms found.
+                      </div>
+                    ) : (
+                      sectorCards.map((card) => (
                       <div
                         key={card.apiId || card.id}
                         onClick={() => {
@@ -1224,7 +1227,8 @@ export default function ERPSolutions() {
                           </div>
                         </div>
                       </div>
-                    ))}
+                    ))
+                    )}
               </div>
             </div>
           </section>
@@ -1405,6 +1409,27 @@ export default function ERPSolutions() {
               </div>
 
               {/* ACTIVE SUITE DISPLAY CARD (LIGHT THEME) */}
+              {platformsLoading ? (
+                <div className='bg-white rounded-3xl border border-slate-200 shadow-xl p-8 animate-pulse'>
+                  <div className='grid lg:grid-cols-12 gap-8'>
+                    <div className='lg:col-span-5 h-80 rounded-2xl bg-slate-200' />
+                    <div className='lg:col-span-7 space-y-4'>
+                      <div className='w-36 h-6 rounded-full bg-slate-200' />
+                      <div className='w-2/3 h-8 rounded bg-slate-200' />
+                      <div className='w-full h-20 rounded bg-slate-200' />
+                      <div className='grid sm:grid-cols-2 gap-3'>
+                        {Array.from({ length: 4 }).map((_, idx) => (
+                          <div key={idx} className='h-16 rounded-xl bg-slate-200' />
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              ) : !currentSuite ? (
+                <div className='bg-white rounded-3xl border border-dashed border-slate-300 p-10 text-center text-sm text-slate-500'>
+                  No ERP suite data available from the server right now.
+                </div>
+              ) : (
               <div className='bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden'>
                 <div className='grid lg:grid-cols-12 gap-0'>
                   {/* Left Column: Real Photographic Preview spanning FULL HEIGHT edge-to-edge */}
@@ -1538,6 +1563,7 @@ export default function ERPSolutions() {
                   </div>
                 </div>
               </div>
+              )}
             </div>
           </section>
 
@@ -1564,20 +1590,27 @@ export default function ERPSolutions() {
                       1. Business Sector
                     </label>
                     <div className='space-y-2'>
-                      {erpSuites.map((s) => (
-                        <button
-                          key={s.apiId || s.id}
-                          onClick={() => setCfgSector(s.id)}
-                          className={`w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center justify-between ${
-                            cfgSector === s.id
-                              ? 'bg-sky-500 text-white font-bold shadow-xs'
-                              : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
-                          }`}
-                        >
-                          <span>{s.shortTitle}</span>
-                          {cfgSector === s.id && <Check size={14} />}
-                        </button>
-                      ))}
+                      {platformsLoading
+                        ? Array.from({ length: 4 }).map((_, idx) => (
+                            <div
+                              key={idx}
+                              className='h-10 rounded-lg bg-slate-200 animate-pulse'
+                            />
+                          ))
+                        : erpSuites.map((s) => (
+                            <button
+                              key={s.apiId || s.id}
+                              onClick={() => setCfgSector(s.id)}
+                              className={`w-full text-left px-3.5 py-2.5 rounded-lg text-xs font-medium transition cursor-pointer flex items-center justify-between ${
+                                cfgSector === s.id
+                                  ? 'bg-sky-500 text-white font-bold shadow-xs'
+                                  : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200'
+                              }`}
+                            >
+                              <span>{s.shortTitle}</span>
+                              {cfgSector === s.id && <Check size={14} />}
+                            </button>
+                          ))}
                     </div>
                   </div>
 

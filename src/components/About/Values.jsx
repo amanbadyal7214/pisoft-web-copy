@@ -68,8 +68,8 @@ function OurValues() {
     }, [values]);
 
     return (
-        <div className="flex flex-col justify-center items-center py-4 lg:py-8 px-6">
-            <div className="flex justify-center items-center max-w-screen mb-10 text-center">
+        <div className="flex flex-col justify-center items-center py-5 lg:py-7 px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20">
+            <div className="flex justify-center items-center max-w-screen mb-5 text-center">
                 <BlurText
                     text="Our Values"
                     delay={100}
@@ -79,8 +79,8 @@ function OurValues() {
                 />
             </div>
 
-            <div className="relative max-w-7xl flex justify-center items-center">
-                <div className="grid grid-cols-1 sm:grid-cols-2 justify-center items-center lg:grid-cols-4 gap-6 pb-4">
+            <div className="relative w-full max-w-[1600px] 2xl:max-w-[1760px] mx-auto flex justify-center items-center">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 w-full pb-2">
                     {values.map((value, index) => {
                         const bgColor = bgColors[index % bgColors.length];
 
@@ -89,11 +89,12 @@ function OurValues() {
                                 key={value.id}
                                 ref={el => (cardsRef.current[index] = el)}
                                 style={{ height: maxHeight || 'auto' }}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: index * 0.05, duration: 0.15 }}
-                                whileHover={{ scale: 1.05 }}
-                                className={`min-w-[230px] sm:min-w-[250px] h-auto max-w-[300px] ${bgColor} rounded-3xl shadow-md p-4 flex flex-col cursor-pointer`}
+                                initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                                viewport={{ once: false, amount: 0.15 }}
+                                transition={{ delay: index * 0.08, duration: 0.4 }}
+                                whileHover={{ scale: 1.03, y: -4 }}
+                                className={`w-full h-auto ${bgColor} rounded-3xl shadow-md p-5 flex flex-col cursor-pointer`}
                             >
                                 <div className="text-xl mb-4"><TbPinned /></div>
                                 <div className="text-xl font-INB mb-2">{value.header}</div>

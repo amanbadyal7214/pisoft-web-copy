@@ -4,9 +4,9 @@ import { motion } from 'framer-motion';
 function Tech() {
 
   return (
-    <div className="w-full bg-transparent flex flex-col items-center justify-center px-4 py-12">
+    <div className="w-full bg-transparent flex flex-col items-center justify-center px-4 py-6 lg:py-8">
       {/* Text Section */}
-      <div className="text-center space-y-4 mb-10 max-w-4xl">
+      <div className="text-center space-y-2.5 mb-6 max-w-4xl">
         <div
           className="font-in text-[#0EA5E9]  text-[18px] sm:text-[20px] leading-tight"
         >
@@ -27,8 +27,8 @@ function Tech() {
       </div>
 
 
-      <section className="flex flex-col items-center min-h-auto w-auto">
-        <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 px-4 gap-2">
+      <section className="flex flex-col items-center min-h-auto w-full max-w-[1600px] 2xl:max-w-[1760px] mx-auto">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 px-2 sm:px-4 gap-2 w-full">
           {[
             {
               title: 'Frontend Development',
@@ -82,9 +82,10 @@ function Tech() {
             <motion.div
               key={index}
               className="rounded-xl p-4 border-gray-200/50 border-2 text-center transition transform hover:scale-[1.05] hover:shadow-lg hover:shadow-blue-950 duration-300 ease-in-out"
-              initial={{ opacity: 0, x: index < arr.length / 2 ? -100 : 100 }}
+              initial={{ opacity: 0, x: index < arr.length / 2 ? -40 : 40 }}
               whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.2, type: "spring"}}
+              viewport={{ once: false, amount: 0.12 }}
+              transition={{ duration: 0.4, type: "spring", stiffness: 120 }}
             >
               <div className="text-sm lg:text-md font-INB mb-5 text-blue-950">
                 {category.title}

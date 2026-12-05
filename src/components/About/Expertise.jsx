@@ -1,113 +1,161 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { TbPinned } from "react-icons/tb";
-import BlurText from '../BlurText';
-import { motion } from 'framer-motion';
-import { baseURl } from '../../../baseURL';
+import React, { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import { baseURl } from '../../../baseURL'
+import {
+  Code2,
+  Layers,
+  TrendingUp,
+  CloudCog,
+  Sparkles,
+  ArrowUpRight
+} from 'lucide-react'
+import { Link } from 'react-router-dom'
+
+const MotionDiv = motion.div
+
+const expertiseIcons = [Code2, Layers, TrendingUp, CloudCog]
+const expertiseRoutes = [
+  '/WebApplications',
+  '/ERPSolutions',
+  '/DigitalMarketing',
+  '/contact'
+]
 
 function OurExpertise() {
-    // Static fallback data
-    const staticExpertise = [
-        {
-            id: 1,
-            header: 'Software Development',
-            content: 'Custom software solutions, mobile app development, and web development.',
-        },
-        {
-            id: 2,
-            header: 'ERP Solutions',
-            content: 'Education Sector, Finance, Retail, Wholesale, Real Estate, Medical Sector.',
-        },
-        {
-            id: 3,
-            header: 'Digital Marketing',
-            content: 'Social Media, SEO, Digital Advertisement, SMS, WhatsApp, E-mails.',
-        },
-        {
-            id: 4,
-            header: 'IT Consulting',
-            content: 'Strategic planning, IT infrastructure management, and cloud computing.',
-        },
-    ];
+  const staticExpertise = [
+    {
+      id: 1,
+      header: 'Software Development',
+      content:
+        'Custom software solutions, mobile app development, and high-speed web engineering.'
+    },
+    {
+      id: 2,
+      header: 'ERP Solutions',
+      content:
+        'Education Sector, Finance, Retail, Wholesale, Real Estate, and Medical Sector.'
+    },
+    {
+      id: 3,
+      header: 'Digital Marketing',
+      content:
+        'Social Media, SEO, Digital Advertisement, SMS, WhatsApp, and Email campaigns.'
+    },
+    {
+      id: 4,
+      header: 'IT Consulting',
+      content:
+        'Strategic planning, IT infrastructure management, and scalable cloud computing.'
+    }
+  ]
 
-    const [values, setValues] = useState(staticExpertise); // Default to static data
-    const cardsRef = useRef([]);
-    const [maxHeight, setMaxHeight] = useState(0);
+  const [values, setValues] = useState(staticExpertise)
 
-    const bgColors = [
-        'bg-green-100',
-        'bg-yellow-100',
-        'bg-blue-100',
-        'bg-red-100',
-        'bg-purple-100',
-        'bg-pink-100',
-    ];
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(
+          `${baseURl}/org/our-expertises/modes/OFFLINE`
+        )
+        if (!response.ok) throw new Error('Failed to fetch')
 
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const response = await fetch(`${baseURl}/org/our-expertises/modes/OFFLINE`);
-                if (!response.ok) throw new Error('Failed to fetch');
-
-                const jsonData = await response.json();
-
-                // Replace static only if valid data is fetched
-                if (Array.isArray(jsonData) && jsonData.length > 0) {
-                    setValues(jsonData);
-                }
-            } catch (error) {
-                console.error('Error fetching values:', error);
-                // Keep static data
-            }
-        };
-
-        fetchData();
-    }, []);
-
-    useEffect(() => {
-        if (cardsRef.current.length) {
-            const heights = cardsRef.current.map(card => card?.offsetHeight || 0);
-            setMaxHeight(Math.max(...heights));
+        const jsonData = await response.json()
+        if (Array.isArray(jsonData) && jsonData.length > 0) {
+          setValues(jsonData)
         }
-    }, [values]);
+      } catch (error) {
+        console.error('Error fetching expertise:', error)
+      }
+    }
 
-    return (
-        <div className="flex flex-col justify-center items-center py-2 md:py-8 px-6">
-            <div className="flex justify-center items-center max-w-screen mb-8 text-center">
-                <BlurText
-                    text="Our Expertise"
-                    delay={100}
-                    animateBy="words"
-                    direction="top"
-                    className="font-INB text-2xl sm:text-3xl md:text-5xl text-center text-blue-950"
-                />
+    fetchData()
+  }, [])
+
+  return (
+    <section className='w-full py-6 lg:py-8 px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20'>
+      <div className='max-w-[1600px] 2xl:max-w-[1760px] mx-auto relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#091642] via-[#10215b] to-[#1a1040] text-white p-5 sm:p-6 lg:p-8 shadow-[0_28px_70px_-20px_rgba(9,22,66,0.5)] border border-blue-900/50'>
+        {/* Ambient Glow Orbs */}
+        <div className='pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#8B2CF5]/25 blur-3xl' />
+        <div className='pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#00B4FF]/20 blur-3xl' />
+
+        <div className='relative z-10'>
+          <MotionDiv
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.45 }}
+            className='flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6'
+          >
+            <div>
+              <div className='inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1 text-xs 2xl:text-sm font-bold uppercase tracking-wider text-sky-300 mb-3'>
+                <Sparkles className='h-3.5 w-3.5 text-violet-300' />
+                <span>Domain Mastery</span>
+              </div>
+
+              <h2 className='font-INB text-3xl sm:text-4xl lg:text-5xl leading-tight'>
+                Our{' '}
+                <span className='bg-gradient-to-r from-[#00B4FF] to-[#C084FC] bg-clip-text text-transparent'>
+                  Expertise
+                </span>
+              </h2>
             </div>
 
-            <div className="relative max-w-7xl flex justify-center items-center">
-                <div className="grid grid-cols-1 sm:grid-cols-2 justify-center items-center lg:grid-cols-4 gap-6 pb-4">
-                    {values.map((value, index) => {
-                        const bgColor = bgColors[index % bgColors.length];
+            <p className='font-in text-sm sm:text-base 2xl:text-lg text-slate-300 max-w-md 2xl:max-w-lg leading-relaxed'>
+              Cross-functional engineering capabilities built to modernize legacy
+              operations and launch high-growth digital products.
+            </p>
+          </MotionDiv>
 
-                        return (
-                            <motion.div
-                                key={value.id}
-                                ref={el => (cardsRef.current[index] = el)}
-                                style={{ height: maxHeight || 'auto' }}
-                                initial={{ opacity: 0, y: 20 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ delay: index * 0.05, duration: 0.15 }}
-                                whileHover={{ scale: 1.05 }}
-                                className={`min-w-[230px] sm:min-w-[250px] h-auto max-w-[300px] ${bgColor} rounded-3xl shadow-md p-4 flex flex-col cursor-pointer`}
-                            >
-                                <div className="text-xl mb-4"><TbPinned /></div>
-                                <div className="text-xl font-INB mb-2">{value.header}</div>
-                                <p className="text-base font-in text-gray-700 flex-grow">{value.content}</p>
-                            </motion.div>
-                        );
-                    })}
-                </div>
-            </div>
+          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3'>
+            {values.map((value, index) => {
+              const Icon = expertiseIcons[index % expertiseIcons.length]
+              const route = expertiseRoutes[index % expertiseRoutes.length]
+
+              return (
+                <MotionDiv
+                  key={value.id || index}
+                  initial={{ opacity: 0, y: 24, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: false, amount: 0.15 }}
+                  transition={{ delay: index * 0.08, duration: 0.4 }}
+                  whileHover={{ y: -4 }}
+                  className='group rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/15 hover:border-[#00B4FF]/50 hover:bg-white/[0.1] p-5 2xl:p-7 transition-all duration-300 flex flex-col justify-between gap-5'
+                >
+                  <div>
+                    <div className='flex items-center justify-between mb-4'>
+                      <div className='h-11 w-11 2xl:h-12 2xl:w-12 rounded-xl bg-gradient-to-br from-[#00B4FF]/25 to-[#8B2CF5]/25 border border-white/15 flex items-center justify-center text-sky-300'>
+                        <Icon className='h-5 w-5 2xl:h-6 2xl:w-6' />
+                      </div>
+                      <span className='text-xs font-bold text-white/30 group-hover:text-sky-300 transition-colors'>
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                    </div>
+
+                    <h3 className='font-INB text-xl 2xl:text-2xl text-white mb-2'>
+                      {value.header}
+                    </h3>
+                    <p className='font-in text-sm 2xl:text-base text-slate-300 leading-relaxed'>
+                      {value.content}
+                    </p>
+                  </div>
+
+                  <div className='pt-3 border-t border-white/10'>
+                    <Link
+                      to={route}
+                      className='inline-flex items-center gap-1.5 text-xs 2xl:text-sm font-semibold text-sky-300 group-hover:text-white transition-colors'
+                    >
+                      <span>Learn More</span>
+                      <ArrowUpRight className='h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5' />
+                    </Link>
+                  </div>
+                </MotionDiv>
+              )
+            })}
+          </div>
         </div>
-    );
+      </div>
+    </section>
+  )
 }
 
-export default OurExpertise;
+export default OurExpertise
