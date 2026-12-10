@@ -17,7 +17,7 @@ const Marquee = () => {
   ];
 
   return (
-    <div className="w-screen max-w-[3000px] mx-auto mt-10 mb-10 px-4 sm:px-6 md:px-0">
+    <div className="w-full max-w-[3000px] mx-auto mt-2 mb-2 px-4 sm:px-6 md:px-0">
       <div className="overflow-hidden">
         <MarqueeItem
           images={upperMarquee}

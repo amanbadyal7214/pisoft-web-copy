@@ -64,12 +64,12 @@ export default function LoginRegisterUser () {
     <section className='overflow-hidden bg-white min-h-screen flex flex-col justify-between'>
       <SocialLinks className='hidden lg:block' />
       {/* === Navbar === */}
-      <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+      <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
         <AnimatePresence>
           {showAuthButtons && (
             <motion.div
-              initial={{ opacity: 1, y: 40, x: -50 }}
-              exit={{ opacity: 0, y: -50, x: -50 }}
+              initial={{ opacity: 1, y: 0, x: 0 }}
+              exit={{ opacity: 0, y: -30, x: 0 }}
               transition={{ duration: 0.3 }}
             >
               <AuthFloatingButtons />
@@ -109,7 +109,7 @@ export default function LoginRegisterUser () {
       {/* === Login Form === */}
       <main className='flex-grow flex items-center justify-center mt-5 pt-15 lg:mt-10 lg:pt-30 pb-10 px-4'>
         <div className=' backdrop-blur-md border border-white/20 rounded-xl p-8 w-full max-w-md shadow-2xl bg-blue-950 shadow-blue-950'>
-          <div className='text-2xl md:text-3xl font-INB text-center text-orange-400 mb-6 '>
+          <div className='text-2xl md:text-3xl font-INB text-center text-sky-400 mb-6 '>
             Login
           </div>
 
@@ -118,7 +118,7 @@ export default function LoginRegisterUser () {
             <div className='flex flex-col space-y-1'>
               <label
                 htmlFor='email'
-                className='text-sm text-orange-300 font-in'
+                className='text-sm text-sky-300 font-in'
               >
                 Email<span className='text-red-500'> *</span>
               </label>
@@ -129,8 +129,8 @@ export default function LoginRegisterUser () {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className='h-8 px-3 py-1 text-sm border border-orange-300 rounded-md bg-white text-black 
-                 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-500 
+                className='h-8 px-3 py-1 text-sm border border-sky-300 rounded-md bg-white text-black 
+                 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-500 
                  transition-all duration-200 shadow-sm'
               />
             </div>
@@ -139,7 +139,7 @@ export default function LoginRegisterUser () {
             <div className='flex flex-col space-y-1'>
               <label
                 htmlFor='password'
-                className='text-sm text-orange-300 font-in'
+                className='text-sm text-sky-300 font-in'
               >
                 Password<span className='text-red-500'> *</span>
               </label>
@@ -150,8 +150,8 @@ export default function LoginRegisterUser () {
                 value={formData.password}
                 onChange={handleChange}
                 required
-                className='h-8 px-3 py-1 text-sm border border-orange-300 rounded-md bg-white text-black 
-                 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-500 
+                className='h-8 px-3 py-1 text-sm border border-sky-300 rounded-md bg-white text-black 
+                 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:border-sky-500 
                  transition-all duration-200 shadow-sm'
               />
             </div>
@@ -166,19 +166,19 @@ export default function LoginRegisterUser () {
               type='submit'
               disabled={loading}
               className='w-full h-10 text-sm font-in rounded-md text-white 
-               bg-gradient-to-r from-orange-500 to-orange-400 
-               hover:from-orange-600 hover:to-orange-500 
+               bg-gradient-to-r from-sky-500 to-sky-400 
+               hover:from-blue-600 hover:to-sky-500 
                transition-all shadow-lg hover:scale-105 disabled:opacity-60'
             >
               {loading ? 'Logging in...' : 'Login →'}
             </button>
 
             {/* Register link */}
-            <p className='text-sm text-center text-orange-300 font-in mt-4'>
+            <p className='text-sm text-center text-sky-300 font-in mt-4'>
               Don't have an account?{' '}
               <span
                 onClick={() => navigate('/RegisterUser')}
-                className='text-yellow-400 underline cursor-pointer hover:text-orange-500'
+                className='text-yellow-400 underline cursor-pointer hover:text-sky-500'
               >
                 Register
               </span>

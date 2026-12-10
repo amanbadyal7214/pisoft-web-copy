@@ -106,23 +106,23 @@ export default function PrivacyPolicy() {
   }, []);
 
   return (
-    <div className="min-h-screen text-blue-950 selection:bg-orange-500/30 overflow-x-hidden relative font-INB bg-slate-50">
+    <div className="min-h-screen text-blue-950 selection:bg-sky-500/30 overflow-x-hidden relative font-INB bg-slate-50">
       <ScrollToHashElement />
       <SocialLinks className="hidden lg:block" />
 
       {/* Background Effects */}
       <div className="hidden md:fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute w-[800px] h-[800px] bg-blue-600/5 -top-40 -right-40 blur-[120px] rounded-full" />
-        <div className="absolute w-[600px] h-[600px] bg-orange-500/5 bottom-0 left-0 blur-[120px] rounded-full" />
+        <div className="absolute w-[600px] h-[600px] bg-sky-500/5 bottom-0 left-0 blur-[120px] rounded-full" />
       </div>
 
       {/* Header Navigation */}
-      <div className="fixed -top-9 left-0 w-full z-50 hidden lg:block">
+      <div className="fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block">
         <AnimatePresence>
           {showAuthButtons && (
             <motion.div
-              initial={{ opacity: 1, y: 40, x: -50 }}
-              exit={{ opacity: 0, y: -50, x: -50 }}
+              initial={{ opacity: 1, y: 0, x: 0 }}
+              exit={{ opacity: 0, y: -30, x: 0 }}
             >
               <AuthFloatingButtons />
             </motion.div>
@@ -154,12 +154,12 @@ export default function PrivacyPolicy() {
       <main className="relative z-10 max-w-7xl mx-auto px-6 pt-20 md:pt-28 pb-10">
         <header className="max-w-3xl mx-auto text-center mb-16">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-orange-500 text-[10px] font-black uppercase tracking-widest mb-6 border border-orange-500/20 bg-white shadow-sm">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sky-500 text-[10px] font-black uppercase tracking-widest mb-6 border border-sky-500/20 bg-white shadow-sm">
               <ShieldCheck size={14} /> Data Protection
             </div>
 
             <h1 className="text-6xl md:text-7xl font-black mb-6 tracking-tighter">
-              Privacy <span className="text-orange-500 italic">Policy</span>
+              Privacy <span className="text-sky-500 italic">Policy</span>
             </h1>
 
             <p className="text-slate-500 font-medium max-w-xl mx-auto">
@@ -198,7 +198,7 @@ export default function PrivacyPolicy() {
               )}
 
               {/* Contact Card */}
-              <div className="bg-orange-500 rounded-[2.5rem] p-6 text-white relative overflow-hidden mt-16">
+              <div className="bg-sky-500 rounded-[2.5rem] p-6 text-white relative overflow-hidden mt-16">
                 <div className="relative z-10">
                   <h3 className="text-2xl font-black mb-6 flex items-center gap-3">
                     <BellRing /> Need Support?
@@ -218,7 +218,7 @@ export default function PrivacyPolicy() {
 
                   <a
                     href={`mailto:${email}`}
-                    className="bg-white text-orange-600 px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-blue-950 hover:text-white transition-all shadow-lg inline-block text-center"
+                    className="bg-white text-blue-600 px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest hover:bg-blue-950 hover:text-white transition-all shadow-lg inline-block text-center"
                   >
                     Contact Privacy Team
                   </a>

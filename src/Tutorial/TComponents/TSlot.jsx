@@ -20,7 +20,7 @@ import { Tutorial_Base } from '../../../baseURL'
 function FloatingParticle({ delay, x, y }) {
   return (
     <motion.div
-      className="absolute w-2 h-2 rounded-full bg-gradient-to-r from-orange-400 to-amber-400 opacity-60 pointer-events-none"
+      className="absolute w-2 h-2 rounded-full bg-gradient-to-r from-sky-400 to-violet-500 opacity-60 pointer-events-none"
       style={{ left: `${x}%`, top: `${y}%` }}
       animate={{ y: [0, -30, 0], x: [0, 10, -10, 0], opacity: [0.4, 0.8, 0.4], scale: [1, 1.4, 1] }}
       transition={{ duration: 3 + (delay % 2), delay, repeat: Infinity, ease: 'easeInOut' }}
@@ -146,7 +146,7 @@ export default function TSlot({ userId, technologyId, technologyName, onClose })
           </motion.div>
           {onClose && (
             <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} onClick={onClose}
-              className="mt-2 px-8 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm transition-all shadow-lg cursor-pointer">
+              className="mt-2 px-8 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-violet-600 hover:from-blue-600 hover:to-violet-700 text-white font-bold text-sm transition-all shadow-lg cursor-pointer">
               Back to Tutorial
             </motion.button>
           )}
@@ -165,12 +165,12 @@ export default function TSlot({ userId, technologyId, technologyName, onClose })
             transition={{ type: 'spring', stiffness: 200, damping: 12, delay: 0.1 }}
             className="relative mx-auto w-24 h-24"
           >
-            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 opacity-20 blur-xl animate-pulse" />
-            <div className="relative w-24 h-24 rounded-full bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center shadow-2xl">
+            <div className="absolute inset-0 rounded-full bg-gradient-to-br from-violet-500 to-sky-500 opacity-20 blur-xl animate-pulse" />
+            <div className="relative w-24 h-24 rounded-full bg-gradient-to-br from-violet-500 via-sky-500 to-rose-500 flex items-center justify-center shadow-2xl">
               <Trophy className="w-12 h-12 text-white" />
             </div>
             <motion.div animate={{ rotate: 360 }} transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-              className="absolute -inset-2 rounded-full border-2 border-dashed border-amber-400/40" />
+              className="absolute -inset-2 rounded-full border-2 border-dashed border-violet-500/40" />
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
@@ -183,7 +183,7 @@ export default function TSlot({ userId, technologyId, technologyName, onClose })
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="space-y-2">
-            <h2 className="text-2xl font-extrabold bg-gradient-to-r from-orange-600 via-amber-500 to-rose-500 bg-clip-text text-transparent">
+            <h2 className="text-2xl font-extrabold bg-gradient-to-r from-blue-600 via-violet-600 to-rose-500 bg-clip-text text-transparent">
               Congratulations!
             </h2>
             <p className="text-slate-700 font-semibold text-base">Your Final Exam Slot Has Been Booked!</p>
@@ -199,16 +199,16 @@ export default function TSlot({ userId, technologyId, technologyName, onClose })
                 <CalendarCheck className="w-4 h-4" /> Booking Confirmed
               </div>
               <div className="space-y-2.5 text-xs text-slate-700">
-                <div className="flex items-center gap-2.5"><Calendar className="w-4 h-4 text-orange-500 shrink-0" /><span className="font-semibold">{formatDate(selectedSlot.slotDate)}</span></div>
-                <div className="flex items-center gap-2.5"><Clock className="w-4 h-4 text-orange-500 shrink-0" /><span className="font-semibold">{formatTime(selectedSlot.slotTime)}</span></div>
-                <div className="flex items-center gap-2.5"><MapPin className="w-4 h-4 text-orange-500 shrink-0" /><span className="font-semibold">{selectedSlot.centerLocation}</span></div>
+                <div className="flex items-center gap-2.5"><Calendar className="w-4 h-4 text-sky-500 shrink-0" /><span className="font-semibold">{formatDate(selectedSlot.slotDate)}</span></div>
+                <div className="flex items-center gap-2.5"><Clock className="w-4 h-4 text-sky-500 shrink-0" /><span className="font-semibold">{formatTime(selectedSlot.slotTime)}</span></div>
+                <div className="flex items-center gap-2.5"><MapPin className="w-4 h-4 text-sky-500 shrink-0" /><span className="font-semibold">{selectedSlot.centerLocation}</span></div>
               </div>
             </motion.div>
           )}
 
           {onClose && (
             <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} onClick={onClose}
-              className="px-8 py-3 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white font-bold text-sm transition-all shadow-lg hover:shadow-xl cursor-pointer">
+              className="px-8 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-violet-600 hover:from-blue-600 hover:to-violet-700 text-white font-bold text-sm transition-all shadow-lg hover:shadow-xl cursor-pointer">
               Back to Tutorial
             </motion.button>
           )}
@@ -219,7 +219,7 @@ export default function TSlot({ userId, technologyId, technologyName, onClose })
 
   return (
     <div className="space-y-4">
-      <div className="relative overflow-hidden bg-gradient-to-r from-orange-400 via-amber-500 to-orange-500 rounded-2xl p-5 text-white text-center">
+      <div className="relative overflow-hidden bg-gradient-to-r from-sky-400 via-violet-600 to-sky-500 rounded-2xl p-5 text-white text-center">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-2 left-4 w-8 h-8 rounded-full bg-white animate-ping" style={{ animationDuration: '3s' }} />
           <div className="absolute top-3 right-6 w-5 h-5 rounded-full bg-white animate-ping" style={{ animationDelay: '1s', animationDuration: '3.5s' }} />
@@ -237,7 +237,7 @@ export default function TSlot({ userId, technologyId, technologyName, onClose })
       </div>
 
       <div className="flex items-center gap-2">
-        <CalendarCheck className="w-5 h-5 text-orange-500" />
+        <CalendarCheck className="w-5 h-5 text-sky-500" />
         <div>
           <h3 className="font-bold text-slate-900 text-sm">Book Your Final Exam Slot</h3>
           <p className="text-xs text-slate-500">Select an available slot and confirm your booking</p>
@@ -246,7 +246,7 @@ export default function TSlot({ userId, technologyId, technologyName, onClose })
 
       {loading && (
         <div className="flex items-center justify-center py-10 gap-3 text-slate-400 text-sm">
-          <Loader2 className="w-5 h-5 animate-spin text-orange-500" /> Loading available slots...
+          <Loader2 className="w-5 h-5 animate-spin text-sky-500" /> Loading available slots...
         </div>
       )}
 
@@ -280,27 +280,27 @@ export default function TSlot({ userId, technologyId, technologyName, onClose })
                 whileTap={!isFull ? { scale: 0.99 } : {}}
                 className={`w-full text-left rounded-2xl border-2 p-4 transition-all relative overflow-hidden ${
                   isFull ? 'bg-slate-50 border-slate-200 opacity-60 cursor-not-allowed'
-                  : isSelected ? 'bg-gradient-to-r from-orange-50 to-amber-50 border-orange-500 shadow-md ring-2 ring-orange-400/20 cursor-pointer'
-                  : 'bg-white border-slate-200 hover:border-orange-300 hover:bg-orange-50/30 hover:shadow-sm cursor-pointer'
+                  : isSelected ? 'bg-gradient-to-r from-sky-50 to-violet-50 border-sky-500 shadow-md ring-2 ring-sky-400/20 cursor-pointer'
+                  : 'bg-white border-slate-200 hover:border-sky-300 hover:bg-sky-50/30 hover:shadow-sm cursor-pointer'
                 }`}
               >
-                {isSelected && <div className="absolute inset-0 bg-gradient-to-r from-orange-400/5 to-amber-400/5 pointer-events-none" />}
+                {isSelected && <div className="absolute inset-0 bg-gradient-to-r from-sky-400/5 to-violet-500/5 pointer-events-none" />}
                 <div className="flex items-start justify-between gap-3 relative z-10">
                   <div className="space-y-2 flex-1 min-w-0">
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                       <span className="flex items-center gap-1.5 font-bold text-slate-900 text-sm">
-                        <Calendar className="w-4 h-4 text-orange-500 shrink-0" />{formatDate(slot.slotDate)}
+                        <Calendar className="w-4 h-4 text-sky-500 shrink-0" />{formatDate(slot.slotDate)}
                       </span>
                       <span className="flex items-center gap-1.5 font-semibold text-slate-700 text-sm">
-                        <Clock className="w-4 h-4 text-orange-500 shrink-0" />{formatTime(slot.slotTime)}
+                        <Clock className="w-4 h-4 text-sky-500 shrink-0" />{formatTime(slot.slotTime)}
                       </span>
                     </div>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
                       <span className="flex items-center gap-1.5">
-                        <MapPin className="w-3.5 h-3.5 text-orange-400 shrink-0" /><span className="font-semibold">{slot.centerLocation}</span>
+                        <MapPin className="w-3.5 h-3.5 text-sky-400 shrink-0" /><span className="font-semibold">{slot.centerLocation}</span>
                       </span>
                       <span className="flex items-center gap-1.5">
-                        <Users className="w-3.5 h-3.5 text-orange-400 shrink-0" /><span>{slot.seatsLeft} / {slot.capacity} seats left</span>
+                        <Users className="w-3.5 h-3.5 text-sky-400 shrink-0" /><span>{slot.seatsLeft} / {slot.capacity} seats left</span>
                       </span>
                     </div>
                   </div>
@@ -315,7 +315,7 @@ export default function TSlot({ userId, technologyId, technologyName, onClose })
                       <span className="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold uppercase tracking-wider">Available</span>
                     )}
                     <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${
-                      isSelected ? 'border-orange-500 bg-orange-500' : 'border-slate-300 bg-white'
+                      isSelected ? 'border-sky-500 bg-sky-500' : 'border-slate-300 bg-white'
                     }`}>
                       {isSelected && <div className="w-2 h-2 bg-white rounded-full" />}
                     </div>
@@ -353,7 +353,7 @@ export default function TSlot({ userId, technologyId, technologyName, onClose })
           className={`w-full py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 shadow-lg ${
             !selectedSlot || booking
               ? 'bg-slate-200 text-slate-400 cursor-not-allowed shadow-none'
-              : 'bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white hover:shadow-xl active:scale-[0.98] cursor-pointer'
+              : 'bg-gradient-to-r from-sky-500 to-violet-600 hover:from-blue-600 hover:to-violet-700 text-white hover:shadow-xl active:scale-[0.98] cursor-pointer'
           }`}
         >
           {booking ? (

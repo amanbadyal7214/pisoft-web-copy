@@ -39,7 +39,7 @@ const TiltCard = () => {
       onClick={handleClick}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      className="relative w-full max-w-[300px] sm:max-w-[400px] md:max-w-[540px] h-[180px] sm:h-[220px] md:h-[340px] rounded-xl bg-gradient-to-br from-orange-200 to-orange-500 shadow-xl"
+      className="relative w-full max-w-[300px] sm:max-w-[400px] md:max-w-[540px] h-[180px] sm:h-[220px] md:h-[340px] rounded-xl bg-gradient-to-br from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] shadow-xl"
       style={{ perspective: "1000px", cursor: !isLargeScreen ? "pointer" : "default" }}
     >
       <motion.div

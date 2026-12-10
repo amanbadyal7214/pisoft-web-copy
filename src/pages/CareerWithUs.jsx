@@ -32,7 +32,7 @@ const renderParsedContent = (htmlString) => {
     "[&_h1]:text-lg [&_h1]:font-INB [&_h1]:text-slate-900 [&_h1]:mt-4 [&_h1]:mb-2 " +
     "[&_h2]:text-base [&_h2]:font-INB [&_h2]:text-slate-900 [&_h2]:mt-3 [&_h2]:mb-2 " +
     "[&_h3]:text-sm [&_h3]:font-INB [&_h3]:text-slate-800 " +
-    "[&_a]:text-orange-600 [&_a]:underline [&_a:hover]:text-orange-700";
+    "[&_a]:text-blue-600 [&_a]:underline [&_a:hover]:text-sky-700";
 
   return (
     <div
@@ -111,7 +111,7 @@ function JobDrawer({ job, onClose, onApply }) {
         <div className="p-6 border-b border-slate-100 flex items-start justify-between bg-slate-50/80 shrink-0">
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-2">
-              <span className="text-xs font-INB px-2.5 py-1 rounded-md bg-orange-50 text-orange-600 border border-orange-200/60">
+              <span className="text-xs font-INB px-2.5 py-1 rounded-md bg-sky-50 text-blue-600 border border-sky-200/60">
                 {job.department || 'General'}
               </span>
               {job.numberOfVacancy && (
@@ -174,7 +174,7 @@ function JobDrawer({ job, onClose, onApply }) {
               onClose();
               onApply(job.vacancyId);
             }}
-            className="px-6 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-INB text-sm shadow-sm transition-all cursor-pointer"
+            className="px-6 py-2 rounded-lg bg-sky-500 hover:bg-blue-600 active:bg-sky-700 text-white font-INB text-sm shadow-sm transition-all cursor-pointer"
           >
             Apply for this Role
           </button>
@@ -197,12 +197,12 @@ function CareerCard({ job, onOpenModal, onApply }) {
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
-      className="bg-white border border-slate-200/80 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-orange-300 transition-all duration-200 h-full group"
+      className="bg-white border border-slate-200/80 rounded-2xl p-6 flex flex-col justify-between shadow-sm hover:shadow-md hover:border-sky-300 transition-all duration-200 h-full group"
     >
       <div>
         {/* Department & Vacancies Badge */}
         <div className="flex items-center justify-between gap-2 mb-4">
-          <span className="text-xs font-INB px-2.5 py-1 rounded-md bg-orange-50 text-orange-600 border border-orange-200/60">
+          <span className="text-xs font-INB px-2.5 py-1 rounded-md bg-sky-50 text-blue-600 border border-sky-200/60">
             {job.department || 'General'}
           </span>
           {job.numberOfVacancy && (
@@ -212,7 +212,7 @@ function CareerCard({ job, onOpenModal, onApply }) {
           )}
         </div>
 
-        <h3 className="text-lg font-INB mb-2 text-slate-900 group-hover:text-orange-600 transition-colors">
+        <h3 className="text-lg font-INB mb-2 text-slate-900 group-hover:text-blue-600 transition-colors">
           {job.title}
         </h3>
 
@@ -222,7 +222,7 @@ function CareerCard({ job, onOpenModal, onApply }) {
           {hasMore && (
             <button
               onClick={() => onOpenModal(job)}
-              className="text-orange-600 hover:text-orange-700 ml-1.5 font-INB text-xs hover:underline cursor-pointer focus:outline-none"
+              className="text-blue-600 hover:text-sky-700 ml-1.5 font-INB text-xs hover:underline cursor-pointer focus:outline-none"
             >
               Read details →
             </button>
@@ -245,7 +245,7 @@ function CareerCard({ job, onOpenModal, onApply }) {
 
         <button
           onClick={() => onApply(job.vacancyId)}
-          className="w-full bg-slate-900 hover:bg-orange-500 text-white font-INB py-2.5 px-4 rounded-xl shadow-sm transition-all duration-200 cursor-pointer text-sm"
+          className="w-full bg-slate-900 hover:bg-sky-500 text-white font-INB py-2.5 px-4 rounded-xl shadow-sm transition-all duration-200 cursor-pointer text-sm"
         >
           Apply Now
         </button>
@@ -319,17 +319,17 @@ function CareerWithUs() {
         <link rel="canonical" href="https://Pisoftinformatics.com/CareerWithUs" />
       </Helmet>
 
-      <div className="max-w-screen min-h-screen bg-slate-50/70 flex flex-col justify-between">
+      <div className="w-full min-h-screen bg-slate-50/70 flex flex-col justify-between">
         <div>
           <SocialLinks className="hidden lg:block" />
 
           {/* Desktop Navbars */}
-          <div className="fixed -top-9 left-0 w-full z-50 hidden lg:block">
+          <div className="fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block">
             <AnimatePresence>
               {showAuthButtons && (
                 <motion.div
-                  initial={{ opacity: 1, y: 40, x: -50 }}
-                  exit={{ opacity: 0, y: -50, x: -50 }}
+                  initial={{ opacity: 1, y: 0, x: 0 }}
+                  exit={{ opacity: 0, y: -30, x: 0 }}
                   transition={{ duration: 0.3 }}
                 >
                   <AuthFloatingButtons />
@@ -361,7 +361,7 @@ function CareerWithUs() {
           {/* Header Banner */}
           <main className="max-w-7xl mx-auto px-4 py-20 lg:py-28">
             <div className="text-center mb-12 lg:mb-16">
-              <span className="text-xs font-INB uppercase tracking-widest text-orange-600 bg-orange-50 px-3 py-1 rounded-full border border-orange-200/60 inline-block mb-3">
+              <span className="text-xs font-INB uppercase tracking-widest text-blue-600 bg-sky-50 px-3 py-1 rounded-full border border-sky-200/60 inline-block mb-3">
                 Join Our Team
               </span>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-INB text-slate-900 tracking-tight mb-4">
@@ -374,7 +374,7 @@ function CareerWithUs() {
 
             {loading ? (
               <div className="flex justify-center items-center py-20">
-                <div className="animate-spin rounded-full h-9 w-9 border-2 border-slate-300 border-t-orange-500"></div>
+                <div className="animate-spin rounded-full h-9 w-9 border-2 border-slate-300 border-t-sky-500"></div>
               </div>
             ) : careers.length === 0 ? (
               <div className="text-center py-16 bg-white rounded-2xl shadow-sm border border-slate-200/80 max-w-md mx-auto">

@@ -253,12 +253,12 @@ export default function RegisterUser () {
     <section className='bg-white min-h-screen flex flex-col justify-between overflow-hidden'>
       <SocialLinks className='hidden lg:block' />
       {/* Navbars and Auth Buttons */}
-      <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+      <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
         <AnimatePresence>
           {showAuthButtons && (
             <motion.div
-              initial={{ opacity: 1, y: 40, x: -50 }}
-              exit={{ opacity: 0, y: -50, x: -50 }}
+              initial={{ opacity: 1, y: 0, x: 0 }}
+              exit={{ opacity: 0, y: -30, x: 0 }}
               transition={{ duration: 0.3 }}
             >
               <AuthFloatingButtons />
@@ -284,8 +284,8 @@ export default function RegisterUser () {
       <ScrollButtons />
 
       <main className='flex-grow flex items-center justify-center mt-5 pt-15 lg:mt-10 lg:pt-30 pb-10 px-4'>
-        <div className='w-full max-w-2xl bg-blue-950 backdrop-blur-md border border-white/20 p-8 rounded-2xl shadow-2xl shadow-orange-300'>
-          <div className='text-2xl md:text-3xl font-semibold text-center text-orange-400 font-INB mb-6'>
+        <div className='w-full max-w-2xl bg-blue-950 backdrop-blur-md border border-white/20 p-8 rounded-2xl shadow-2xl shadow-sky-300'>
+          <div className='text-2xl md:text-3xl font-semibold text-center text-sky-400 font-INB mb-6'>
             Create Account
           </div>
           <form onSubmit={handleSubmit} className='max-w-xl mx-auto space-y-6'>
@@ -298,7 +298,7 @@ export default function RegisterUser () {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className='w-full px-4 py-2 rounded-[12px]  border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-300 outline-none transition-all duration-200 bg-white text-black'
+                className='w-full px-4 py-2 rounded-[12px]  border border-gray-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-300 outline-none transition-all duration-200 bg-white text-black'
               />
             </div>
 
@@ -313,14 +313,14 @@ export default function RegisterUser () {
                   onChange={handleChange}
                   disabled={emailOtpVerified}
                   required
-                  className='w-full px-4 py-2 rounded-[12px] border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-300 outline-none transition-all duration-200 bg-white text-black'
+                  className='w-full px-4 py-2 rounded-[12px] border border-gray-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-300 outline-none transition-all duration-200 bg-white text-black'
                 />
                 {!emailOtpVerified && (
                   <button
                     type='button'
                     onClick={sendEmailOtp}
                     disabled={sendingEmailOtp}
-                    className='bg-orange-500 text-white px-4 py-2 rounded-[12px] hover:bg-orange-600 text-sm whitespace-nowrap transition-all duration-150'
+                    className='bg-sky-500 text-white px-4 py-2 rounded-[12px] hover:bg-blue-600 text-sm whitespace-nowrap transition-all duration-150'
                   >
                     {sendingEmailOtp ? 'Sending...' : 'Send OTP'}
                   </button>
@@ -364,14 +364,14 @@ export default function RegisterUser () {
                   onChange={handleChange}
                   disabled={mobileOtpVerified}
                   required
-                  className='w-full px-4 py-2 rounded-[12px] border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-300 outline-none transition-all duration-200 bg-white text-black'
+                  className='w-full px-4 py-2 rounded-[12px] border border-gray-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-300 outline-none transition-all duration-200 bg-white text-black'
                 />
                 {!mobileOtpVerified && (
                   <button
                     type='button'
                     onClick={sendMobileOtp}
                     disabled={sendingMobileOtp}
-                    className='bg-orange-500 text-white px-4 py-2 rounded-[12px] hover:bg-orange-600 text-sm whitespace-nowrap transition-all duration-150'
+                    className='bg-sky-500 text-white px-4 py-2 rounded-[12px] hover:bg-blue-600 text-sm whitespace-nowrap transition-all duration-150'
                   >
                     {sendingMobileOtp ? 'Sending...' : 'Send OTP'}
                   </button>
@@ -413,7 +413,7 @@ export default function RegisterUser () {
                 value={formData.password}
                 onChange={handleChange}
                 required
-                className='w-full px-4 py-2 rounded-[12px] border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-300 outline-none transition-all duration-200 bg-white text-black'
+                className='w-full px-4 py-2 rounded-[12px] border border-gray-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-300 outline-none transition-all duration-200 bg-white text-black'
               />
             </div>
 
@@ -428,7 +428,7 @@ export default function RegisterUser () {
                 value={formData.confirmPassword}
                 onChange={handleChange}
                 required
-                className='w-full px-4 py-2 rounded-[12px] border border-gray-300 focus:border-orange-500 focus:ring-2 focus:ring-orange-300 outline-none transition-all duration-200 bg-white text-black'
+                className='w-full px-4 py-2 rounded-[12px] border border-gray-300 focus:border-sky-500 focus:ring-2 focus:ring-sky-300 outline-none transition-all duration-200 bg-white text-black'
               />
               {passwordError && (
                 <p className='text-sm text-red-500 mt-1'>{passwordError}</p>
@@ -451,7 +451,7 @@ export default function RegisterUser () {
                 !emailOtpVerified ||
                 !mobileOtpVerified
               }
-              className='w-full py-2 bg-orange-600 text-white rounded-[12px] font-semibold hover:bg-orange-700 disabled:opacity-60 transition duration-150'
+              className='w-full py-2 bg-blue-600 text-white rounded-[12px] font-semibold hover:bg-sky-700 disabled:opacity-60 transition duration-150'
             >
               {loading ? 'Registering...' : 'Register'}
             </button>
@@ -461,7 +461,7 @@ export default function RegisterUser () {
               Already have an account?{' '}
               <span
                 onClick={() => navigate('/LoginRegisterUser')}
-                className='text-orange-400 hover:text-orange-500 underline cursor-pointer'
+                className='text-sky-400 hover:text-sky-500 underline cursor-pointer'
               >
                 Login
               </span>

@@ -53,7 +53,7 @@ export const FlipWords = ({
           position: "absolute",
         }}
         className={cn(
-          "z-10 inline-block font-INB relative text-left text-[#F07C22]  dark:text-[#F07C22]  px-2",
+          "z-10 inline-block font-INB relative text-left text-[#0EA5E9]  dark:text-[#0EA5E9]  px-2",
           className
         )}
         key={currentWord}>

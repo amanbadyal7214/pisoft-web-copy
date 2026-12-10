@@ -33,8 +33,8 @@ export default function ParallaxBackground() {
     }, [])
 
     return (
-        <section className="absolute inset-0 -z-10 lg:mt-30 h-auto md:min-h-screen max-h-screen border-b-black">
-            <div className="relative h-[400px] md:h-[480px] lg:min-h-[20vh] overflow-hidden">
+        <section className="absolute inset-x-0 top-0 -z-10 lg:mt-20 xl:mt-24 h-[380px] md:h-[520px] lg:h-[620px] xl:h-[680px] 2xl:h-[740px] border-b-black">
+            <div className="relative h-full overflow-hidden">
                 <div
                     ref={marqueeRef}
                     className="absolute inset-0 w-full h-full -z-10 will-change-transform bg-white overflow-hidden transform-border duration-100 ease-in-out"

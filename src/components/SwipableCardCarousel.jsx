@@ -9,10 +9,10 @@ import { baseURl } from '../../baseURL'
 import CodeSnippetCompiler, { LANGUAGE_MAP } from './CodeSnippetCompiler'
 
 const hoverStyles = [
-  'bg-orange-400 text-black border-orange-300',
-  'bg-orange-400 text-black border-orange-300',
-  'bg-orange-400 text-black border-orange-300',
-  'bg-orange-400 text-black border-orange-300'
+  'bg-gradient-to-br from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] text-white border-sky-300',
+  'bg-gradient-to-br from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] text-white border-sky-300',
+  'bg-gradient-to-br from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] text-white border-sky-300',
+  'bg-gradient-to-br from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] text-white border-sky-300'
 ]
 
 export default function SwipableCardCarousel () {
@@ -163,14 +163,14 @@ export default function SwipableCardCarousel () {
       // Bold & Underline (acting as section headers in the blog)
       "[&_strong]:font-INB [&_strong]:font-bold [&_strong]:text-slate-900 " +
       "[&_b]:font-INB [&_b]:font-bold [&_b]:text-slate-900 " +
-      "[&_u]:underline [&_u]:decoration-orange-500 [&_u]:decoration-2 [&_u]:underline-offset-4 " +
+      "[&_u]:underline [&_u]:decoration-sky-500 [&_u]:decoration-2 [&_u]:underline-offset-4 " +
       // Headings
       "[&_h1]:text-2xl sm:[&_h1]:text-3xl [&_h1]:font-INB [&_h1]:font-bold [&_h1]:text-slate-900 [&_h1]:mt-6 [&_h1]:mb-3 [&_h1]:leading-snug " +
       "[&_h2]:text-xl sm:[&_h2]:text-2xl [&_h2]:font-INB [&_h2]:font-bold [&_h2]:text-slate-900 [&_h2]:mt-6 [&_h2]:mb-2.5 [&_h2]:leading-snug " +
       "[&_h3]:text-lg sm:[&_h3]:text-xl [&_h3]:font-INB [&_h3]:font-semibold [&_h3]:text-slate-900 [&_h3]:mt-5 [&_h3]:mb-2 " +
       "[&_h4]:font-INB [&_h4]:font-semibold [&_h4]:text-slate-900 " +
       // Links
-      "[&_a]:text-orange-600 [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-orange-700 hover:[&_a]:decoration-2 transition-all " +
+      "[&_a]:text-blue-600 [&_a]:font-medium [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:text-sky-700 hover:[&_a]:decoration-2 transition-all " +
       // Lists (Nested sub-bullets & spacing)
       "[&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-3 [&_ul]:space-y-1.5 " +
       "[&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:my-3 [&_ol]:space-y-1.5 " +
@@ -178,7 +178,7 @@ export default function SwipableCardCarousel () {
       "[&_li>ul]:list-[circle] [&_li>ul]:pl-5 [&_li>ul]:my-1.5 [&_li>ul]:space-y-1 " +
       "[&_li>ul>li>ul]:list-[square] [&_li>ul>li>ul]:pl-5 " +
       // Inline code
-      "[&_code]:bg-slate-100 [&_code]:text-orange-600 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-[13px] [&_code]:font-mono [&_code]:border [&_code]:border-slate-200 " +
+      "[&_code]:bg-slate-100 [&_code]:text-blue-600 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-[13px] [&_code]:font-mono [&_code]:border [&_code]:border-slate-200 " +
       // Pre / Code Snippets
       "[&_pre]:bg-slate-100 [&_pre]:p-4 [&_pre]:rounded-xl [&_pre]:overflow-x-auto [&_pre]:my-4 [&_pre]:border [&_pre]:border-slate-200 [&_pre>code]:bg-transparent [&_pre>code]:p-0 [&_pre>code]:border-none " +
       // Subscript / Superscript
@@ -281,13 +281,13 @@ export default function SwipableCardCarousel () {
   return (
     <div className='relative w-full'>
       {/* Heading */}
-      <div className='flex justify-center sm:justify-start pl-0 sm:pl-5 mb-6 sm:mb-8 md:mb-10'>
+      <div className='flex justify-center sm:justify-start pl-0 sm:pl-5 mb-3 sm:mb-4'>
         <div className='text-3xl sm:text-4xl md:text-5xl mr-2 font-INB mt-1 sm:mt-2'>
           Latest
         </div>
         <RotatingText
           texts={['Insights', 'Blogs', 'Cases']}
-          mainClassName='px-1 sm:px-2 md:px-2 text-3xl sm:text-4xl md:text-5xl font-INB bg-[#f07c22] text-white overflow-hidden py-0.5 sm:py-0.9 md:py-1 justify-center rounded-lg'
+          mainClassName='px-1 sm:px-2 md:px-2 text-3xl sm:text-4xl md:text-5xl font-INB bg-[#0EA5E9] text-white overflow-hidden py-0.5 sm:py-0.9 md:py-1 justify-center rounded-lg'
           staggerFrom='last'
           initial={{ y: '100%' }}
           animate={{ y: 0 }}
@@ -300,8 +300,8 @@ export default function SwipableCardCarousel () {
       </div>
 
       {/* Description & CTA */}
-      <div className='flex flex-col sm:flex-row items-center text-justify justify-between mb-6 sm:mb-8'>
-        <p className='mt-10 font-in text-base text-justify sm:text-lg md:text-xl font-normal leading-normal text-black tracking-wider'>
+      <div className='flex flex-col sm:flex-row items-center text-justify justify-between mb-4'>
+        <p className='mt-2 font-in text-base text-justify sm:text-lg md:text-xl font-normal leading-normal text-black tracking-wider'>
           Stay ahead of the curve with our expert analysis, industry trends, and
           actionable advice. Our blog offers fresh perspectives on the
           challenges and opportunities in the tech landscape, helping you make
@@ -321,9 +321,9 @@ export default function SwipableCardCarousel () {
           onSlideChange={swiper => setActiveIndex(swiper.activeIndex)}
           breakpoints={{
             320: { slidesPerView: 1, spaceBetween: 8 },
-            640: { slidesPerView: 2, spaceBetween: 15 },
-            768: { slidesPerView: 2.2, spaceBetween: 20 },
-            1024: { slidesPerView: 4, spaceBetween: 30 }
+            640: { slidesPerView: 2, spaceBetween: 12 },
+            768: { slidesPerView: 2.2, spaceBetween: 14 },
+            1024: { slidesPerView: 4, spaceBetween: 16 }
           }}
         >
           {cards.map((card, index) => (
@@ -335,7 +335,7 @@ export default function SwipableCardCarousel () {
                 className={`relative group rounded-[1.5rem] sm:rounded-[2rem] p-4 sm:p-6 md:p-2 shadow-md transition-all duration-300 flex flex-col justify-between h-full w-full overflow-hidden ${
                   hoveredIndex === index
                     ? hoverStyles[index % hoverStyles.length]
-                    : 'bg-blue-950 text-white'
+                    : 'bg-[#091642] text-white'
                 }`}
               >
                 <div className='flex flex-col justify-between h-full p-4'>
@@ -343,8 +343,8 @@ export default function SwipableCardCarousel () {
                     <p
                       className={`inline-flex items-center mb-3 px-4 py-2 text-sm font-INB rounded-full transition-all duration-300 shadow-md self-start ${
                         hoveredIndex === index
-                          ? 'bg-white text-black'
-                          : 'bg-[#e38724] text-white'
+                          ? 'bg-white text-[#091642]'
+                          : 'bg-[#0EA5E9] text-white'
                       } hover:scale-110`}
                     >
                       {card.author || '5 min read'}
@@ -367,8 +367,8 @@ export default function SwipableCardCarousel () {
                       }}
                       className={`mt-6 inline-flex items-center px-4 py-2 text-sm font-jS rounded-full transition-all duration-300 shadow-md self-start ${
                         hoveredIndex === index
-                          ? 'bg-white text-black'
-                          : 'bg-[#f07c22] text-white'
+                          ? 'bg-white text-[#091642]'
+                          : 'bg-[#8B2CF5] text-white'
                       } hover:scale-105`}
                     >
                       Read More
@@ -408,7 +408,7 @@ export default function SwipableCardCarousel () {
                 <h2 className='text-lg sm:text-2xl font-bold font-INB text-slate-900 truncate leading-snug'>
                   {modalContent.title}
                 </h2>
-                <div className='flex items-center gap-2 text-xs sm:text-sm text-orange-600 font-INB mt-0.5'>
+                <div className='flex items-center gap-2 text-xs sm:text-sm text-sky-600 font-INB mt-0.5'>
                   <span>{modalContent.time}</span>
                   {modalContent.author && (
                     <>
@@ -444,13 +444,13 @@ export default function SwipableCardCarousel () {
 
       {/* Navigation + Pagination */}
       {cards.length > 0 && (
-        <div className='flex justify-between items-center mt-6 sm:mt-8 md:mt-10 px-4 sm:px-6'>
+        <div className='flex justify-between items-center mt-4 sm:mt-5 px-4 sm:px-6'>
           <div className='flex items-center gap-2'>
             {cards.map((_, i) => (
               <div
                 key={i}
                 className={`w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full ${
-                  i === activeIndex ? 'bg-orange-400' : 'bg-gray-200'
+                  i === activeIndex ? 'bg-[#0EA5E9]' : 'bg-gray-200'
                 }`}
               />
             ))}
@@ -458,14 +458,14 @@ export default function SwipableCardCarousel () {
           <div className='flex items-center gap-2 sm:gap-3'>
             <button
               onClick={handlePrev}
-              className='bg-orange-400 hover:bg-gray-300 p-1.5 sm:p-2 rounded-full'
+              className='bg-[#0EA5E9] hover:bg-[#7C3AED] p-1.5 sm:p-2 rounded-full transition-colors cursor-pointer'
               aria-label='arrow left'
             >
               <ArrowLeft size={10} className='text-white size-8' />
             </button>
             <button
               onClick={handleNext}
-              className='bg-orange-400 hover:bg-gray-300 p-1.5 sm:p-2 rounded-full'
+              className='bg-[#0EA5E9] hover:bg-[#7C3AED] p-1.5 sm:p-2 rounded-full transition-colors cursor-pointer'
               aria-label='arrow right'
             >
               <ArrowRight size={10} className='text-white size-8' />

@@ -46,7 +46,7 @@ const DesktopSidebar = ({ className, children, ...props }) => {
   return (
     <motion.div
       className={cn(
-        "px-4 py-4 mr-4 hidden md:flex md:flex-col text-[#F07C22] w-[300px] shrink-0 font-INB",
+        "px-4 py-4 mr-4 hidden md:flex md:flex-col text-[#0EA5E9] w-[300px] shrink-0 font-INB",
         className
       )}
       animate={{
@@ -77,7 +77,7 @@ const MobileSidebar = ({ className, children, ...props }) => {
         {...props}
       >
         <IconMenu2
-          className="text-[#F07C22] cursor-pointer"
+          className="text-[#0EA5E9] cursor-pointer"
           size={24}
           onClick={() => setOpen(true)}
         />
@@ -93,7 +93,7 @@ const MobileSidebar = ({ className, children, ...props }) => {
             className="fixed inset-0 bg-blue-950 z-[100] p-10 flex flex-col md:hidden"
           >
             <IconX
-              className="absolute top-6 right-6 text-[#F07C22] cursor-pointer"
+              className="absolute top-6 right-6 text-[#0EA5E9] cursor-pointer"
               size={24}
               onClick={() => setOpen(false)}
             />
@@ -113,7 +113,7 @@ export const SidebarLink = ({ link, className, ...props }) => {
     <a
       href={link.href}
       className={cn(
-        "flex items-center gap-2 py-2 rounded-md px-2 hover:bg-orange-100 transition-all duration-150 font-INB text-orange-300",
+        "flex items-center gap-2 py-2 rounded-md px-2 hover:bg-sky-100 transition-all duration-150 font-INB text-sky-300",
         className
       )}
       {...props}

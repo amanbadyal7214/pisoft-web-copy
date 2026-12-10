@@ -114,7 +114,7 @@ const languagesMap = {
     slug: 'java',
     short: '☕',
     judge0Id: languageMap.java,
-    bgColor: 'bg-orange-600',
+    bgColor: 'bg-blue-600',
     textColor: 'text-white',
     fileName: 'Main.java',
     defaultCode: `public class Main {\n    public static void main(String[] args) {\n        System.out.println("Hello, World!");\n    }\n}`
@@ -520,7 +520,7 @@ export default function CompilerPage() {
             {/* Output Header */}
             <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
               <div className="flex items-center gap-2">
-                <Terminal className="w-4 h-4 text-orange-500" />
+                <Terminal className="w-4 h-4 text-sky-500" />
                 <h3 className="font-INB text-xs text-gray-900 tracking-wide">Output</h3>
               </div>
               <button

@@ -113,12 +113,12 @@ function CareerApply() {
 
       <div className="w-full overflow-hidden">
         <SocialLinks className="hidden lg:block" />
-        <div className="fixed -top-9 left-0 w-full z-50 hidden lg:block">
+        <div className="fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block">
           <AnimatePresence>
             {showAuthButtons && (
               <motion.div
-                initial={{ opacity: 1, y: 40, x: -50 }}
-                exit={{ opacity: 0, y: -50, x: -50 }}
+                initial={{ opacity: 1, y: 0, x: 0 }}
+                exit={{ opacity: 0, y: -30, x: 0 }}
                 transition={{ duration: 0.3 }}
               >
                 <AuthFloatingButtons />
@@ -150,7 +150,7 @@ function CareerApply() {
 
         <section className="flex flex-col md:flex-row pl-3 pt-15 md:pt-30 lg:pt-38 lg:pl-10">
           <div className="w-full lg:w-1/2">
-            <div className="text-xl lg:text-3xl font-INB text-orange-500 mb-2">Apply For Career</div>
+            <div className="text-xl lg:text-3xl font-INB text-sky-500 mb-2">Apply For Career</div>
             <p className="text-black font-in mb-4">Fill this form to apply for a position at our company.</p>
 
             <form onSubmit={handleSubmit} className="space-y-6 bg-gray-50 p-4 rounded-lg shadow-md">
@@ -163,7 +163,7 @@ function CareerApply() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full border-b border-gray-400 bg-transparent focus:outline-none focus:border-orange-500 p-1"
+                  className="w-full border-b border-gray-400 bg-transparent focus:outline-none focus:border-sky-500 p-1"
                 />
               </div>
 
@@ -177,7 +177,7 @@ function CareerApply() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full border-b border-gray-400 bg-transparent focus:outline-none focus:border-orange-500 p-1"
+                  className="w-full border-b border-gray-400 bg-transparent focus:outline-none focus:border-sky-500 p-1"
                 />
               </div>
 
@@ -190,7 +190,7 @@ function CareerApply() {
                   value={formData.contact}
                   onChange={handleChange}
                   required
-                  className="w-full border-b border-gray-400 bg-transparent focus:outline-none focus:border-orange-500 p-1"
+                  className="w-full border-b border-gray-400 bg-transparent focus:outline-none focus:border-sky-500 p-1"
                 />
               </div>
 
@@ -201,7 +201,7 @@ function CareerApply() {
                   value={formData.coverLetter}
                   onChange={handleChange}
                   rows="4"
-                  className="w-full border border-gray-300 bg-transparent focus:outline-none focus:border-orange-500 p-2"
+                  className="w-full border border-gray-300 bg-transparent focus:outline-none focus:border-sky-500 p-2"
                 ></textarea>
               </div>
 
@@ -215,7 +215,7 @@ function CareerApply() {
                   accept=".pdf,.doc,.docx"
                   onChange={handleChange}
                   required
-                  className="w-full border-b border-gray-400 bg-transparent focus:outline-none focus:border-orange-500 p-1"
+                  className="w-full border-b border-gray-400 bg-transparent focus:outline-none focus:border-sky-500 p-1"
                 />
               </div>
 
@@ -228,7 +228,7 @@ function CareerApply() {
 
               <button
                 type="submit"
-                className="bg-orange-500 hover:bg-orange-600 text-white font-INB py-2 px-6 rounded-md tracking-widest"
+                className="bg-sky-500 hover:bg-blue-600 text-white font-INB py-2 px-6 rounded-md tracking-widest"
               >
                 Submit Application
               </button>

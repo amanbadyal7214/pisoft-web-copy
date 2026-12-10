@@ -153,14 +153,14 @@ function BlogDetails() {
                 <meta name="description" content={blogPost.content?.replace(/<[^>]+>/g, '').slice(0, 160)} />
             </Helmet>
 
-            <main className='max-w-screen overflow-hidden text-blue-950 font-IN bg-gray-50 min-h-screen'>
+            <main className='w-full overflow-hidden text-blue-950 font-IN bg-gray-50 min-h-screen'>
                 <SocialLinks className='hidden lg:block' />
-                <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+                <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
                     <AnimatePresence>
                         {showAuthButtons && (
                             <motion.div
-                                initial={{ opacity: 1, y: 40, x: -50 }}
-                                exit={{ opacity: 0, y: -50, x: -50 }}
+                                initial={{ opacity: 1, y: 0, x: 0 }}
+                                exit={{ opacity: 0, y: -30, x: 0 }}
                                 transition={{ duration: 0.3 }}
                             >
                                 <AuthFloatingButtons />
@@ -196,7 +196,7 @@ function BlogDetails() {
                     >
                         {/* Title and Metadata */}
                         <div className='mb-6'>
-                            <p className='text-sm font-semibold uppercase text-orange-600 bg-orange-50 px-3 py-1 rounded-full w-fit mb-3'>
+                            <p className='text-sm font-semibold uppercase text-blue-600 bg-sky-50 px-3 py-1 rounded-full w-fit mb-3'>
                                 {blogPost.blogTechnology?.technologyName || 'Uncategorized'}
                             </p>
                             <span className='text-4xl md:text-5xl font-INB mb-4 text-blue-950 leading-tight'>
@@ -221,7 +221,7 @@ function BlogDetails() {
                         )}
 
                         <div
-                            className='prose max-w-none prose-lg prose-blue-950 prose-h2:font-INB prose-h3:font-INB prose-a:text-orange-600 prose-blockquote:border-l-4 prose-blockquote:border-orange-500 bg-white p-6 rounded-xl shadow-xl shadow-orange-100'
+                            className='prose max-w-none prose-lg prose-blue-950 prose-h2:font-INB prose-h3:font-INB prose-a:text-blue-600 prose-blockquote:border-l-4 prose-blockquote:border-sky-500 bg-white p-6 rounded-xl shadow-xl shadow-sky-100'
                             dangerouslySetInnerHTML={{ __html: blogPost.content }}
                         />
 
@@ -241,18 +241,18 @@ function BlogDetails() {
                     <div className='lg:sticky lg:top-28 self-start'>
 
                         {/* 1. Trending Posts */}
-                        <div className='bg-white p-6 rounded-2xl shadow-xl shadow-orange-100 border border-gray-100 mb-10'>
+                        <div className='bg-white p-6 rounded-2xl shadow-xl shadow-sky-100 border border-gray-100 mb-10'>
                             <div className='text-2xl font-INB text-blue-950 mb-6 border-b pb-3'>
-                                <FaFire className='inline mr-2 text-orange-500' /> Trending Topics
+                                <FaFire className='inline mr-2 text-sky-500' /> Trending Topics
                             </div>
                             <ol className='space-y-4'>
                                 {trendingBlogs.map((blog, index) => (
                                     <li key={blog.id} className='flex gap-2 items-start group cursor-pointer hover:bg-gray-50 rounded-lg transition-colors p-1 -m-1' onClick={() => handleRelatedBlogClick(blog)}>
-                                        <span className='text-xl font-INB text-orange-500 flex-shrink-0'>
+                                        <span className='text-xl font-INB text-sky-500 flex-shrink-0'>
                                             {String(index + 1).padStart(2, '0')}.
                                         </span>
                                         <div className='flex flex-col'>
-                                            <p className='font-semibold text-blue-950 group-hover:text-orange-600 transition-colors line-clamp-2'>
+                                            <p className='font-semibold text-blue-950 group-hover:text-blue-600 transition-colors line-clamp-2'>
                                                 {blog.name}
                                             </p>
                                             <p className='text-xs text-gray-500 mt-1'>
@@ -267,7 +267,7 @@ function BlogDetails() {
                         {/* 2. Categories List (Accordion) */}
                         <div className='bg-white p-4 rounded-2xl shadow-xl shadow-blue-100 border border-gray-100'>
                             <div className='text-2xl font-INB text-blue-950 mb-6 border-b pb-3'>
-                                <FaFilter className='inline mr-2 text-orange-500' /> All Categories
+                                <FaFilter className='inline mr-2 text-sky-500' /> All Categories
                             </div>
                             <ul className='space-y-2'>
                                 {categories.map((cat) => {
@@ -290,13 +290,13 @@ function BlogDetails() {
                                                             e.stopPropagation();
                                                             navigate(`/blogs?category=${createSlug(cat)}`);
                                                         }}
-                                                        className='hover:text-orange-600 transition-colors'
+                                                        className='hover:text-blue-600 transition-colors'
                                                     >
                                                         {cat} ({filteredPosts.length})
                                                     </span>
                                                 </span>
                                                 {/* Icon to show/hide the dropdown */}
-                                                <button className='p-1 flex items-center justify-center text-orange-600'>
+                                                <button className='p-1 flex items-center justify-center text-blue-600'>
                                                     {isActiveDropdown ? <FaAngleDown className='h-4 w-4 transform transition-transform duration-300' /> : <FaAngleRight className='h-4 w-4 transform transition-transform duration-300' />}
                                                 </button>
                                             </div>
@@ -317,7 +317,7 @@ function BlogDetails() {
                                                                 initial={{ opacity: 0, x: -10 }}
                                                                 animate={{ opacity: 1, x: 0 }}
                                                                 transition={{ duration: 0.2, delay: 0.1 }}
-                                                                className='flex items-center gap-2 text-gray-700 hover:text-orange-600 cursor-pointer p-1 rounded-md'
+                                                                className='flex items-center gap-2 text-gray-700 hover:text-blue-600 cursor-pointer p-1 rounded-md'
                                                                 onClick={() => handleRelatedBlogClick(post)}
                                                             >
                                                                 <FaAngleRight className='h-3 w-3 flex-shrink-0' />

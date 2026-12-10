@@ -43,10 +43,10 @@ export const NavBody = ({ children, className, visible }) => {
     <motion.div
       animate={{
         backdropFilter: visible ? 'blur(10px)' : 'blur(0px)',
-        backgroundColor: visible ? '#182B67' : 'rgba(255,255,255,0)',
-        color: visible ? '#ffffff' : '#182B67',
+        backgroundColor: visible ? '#091642' : 'rgba(255,255,255,0)',
+        color: visible ? '#ffffff' : '#091642',
         boxShadow: visible
-          ? '0 4px 8px rgba(85, 163, 221, 0.4)'
+          ? '0 6px 20px rgba(0, 180, 255, 0.25)'
           : '0px 0px 0px rgba(0,0,0,0)'
       }}
       transition={{
@@ -54,7 +54,7 @@ export const NavBody = ({ children, className, visible }) => {
         ease: [0.25, 0.8, 0.25, 1]
       }}
       className={cn(
-        'relative z-[60] hidden w-full max-w-[1200px] flex-row items-center justify-center rounded-full py-6 lg:flex mx-auto transition-all duration-500 ease-in-out',
+        'relative z-[60] hidden w-full max-w-[1150px] flex-row items-center justify-center rounded-full py-5.5 lg:flex mx-auto transition-all duration-500 ease-in-out',
         className
       )}
     >
@@ -106,7 +106,7 @@ export const NavItems = ({ items, className, onItemClick, visible }) => {
               onItemClick && onItemClick()
             }}
             className={cn(
-              'block px-4 py-2 text-sm font-in hover:bg-orange-300 hover:text-blue-950 rounded-full whitespace-nowrap',
+              'block px-4 py-2 text-sm font-in hover:bg-sky-100 hover:text-blue-950 rounded-full whitespace-nowrap',
               visible ? 'text-white' : 'text-blue-950'
             )}
           >
@@ -165,12 +165,20 @@ export const NavItems = ({ items, className, onItemClick, visible }) => {
                 <motion.div
                   layoutId='hovered'
                   className={cn(
-                    'absolute inset-0 h-full w-full rounded-full bg-orange-300 text-blue-950 z-10',
-                    visible ? 'text-blue-950' : 'text-blue-950'
+                    'absolute inset-0 h-full w-full rounded-full z-10',
+                    visible
+                      ? 'bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] text-white'
+                      : 'bg-gradient-to-r from-sky-200 to-violet-200 text-blue-950'
                   )}
                 />
               )}
-              <span className='relative z-20'>
+              <span
+                className={cn(
+                  'relative z-20',
+                  (isHovered || isActive) &&
+                    (visible ? 'text-white font-semibold' : 'text-blue-950 font-semibold')
+                )}
+              >
                 {item.name} {isDropdown && '▾'}
               </span>
             </Link>
@@ -249,7 +257,7 @@ export const MobileNavMenu = ({ children, className, isOpen }) => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className={cn(
-            'absolute inset-0 h-full w-full rounded-full bg-[#FFE0B2]',
+            'absolute inset-0 h-full w-full rounded-full bg-gradient-to-br from-sky-100 to-violet-100',
             className
           )}
         >

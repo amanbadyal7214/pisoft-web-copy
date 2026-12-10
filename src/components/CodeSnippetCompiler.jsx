@@ -197,7 +197,7 @@ export default function CodeSnippetCompiler({
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between px-3 sm:px-4 py-2 bg-[#161b22] border-b border-slate-800 text-xs gap-2">
         <div className="flex items-center gap-2">
-          <span className="w-4 h-4 rounded bg-orange-500 text-white font-INB text-[8px] flex items-center justify-center">
+          <span className="w-4 h-4 rounded bg-sky-500 text-white font-INB text-[8px] flex items-center justify-center">
             &lt;&gt;
           </span>
           <span className="text-slate-300 font-INB truncate">
@@ -265,7 +265,7 @@ export default function CodeSnippetCompiler({
           onChange={(e) => setCode(e.target.value)}
           spellCheck="false"
           rows={Math.max(4, lineNumbers.length)}
-          className="w-full bg-transparent text-slate-100 font-mono focus:outline-none resize-none leading-relaxed border-none p-0 selection:bg-orange-500/30"
+          className="w-full bg-transparent text-slate-100 font-mono focus:outline-none resize-none leading-relaxed border-none p-0 selection:bg-sky-500/30"
         />
       </div>
 
@@ -274,7 +274,7 @@ export default function CodeSnippetCompiler({
         <div className="border-t border-slate-800 bg-[#090d12] p-3 font-mono text-xs">
           <div className="flex items-center justify-between pb-1.5 mb-2 border-b border-slate-800/60">
             <div className="flex items-center gap-2 text-slate-400 font-INB text-[10px] uppercase tracking-wider">
-              <Terminal className="w-3.5 h-3.5 text-orange-400" /> Output Console
+              <Terminal className="w-3.5 h-3.5 text-sky-400" /> Output Console
             </div>
             <div className="flex items-center gap-2 text-[10px]">
               {executionTime && (
@@ -298,7 +298,7 @@ export default function CodeSnippetCompiler({
 
           {isRunning && (
             <div className="flex items-center gap-2 text-slate-400 py-1 italic">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-orange-500" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-500" />
               <span>Compiling and executing code...</span>
             </div>
           )}

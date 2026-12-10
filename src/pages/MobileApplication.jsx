@@ -369,7 +369,7 @@ export default function MobileApplication() {
   ]
 
   return (
-    <main className='overflow-x-hidden w-full max-w-full bg-white font-in text-slate-800 selection:bg-orange-500 selection:text-white'>
+    <main className='overflow-x-hidden w-full max-w-full bg-white font-in text-slate-800 selection:bg-sky-500 selection:text-white'>
       <Helmet>
         <title>Mobile App Development Company | iOS, Android, React Native | Pisoft Mohali</title>
         <meta
@@ -396,7 +396,7 @@ export default function MobileApplication() {
           className='fixed inset-0 flex items-center justify-center z-[9999] bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white'
         >
           <div className='text-center px-4'>
-            <div className='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/20 text-orange-400 text-xs font-bold uppercase tracking-widest mb-3 border border-orange-500/30'>
+            <div className='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 text-sky-400 text-xs font-bold uppercase tracking-widest mb-3 border border-sky-500/30'>
               <Smartphone size={14} />
               <span>Pisoft Mobile Engineering</span>
             </div>
@@ -413,12 +413,12 @@ export default function MobileApplication() {
       {introComplete && (
         <>
           {/* Desktop Navbars */}
-          <div className='fixed -top-9 left-0 w-full z-40 hidden lg:block'>
+          <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-40 hidden lg:block'>
             <AnimatePresence>
               {showAuthButtons && (
                 <motion.div
-                  initial={{ opacity: 1, y: 40, x: -50 }}
-                  exit={{ opacity: 0, y: -50, x: -50 }}
+                  initial={{ opacity: 1, y: 0, x: 0 }}
+                  exit={{ opacity: 0, y: -30, x: 0 }}
                   transition={{ duration: 0.3 }}
                 >
                   <AuthFloatingButtons />
@@ -478,7 +478,7 @@ export default function MobileApplication() {
 
               {/* Translucent Frosted Glass Overlay (Video is clearly visible underneath) */}
               <div className='absolute inset-0 bg-gradient-to-b from-white/30 via-white/18 to-white/35' />
-              <div className='absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-orange-100/15 via-transparent to-transparent pointer-events-none' />
+              <div className='absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-100/15 via-transparent to-transparent pointer-events-none' />
 
               {/* Subtle Tech Hex/Grid Pattern */}
               <div
@@ -498,7 +498,7 @@ export default function MobileApplication() {
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className='inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-orange-700 text-xs font-bold uppercase tracking-wider mb-5 border border-orange-200/90 shadow-sm'
+                className='inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-sky-700 text-xs font-bold uppercase tracking-wider mb-5 border border-sky-200/90 shadow-sm'
               >
                 <span className='relative flex h-2 w-2'>
                   <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75'></span>
@@ -515,7 +515,7 @@ export default function MobileApplication() {
                 className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-INB text-[#182b67] leading-[1.14] sm:leading-[1.10] tracking-tight mb-5 max-w-5xl mx-auto drop-shadow-xs'
               >
                 Engineering High-Performance <br />
-                <span className='text-orange-500'>
+                <span className='text-sky-500'>
                   iOS & Android Mobile Applications
                 </span> <br />
                 for Enterprise Scale
@@ -540,7 +540,7 @@ export default function MobileApplication() {
               >
                 <a
                   href='#project-consultation'
-                  className='w-full sm:w-auto px-8 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-orange-500/25 transition-all flex items-center justify-center gap-2.5 cursor-pointer transform hover:-translate-y-0.5'
+                  className='w-full sm:w-auto px-8 py-3.5 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2.5 cursor-pointer transform hover:-translate-y-0.5'
                 >
                   <span>Start Your Mobile Project / Quote</span>
                   <ArrowRight size={16} />
@@ -550,7 +550,7 @@ export default function MobileApplication() {
                   href='tel:+918288029916'
                   className='w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/95 hover:bg-white text-[#182b67] border border-slate-200/90 font-bold text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center gap-2.5 shadow-sm'
                 >
-                  <PhoneCall size={15} className='text-orange-500' />
+                  <PhoneCall size={15} className='text-sky-500' />
                   <span>Call Architects: +91 82880 29916</span>
                 </a>
               </motion.div>
@@ -567,7 +567,7 @@ export default function MobileApplication() {
                   <span>100% IP & Keystore Ownership</span>
                 </div>
                 <div className='flex items-center gap-2'>
-                  <span className='w-2 h-2 rounded-full bg-orange-500'></span>
+                  <span className='w-2 h-2 rounded-full bg-sky-500'></span>
                   <span>Direct Senior Mohali Engineers</span>
                 </div>
                 <div className='flex items-center gap-2'>
@@ -590,7 +590,7 @@ export default function MobileApplication() {
             <div className='w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12'>
               <div className='flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 sm:mb-6'>
                 <div className='max-w-3xl'>
-                  <span className='text-orange-600 font-bold uppercase tracking-wider text-xs'>
+                  <span className='text-blue-600 font-bold uppercase tracking-wider text-xs'>
                     Core Mobile Stacks
                   </span>
                   <h2 className='text-2xl sm:text-3xl md:text-4xl font-INB text-[#182b67] mt-1'>
@@ -603,7 +603,7 @@ export default function MobileApplication() {
 
                 <a
                   href='#project-consultation'
-                  className='hidden md:inline-flex items-center gap-1.5 text-xs font-bold text-orange-600 hover:text-orange-700 transition'
+                  className='hidden md:inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-sky-700 transition'
                 >
                   <span>Request Architecture Recommendation</span>
                   <ArrowRight size={14} />
@@ -646,28 +646,28 @@ export default function MobileApplication() {
                       return (
                         <div
                           key={pillar.id}
-                          className='p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 hover:border-orange-400 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden'
+                          className='p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 hover:border-sky-400 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden'
                         >
                           {/* Top Brand Orange Accent Bar */}
-                          <div className='absolute top-0 left-0 right-0 h-1.5 bg-orange-500'></div>
+                          <div className='absolute top-0 left-0 right-0 h-1.5 bg-sky-500'></div>
 
                           <div>
                             {/* Top Badge & Icon with Title Side-by-Side */}
                             <div className='flex items-center justify-between gap-2 mb-3 pt-1'>
                               <div className='flex items-center gap-3'>
-                                <div className='w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform'>
+                                <div className='w-11 h-11 rounded-xl bg-sky-100 text-blue-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform'>
                                   <Icon size={22} />
                                 </div>
                                 <h3 className='font-INB text-base sm:text-lg text-[#182b67] leading-snug'>
                                   {pillar.title}
                                 </h3>
                               </div>
-                              <span className='px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-orange-50 border border-orange-200 text-orange-700 font-mono flex-shrink-0'>
+                              <span className='px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-50 border border-sky-200 text-sky-700 font-mono flex-shrink-0'>
                                 {pillar.badge}
                               </span>
                             </div>
 
-                            <p className='text-orange-600/90 text-xs font-semibold mb-3'>
+                            <p className='text-blue-600/90 text-xs font-semibold mb-3'>
                               {pillar.tagline}
                             </p>
 
@@ -698,7 +698,7 @@ export default function MobileApplication() {
 
                           <a
                             href='#project-consultation'
-                            className='w-full py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-INB text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-orange-500/20'
+                            className='w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-sky-500/20'
                           >
                             <span>Build with {pillar.badge}</span>
                             <ArrowRight size={13} className='text-white/80' />
@@ -720,7 +720,7 @@ export default function MobileApplication() {
 
             <div className='relative z-10 w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12'>
               <div className='max-w-4xl mb-5 sm:mb-6 text-center sm:text-left'>
-                <span className='px-3.5 py-1 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/30 text-xs font-bold uppercase tracking-wider inline-block mb-3'>
+                <span className='px-3.5 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 text-xs font-bold uppercase tracking-wider inline-block mb-3'>
                   Mobile Engineering Guarantees
                 </span>
                 <h2 className='text-2xl sm:text-3xl md:text-4xl font-INB text-white mt-1'>
@@ -732,9 +732,9 @@ export default function MobileApplication() {
               </div>
 
               <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6'>
-                <div className='p-5 sm:p-6 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-orange-400/50 hover:bg-white/[0.12] transition-all duration-300 shadow-xl'>
+                <div className='p-5 sm:p-6 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-sky-400/50 hover:bg-white/[0.12] transition-all duration-300 shadow-xl'>
                   <div className='flex items-center gap-3.5 mb-3'>
-                    <div className='w-11 h-11 rounded-xl bg-orange-500/20 text-orange-400 border border-orange-400/30 flex items-center justify-center font-bold shadow-sm flex-shrink-0'>
+                    <div className='w-11 h-11 rounded-xl bg-sky-500/20 text-sky-400 border border-sky-400/30 flex items-center justify-center font-bold shadow-sm flex-shrink-0'>
                       <Lock size={20} />
                     </div>
                     <h3 className='font-INB text-base sm:text-lg text-white leading-snug'>100% IP & Store Handover</h3>
@@ -744,9 +744,9 @@ export default function MobileApplication() {
                   </p>
                 </div>
 
-                <div className='p-5 sm:p-6 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-orange-400/50 hover:bg-white/[0.12] transition-all duration-300 shadow-xl'>
+                <div className='p-5 sm:p-6 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-sky-400/50 hover:bg-white/[0.12] transition-all duration-300 shadow-xl'>
                   <div className='flex items-center gap-3.5 mb-3'>
-                    <div className='w-11 h-11 rounded-xl bg-orange-500/20 text-orange-400 border border-orange-400/30 flex items-center justify-center font-bold shadow-sm flex-shrink-0'>
+                    <div className='w-11 h-11 rounded-xl bg-sky-500/20 text-sky-400 border border-sky-400/30 flex items-center justify-center font-bold shadow-sm flex-shrink-0'>
                       <Building2 size={20} />
                     </div>
                     <h3 className='font-INB text-base sm:text-lg text-white leading-snug'>Direct Mohali Mobile Engineers</h3>
@@ -756,9 +756,9 @@ export default function MobileApplication() {
                   </p>
                 </div>
 
-                <div className='p-5 sm:p-6 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-orange-400/50 hover:bg-white/[0.12] transition-all duration-300 shadow-xl'>
+                <div className='p-5 sm:p-6 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-sky-400/50 hover:bg-white/[0.12] transition-all duration-300 shadow-xl'>
                   <div className='flex items-center gap-3.5 mb-3'>
-                    <div className='w-11 h-11 rounded-xl bg-orange-500/20 text-orange-400 border border-orange-400/30 flex items-center justify-center font-bold shadow-sm flex-shrink-0'>
+                    <div className='w-11 h-11 rounded-xl bg-sky-500/20 text-sky-400 border border-sky-400/30 flex items-center justify-center font-bold shadow-sm flex-shrink-0'>
                       <Award size={20} />
                     </div>
                     <h3 className='font-INB text-base sm:text-lg text-white leading-snug'>App Store & Play Store Guarantee</h3>
@@ -768,9 +768,9 @@ export default function MobileApplication() {
                   </p>
                 </div>
 
-                <div className='p-5 sm:p-6 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-orange-400/50 hover:bg-white/[0.12] transition-all duration-300 shadow-xl'>
+                <div className='p-5 sm:p-6 rounded-2xl bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-sky-400/50 hover:bg-white/[0.12] transition-all duration-300 shadow-xl'>
                   <div className='flex items-center gap-3.5 mb-3'>
-                    <div className='w-11 h-11 rounded-xl bg-orange-500/20 text-orange-400 border border-orange-400/30 flex items-center justify-center font-bold shadow-sm flex-shrink-0'>
+                    <div className='w-11 h-11 rounded-xl bg-sky-500/20 text-sky-400 border border-sky-400/30 flex items-center justify-center font-bold shadow-sm flex-shrink-0'>
                       <Workflow size={20} />
                     </div>
                     <h3 className='font-INB text-base sm:text-lg text-white leading-snug'>2-Week Sprints & TestFlight</h3>
@@ -789,12 +789,12 @@ export default function MobileApplication() {
           <section id='project-consultation' className='py-6 sm:py-8 bg-gradient-to-b from-white via-[#182b67]/5 to-slate-50 border-b border-slate-200'>
             <div className='w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12'>
               <div className='text-center max-w-4xl mx-auto mb-5 sm:mb-6'>
-                <span className='inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 text-orange-700 border border-orange-200 mb-2'>
+                <span className='inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-100 text-sky-700 border border-sky-200 mb-2'>
                   Technical Discovery Call
                 </span>
                 <h2 className='text-2xl sm:text-3xl md:text-4xl font-INB text-[#182b67] leading-tight'>
                   Initiate Your Mobile App Project Discovery <br />
-                  <span className='text-orange-500'>Direct with Software Architects in Mohali</span>
+                  <span className='text-sky-500'>Direct with Software Architects in Mohali</span>
                 </h2>
                 <p className='text-slate-600 mt-2 text-sm sm:text-base'>
                   Submit your mobile application requirements below. We provide thorough architecture reviews, device compatibility maps, sprint horizon estimates, and an NDA-backed consultation within 24 hours.
@@ -843,7 +843,7 @@ export default function MobileApplication() {
                               onChange={handleFormChange}
                               required
                               placeholder='e.g. Alok Verma'
-                              className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 text-sm outline-none transition'
+                              className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 text-sm outline-none transition'
                             />
                           </div>
                           <div>
@@ -857,7 +857,7 @@ export default function MobileApplication() {
                               onChange={handleFormChange}
                               required
                               placeholder='alok@company.com'
-                              className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 text-sm outline-none transition'
+                              className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 text-sm outline-none transition'
                             />
                           </div>
                         </div>
@@ -874,7 +874,7 @@ export default function MobileApplication() {
                               onChange={handleFormChange}
                               required
                               placeholder='+91 98765 43210'
-                              className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 text-sm outline-none transition'
+                              className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 text-sm outline-none transition'
                             />
                           </div>
                           <div>
@@ -887,7 +887,7 @@ export default function MobileApplication() {
                               value={formData.organization}
                               onChange={handleFormChange}
                               placeholder='Global Ventures Inc.'
-                              className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 text-sm outline-none transition'
+                              className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 text-sm outline-none transition'
                             />
                           </div>
                         </div>
@@ -901,7 +901,7 @@ export default function MobileApplication() {
                               name='productionTechnologyId'
                               value={formData.productionTechnologyId}
                               onChange={handleFormChange}
-                              className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 text-sm outline-none transition bg-white'
+                              className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 text-sm outline-none transition bg-white'
                             >
                               {(categoryOptions.length > 0
                                 ? categoryOptions
@@ -921,7 +921,7 @@ export default function MobileApplication() {
                               name='timeline'
                               value={formData.timeline}
                               onChange={handleFormChange}
-                              className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 text-sm outline-none transition bg-white'
+                              className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 text-sm outline-none transition bg-white'
                             >
                               <option>Within 4-8 Weeks</option>
                               <option>Within 2-3 Months</option>
@@ -941,11 +941,11 @@ export default function MobileApplication() {
                             value={formData.message}
                             onChange={handleFormChange}
                             placeholder='Tell us about your target OS versions, required device features (GPS, camera, BLE, push notifications, offline mode), and backend API readiness...'
-                            className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 text-sm outline-none transition resize-none'
+                            className='w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 text-sm outline-none transition resize-none'
                           ></textarea>
                         </div>
 
-                        <label className='flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-orange-300 transition cursor-pointer select-none'>
+                        <label className='flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-300 transition cursor-pointer select-none'>
                           <input
                             type='checkbox'
                             checked={isConfirmed}
@@ -954,7 +954,7 @@ export default function MobileApplication() {
                               if (e.target.checked && formError) setFormError('')
                             }}
                             required
-                            className='mt-0.5 w-4 h-4 rounded border-slate-300 text-orange-500 accent-orange-500 focus:ring-orange-500 cursor-pointer flex-shrink-0'
+                            className='mt-0.5 w-4 h-4 rounded border-slate-300 text-sky-500 accent-sky-500 focus:ring-sky-500 cursor-pointer flex-shrink-0'
                           />
                           <span className='text-xs text-slate-600 leading-relaxed'>
                             I confirm that the project details provided above are accurate and consent to Pisoft Informatics contacting me regarding this technical consultation.
@@ -964,7 +964,7 @@ export default function MobileApplication() {
                         <button
                           type='submit'
                           disabled={formSubmitting || !isConfirmed}
-                          className='w-full py-3.5 px-6 rounded-xl bg-orange-500 hover:bg-orange-600 disabled:bg-orange-300 disabled:cursor-not-allowed text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-md shadow-orange-500/25 transition cursor-pointer flex items-center justify-center gap-2'
+                          className='w-full py-3.5 px-6 rounded-xl bg-sky-500 hover:bg-blue-600 disabled:bg-sky-300 disabled:cursor-not-allowed text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-md shadow-sky-500/25 transition cursor-pointer flex items-center justify-center gap-2'
                         >
                           {formSubmitting ? (
                             <span>Submitting Mobile Scope...</span>
@@ -983,7 +983,7 @@ export default function MobileApplication() {
                 {/* Direct Engineering Channel Card (5 Cols) */}
                 <div className='lg:col-span-5 rounded-2xl sm:rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#182b67] via-[#122254] to-[#0c1636] border border-[#182b67]/60 shadow-xl shadow-[#182b67]/20 text-white flex flex-col justify-between'>
                   <div>
-                    <span className='px-3 py-1 rounded-full bg-orange-500 text-white text-[10px] font-bold uppercase tracking-wider shadow-xs'>
+                    <span className='px-3 py-1 rounded-full bg-sky-500 text-white text-[10px] font-bold uppercase tracking-wider shadow-xs'>
                       Mohali Mobile Center
                     </span>
                     <h3 className='text-xl sm:text-2xl font-INB mt-3 mb-2 text-white'>
@@ -995,31 +995,31 @@ export default function MobileApplication() {
 
                     <div className='space-y-4 mb-6'>
                       <div className='flex items-start gap-3.5'>
-                        <div className='w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-400/30 flex items-center justify-center text-orange-400 flex-shrink-0'>
+                        <div className='w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-400 flex-shrink-0'>
                           <PhoneCall size={18} />
                         </div>
                         <div>
                           <div className='text-[11px] text-blue-200/70 uppercase tracking-wider'>Direct Engineering Line</div>
-                          <a href='tel:+918288029916' className='text-sm sm:text-base font-bold text-white hover:text-orange-400 transition'>
+                          <a href='tel:+918288029916' className='text-sm sm:text-base font-bold text-white hover:text-sky-400 transition'>
                             +91 82880 29916
                           </a>
                         </div>
                       </div>
 
                       <div className='flex items-start gap-3.5'>
-                        <div className='w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-400/30 flex items-center justify-center text-orange-400 flex-shrink-0'>
+                        <div className='w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-400 flex-shrink-0'>
                           <Mail size={18} />
                         </div>
                         <div>
                           <div className='text-[11px] text-blue-200/70 uppercase tracking-wider'>Technical Inquiries</div>
-                          <a href='mailto:info@pisoftinformatics.com' className='text-sm sm:text-base font-bold text-white hover:text-orange-400 transition'>
+                          <a href='mailto:info@pisoftinformatics.com' className='text-sm sm:text-base font-bold text-white hover:text-sky-400 transition'>
                             info@pisoftinformatics.com
                           </a>
                         </div>
                       </div>
 
                       <div className='flex items-start gap-3.5'>
-                        <div className='w-10 h-10 rounded-xl bg-orange-500/20 border border-orange-400/30 flex items-center justify-center text-orange-400 flex-shrink-0'>
+                        <div className='w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-400 flex-shrink-0'>
                           <Building2 size={18} />
                         </div>
                         <div>
@@ -1051,7 +1051,7 @@ export default function MobileApplication() {
               <div className='grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start w-full'>
                 {/* Left Column: Context & Support Card */}
                 <div className='lg:col-span-4'>
-                  <span className='text-orange-600 font-bold uppercase tracking-wider text-xs'>
+                  <span className='text-blue-600 font-bold uppercase tracking-wider text-xs'>
                     Executive Answers
                   </span>
                   <h2 className='text-2xl sm:text-3xl md:text-4xl font-INB text-[#182b67] mt-1 mb-2'>
@@ -1061,19 +1061,19 @@ export default function MobileApplication() {
                     Straightforward answers about mobile code ownership, App Store & Google Play submission, device performance, and post-launch OS maintenance.
                   </p>
 
-                  <div className='p-5 sm:p-6 rounded-2xl bg-orange-50/50 border border-orange-200/60'>
+                  <div className='p-5 sm:p-6 rounded-2xl bg-sky-50/50 border border-sky-200/60'>
                     <h4 className='font-INB text-sm text-[#182b67] mb-1'>Need direct mobile clarification?</h4>
                     <p className='text-xs text-slate-500 mb-4'>Speak directly with our senior mobile software engineering team in Mohali.</p>
                     <a
                       href='tel:+918288029916'
-                      className='w-full py-2.5 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-INB text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 mb-2.5 shadow-md shadow-orange-500/20'
+                      className='w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs uppercase tracking-wider transition flex items-center justify-center gap-2 mb-2.5 shadow-md shadow-sky-500/20'
                     >
                       <PhoneCall size={14} />
                       <span>+91 82880 29916</span>
                     </a>
                     <a
                       href='#project-consultation'
-                      className='w-full py-2.5 px-4 rounded-xl bg-white hover:bg-orange-50 text-[#182b67] hover:text-orange-600 font-bold text-xs uppercase tracking-wider border border-orange-200 transition flex items-center justify-center gap-2'
+                      className='w-full py-2.5 px-4 rounded-xl bg-white hover:bg-sky-50 text-[#182b67] hover:text-blue-600 font-bold text-xs uppercase tracking-wider border border-sky-200 transition flex items-center justify-center gap-2'
                     >
                       <span>Submit Mobile RFP</span>
                     </a>
@@ -1087,19 +1087,19 @@ export default function MobileApplication() {
                     return (
                       <div
                         key={index}
-                        className='rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden transition-colors hover:border-orange-400'
+                        className='rounded-xl sm:rounded-2xl border border-slate-200 overflow-hidden transition-colors hover:border-sky-400'
                       >
                         <button
                           onClick={() => setOpenFaq(isOpen ? null : index)}
                           className='w-full py-2.5 sm:py-3 px-4 sm:px-5 text-left flex items-center justify-between gap-4 bg-white hover:bg-slate-50 transition cursor-pointer'
                         >
-                          <span className={`font-INB text-xs sm:text-sm md:text-[15px] ${isOpen ? 'text-orange-600' : 'text-slate-800'}`}>
+                          <span className={`font-INB text-xs sm:text-sm md:text-[15px] ${isOpen ? 'text-blue-600' : 'text-slate-800'}`}>
                             {faq.q}
                           </span>
                           <ChevronDown
                             size={16}
                             className={`text-slate-500 flex-shrink-0 transition-transform duration-300 ${
-                              isOpen ? 'rotate-180 text-orange-500' : ''
+                              isOpen ? 'rotate-180 text-sky-500' : ''
                             }`}
                           />
                         </button>

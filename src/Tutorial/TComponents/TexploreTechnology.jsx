@@ -82,7 +82,7 @@ const SECTIONS = [
       {
         name: 'Hibernate',
         tag: 'ORM',
-        tagBg: 'bg-amber-500/10 text-amber-600 border-amber-200/50',
+        tagBg: 'bg-violet-600/10 text-violet-700 border-violet-200/50',
         desc: 'Object-relational mapping for Java applications',
         icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg'
       },
@@ -96,7 +96,7 @@ const SECTIONS = [
       {
         name: 'Java Streams',
         tag: 'Core Java',
-        tagBg: 'bg-orange-500/10 text-orange-600 border-orange-200/50',
+        tagBg: 'bg-sky-500/10 text-blue-600 border-sky-200/50',
         desc: 'Process collections of objects functionally',
         icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg'
       },
@@ -138,7 +138,7 @@ const SECTIONS = [
       {
         name: 'PHPUnit',
         tag: 'Testing',
-        tagBg: 'bg-amber-500/10 text-amber-600 border-amber-200/50',
+        tagBg: 'bg-violet-600/10 text-violet-700 border-violet-200/50',
         desc: 'Unit testing framework for PHP',
         icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg'
       },
@@ -172,14 +172,14 @@ export default function ModernExploreTechnologies () {
     <section className='py-10 bg-slate-50/70 text-slate-800 font-sans relative overflow-hidden'>
       {/* Background Subtle Grid & Light Orbs */}
       <div className='absolute inset-0 bg-[linear-gradient(to_right,#e2e8f0_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f0_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-40 pointer-events-none' />
-      <div className='absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-80 bg-gradient-to-r from-orange-200/30 via-amber-200/20 to-blue-200/30 rounded-full blur-3xl pointer-events-none' />
+      <div className='absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-80 bg-gradient-to-r from-sky-200/30 via-violet-200/20 to-blue-200/30 rounded-full blur-3xl pointer-events-none' />
 
       <div className='max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10'>
         {/* Search & Filter Header Section */}
         <div className='flex flex-col items-center mb-12'>
           <div className='text-center max-w-2xl mx-auto mb-8'>
             <h2 className='text-3xl sm:text-4xl font-INB text-slate-900 tracking-tight'>
-              Explore <span className='text-orange-600'>Technologies</span>
+              Explore <span className='text-blue-600'>Technologies</span>
             </h2>
 
             <p className='mt-3 text-slate-500 text-sm sm:text-base leading-relaxed'>
@@ -194,7 +194,7 @@ export default function ModernExploreTechnologies () {
             animate={{ opacity: 1, y: 0 }}
             className='w-full max-w-xl relative mb-6'
           >
-            <div className='relative flex items-center bg-white/80 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-all focus-within:ring-2 focus-within:ring-orange-500/20 focus-within:border-orange-500 focus-within:bg-white'>
+            <div className='relative flex items-center bg-white/80 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-sm hover:border-slate-300 transition-all focus-within:ring-2 focus-within:ring-sky-500/20 focus-within:border-sky-500 focus-within:bg-white'>
               <Search className='w-5 h-5 text-slate-400 ml-4 shrink-0' />
               <input
                 type='text'
@@ -223,14 +223,14 @@ export default function ModernExploreTechnologies () {
                   onClick={() => setActiveCategory(cat.id)}
                   className={`relative flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 ${
                     isActive
-                      ? 'text-white shadow-md shadow-orange-500/20'
+                      ? 'text-white shadow-md shadow-sky-500/20'
                       : 'bg-white/80 backdrop-blur-sm text-slate-600 border border-slate-200/70 hover:bg-white hover:border-slate-300'
                   }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId='activeFilterBg'
-                      className='absolute inset-0 bg-gradient-to-r from-orange-500 to-orange-600 rounded-xl'
+                      className='absolute inset-0 bg-gradient-to-r from-sky-500 to-blue-600 rounded-xl'
                       transition={{
                         type: 'spring',
                         stiffness: 380,
@@ -290,7 +290,7 @@ export default function ModernExploreTechnologies () {
 
                   <a
                     href={`#${section.id}`}
-                    className='group inline-flex items-center gap-1 text-xs font-INB text-orange-600 hover:text-orange-700 transition-colors'
+                    className='group inline-flex items-center gap-1 text-xs font-INB text-blue-600 hover:text-sky-700 transition-colors'
                   >
                     View All
                     <ArrowRight className='w-3.5 h-3.5 group-hover:translate-x-1 transition-transform' />
@@ -310,12 +310,12 @@ export default function ModernExploreTechnologies () {
                         className='bg-white rounded-2xl border border-slate-200/80 p-4 flex flex-col justify-between hover:shadow-xl hover:shadow-slate-200/50 hover:border-slate-300 transition-all duration-300 group/card relative overflow-hidden'
                       >
                         {/* Top Accent Line */}
-                        <div className='absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-orange-500 to-amber-500 opacity-0 group-hover/card:opacity-100 transition-opacity' />
+                        <div className='absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-sky-500 to-violet-600 opacity-0 group-hover/card:opacity-100 transition-opacity' />
 
                         <div>
                           {/* Header: Icon, Name & Tag */}
                           <div className='flex items-start gap-3 mb-3'>
-                            <div className='w-11 h-11 rounded-xl bg-slate-50 border border-slate-100 p-2.5 flex items-center justify-center shrink-0 group-hover/card:scale-105 group-hover/card:bg-orange-50/50 transition-all'>
+                            <div className='w-11 h-11 rounded-xl bg-slate-50 border border-slate-100 p-2.5 flex items-center justify-center shrink-0 group-hover/card:scale-105 group-hover/card:bg-sky-50/50 transition-all'>
                               <img
                                 src={item.icon}
                                 alt={item.name}
@@ -323,7 +323,7 @@ export default function ModernExploreTechnologies () {
                               />
                             </div>
                             <div className='min-w-0 flex-1'>
-                              <h4 className='font-INB text-sm text-slate-900 group-hover/card:text-orange-600 transition-colors truncate'>
+                              <h4 className='font-INB text-sm text-slate-900 group-hover/card:text-blue-600 transition-colors truncate'>
                                 {item.name}
                               </h4>
                               <span
@@ -342,7 +342,7 @@ export default function ModernExploreTechnologies () {
 
                         {/* Footer Stats & Action Button */}
                         <div>
-                          <button className='w-full inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-slate-50 group-hover/card:bg-orange-600 text-slate-700 group-hover/card:text-white text-xs font-INB transition-all duration-200'>
+                          <button className='w-full inline-flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-slate-50 group-hover/card:bg-blue-600 text-slate-700 group-hover/card:text-white text-xs font-INB transition-all duration-200'>
                             <span>Start Learning</span>
                             <ArrowRight className='w-3.5 h-3.5 group-hover/card:translate-x-1 transition-transform' />
                           </button>
@@ -366,10 +366,10 @@ export default function ModernExploreTechnologies () {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className='mt-14 bg-gradient-to-r from-orange-500/10 via-amber-500/5 to-transparent rounded-2xl border border-orange-200/60 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 backdrop-blur-sm'
+          className='mt-14 bg-gradient-to-r from-sky-500/10 via-violet-600/5 to-transparent rounded-2xl border border-sky-200/60 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4 backdrop-blur-sm'
         >
           <div className='flex items-center gap-4 text-center sm:text-left'>
-            <div className='w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-orange-500/20'>
+            <div className='w-12 h-12 rounded-2xl bg-sky-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-sky-500/20'>
               <Sparkles className='w-6 h-6' />
             </div>
             <div>
@@ -382,7 +382,7 @@ export default function ModernExploreTechnologies () {
             </div>
           </div>
 
-          <button className='px-5 py-2.5 bg-orange-600 hover:bg-orange-700 active:scale-95 text-white font-INB text-xs sm:text-sm rounded-xl shadow-md shadow-orange-600/20 transition-all shrink-0 flex items-center gap-2'>
+          <button className='px-5 py-2.5 bg-blue-600 hover:bg-sky-700 active:scale-95 text-white font-INB text-xs sm:text-sm rounded-xl shadow-md shadow-blue-600/20 transition-all shrink-0 flex items-center gap-2'>
             Request Technology <ArrowRight className='w-4 h-4' />
           </button>
         </motion.div>

@@ -68,7 +68,7 @@ function ProjectDrawer ({ project, onClose }) {
               <button
                 onClick={onClose}
                 aria-label='Close drawer'
-                className='w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 hover:bg-orange-100 hover:text-orange-600 text-slate-500 transition-colors'
+                className='w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 hover:bg-sky-100 hover:text-blue-600 text-slate-500 transition-colors'
               >
                 <svg xmlns='http://www.w3.org/2000/svg' className='w-4 h-4' fill='none' viewBox='0 0 24 24' stroke='currentColor' strokeWidth={2.5}>
                   <path strokeLinecap='round' strokeLinejoin='round' d='M6 18L18 6M6 6l12 12' />
@@ -101,7 +101,7 @@ function ProjectDrawer ({ project, onClose }) {
                 </h2>
 
                 {/* Divider */}
-                <div className='w-12 h-1 rounded-full bg-orange-500 mb-4' />
+                <div className='w-12 h-1 rounded-full bg-sky-500 mb-4' />
 
                 {/* Description */}
                 <div className='mb-6'>
@@ -135,7 +135,7 @@ function ProjectDrawer ({ project, onClose }) {
                       href={project.website_url}
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='flex items-center justify-center gap-2 w-full py-3 px-4 bg-orange-500 hover:bg-orange-600 text-white font-bold text-sm rounded-xl transition-all shadow-md shadow-orange-200'
+                      className='flex items-center justify-center gap-2 w-full py-3 px-4 bg-sky-500 hover:bg-blue-600 text-white font-bold text-sm rounded-xl transition-all shadow-md shadow-sky-200'
                     >
                       <svg xmlns='http://www.w3.org/2000/svg' className='w-4 h-4' fill='none' viewBox='0 0 24 24' stroke='currentColor' strokeWidth={2}>
                         <path strokeLinecap='round' strokeLinejoin='round' d='M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14' />
@@ -341,11 +341,11 @@ function AllProjects () {
       </Suspense>
 
       {/* Navbar */}
-      <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+      <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
         <AnimatePresence>
           {showAuthButtons && (
             <motion.div
-              initial={{ opacity: 1, y: 40 }}
+              initial={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -50 }}
               transition={{ duration: 0.3 }}
             >
@@ -417,21 +417,21 @@ function AllProjects () {
             </svg>
 
             {/* Soft Glow Blobs */}
-            <div className='absolute top-0 left-0 w-[400px] h-[400px] bg-orange-200/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none' />
-            <div className='absolute bottom-10 right-10 w-[350px] h-[350px] bg-orange-300/20 rounded-full blur-3xl pointer-events-none' />
+            <div className='absolute top-0 left-0 w-[400px] h-[400px] bg-sky-200/20 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2 pointer-events-none' />
+            <div className='absolute bottom-10 right-10 w-[350px] h-[350px] bg-sky-300/20 rounded-full blur-3xl pointer-events-none' />
 
             <div className='relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-36 md:pt-40 grid grid-cols-1 md:grid-cols-2 gap-10 items-center'>
               {/* Left Text */}
               <div className='text-center md:text-left'>
-                <div className='inline-flex items-center gap-2 bg-orange-100/80 border border-orange-200 rounded-full px-4 py-1.5 mb-6'>
-                  <span className='text-xs font-INB tracking-wide text-orange-800'>
+                <div className='inline-flex items-center gap-2 bg-sky-100/80 border border-sky-200 rounded-full px-4 py-1.5 mb-6'>
+                  <span className='text-xs font-INB tracking-wide text-sky-800'>
                     Our Portfolio
                   </span>
                 </div>
 
                 <h1 className='text-4xl md:text-6xl lg:text-6xl font-INB mb-6 leading-[1.1] text-slate-900'>
                   Our Client <br />  
-                  <span className='text-orange-500'>Masterpieces</span>
+                  <span className='text-sky-500'>Masterpieces</span>
                 </h1>
 
                 <p className='text-slate-600 text-base md:text-lg max-w-lg mx-auto md:mx-0 font-in mb-8 leading-relaxed'>
@@ -461,7 +461,7 @@ function AllProjects () {
 
               {/* Right — Framed Dashboard Preview */}
               <div className='flex items-center justify-center relative'>
-                <div className='relative w-full max-w-lg bg-white p-1 md:p-2 rounded-2xl shadow-[0_20px_50px_rgba(249,115,22,0.15)] border border-slate-100'>
+                <div className='relative w-full max-w-lg bg-white p-1 md:p-2 rounded-2xl shadow-[0_20px_50px_rgba(14, 165, 233,0.15)] border border-slate-100'>
                   <div className='overflow-hidden rounded-xl bg-slate-900 aspect-[18/10] relative group'>
                     <img
                       src='./client.jfif'
@@ -500,7 +500,7 @@ function AllProjects () {
                 Our Completed Projects
               </h2>
               <svg
-                className='w-48 md:w-64 h-3 mt-1.5 text-orange-500'
+                className='w-48 md:w-64 h-3 mt-1.5 text-sky-500'
                 viewBox='0 0 200 12'
                 fill='none'
                 xmlns='http://www.w3.org/2000/svg'
@@ -551,7 +551,7 @@ function AllProjects () {
                     onClick={() => setActiveTab(tab.id)}
                     className={`px-6 py-2.5 rounded-full font-INB text-xs md:text-sm transition-all duration-300 ${
                       activeTab === tab.id
-                        ? 'bg-orange-500 text-white shadow-lg scale-105'
+                        ? 'bg-sky-500 text-white shadow-lg scale-105'
                         : 'bg-white text-blue-950 border border-blue-100 hover:bg-blue-50 shadow-sm'
                     }`}
                   >
@@ -564,7 +564,7 @@ function AllProjects () {
               <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
                 {projectsToRender.map((project, index) => {
                   // Alternate pure Blue & Orange accent backgrounds for top photo frame cutout
-                  const accentColors = ['bg-orange-300/50', 'bg-orange-300/50']
+                  const accentColors = ['bg-sky-300/50', 'bg-sky-300/50']
                   const currentAccent =
                     accentColors[index % accentColors.length]
 
@@ -576,7 +576,7 @@ function AllProjects () {
                       transition={{ duration: 0.3, delay: (index % 4) * 0.05 }}
                       viewport={{ once: true }}
                       onClick={() => setSelectedProject(project)}
-                      className='group bg-white rounded-2xl overflow-hidden hover:shadow-xl hover:border-orange-500/50 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 cursor-pointer'
+                      className='group bg-white rounded-2xl overflow-hidden hover:shadow-xl hover:border-sky-500/50 transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 cursor-pointer'
                     >
                       {/* Exact Photo Frame from Reference (Top-Left & Bottom-Right Arch Cutout) */}
                       <div
@@ -603,7 +603,7 @@ function AllProjects () {
                           )}
 
                           {/* Title */}
-                          <h3 className='text-xs md:text-sm font-bold text-slate-900 mb-1 leading-snug group-hover:text-orange-500 transition-colors line-clamp-1'>
+                          <h3 className='text-xs md:text-sm font-bold text-slate-900 mb-1 leading-snug group-hover:text-sky-500 transition-colors line-clamp-1'>
                             {project.caption || 'Client Project'}
                           </h3>
 
@@ -622,7 +622,7 @@ function AllProjects () {
                               target='_blank'
                               rel='noopener noreferrer'
                               onClick={e => e.stopPropagation()}
-                              className='flex-1 py-1.5 px-2 bg-orange-500 hover:bg-orange-600 text-white font-bold text-[10px] rounded-lg text-center transition-all shadow-sm'
+                              className='flex-1 py-1.5 px-2 bg-sky-500 hover:bg-blue-600 text-white font-bold text-[10px] rounded-lg text-center transition-all shadow-sm'
                             >
                               Visit Site &rarr;
                             </a>

@@ -137,10 +137,10 @@ export function SidebarDemo() {
       <div className='relative flex w-full min-h-screen font-INB bg-white'>
 
         {/* Navigation Layers (Omitted for brevity, same as original) */}
-        <div className='fixed -top-9 left-0 w-full z-50 hidden lg:block'>
+        <div className='fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block'>
             <AnimatePresence>
                 {showAuthButtons && (
-                <motion.div initial={{ opacity: 1, y: 40, x: -50 }} exit={{ opacity: 0, y: -50, x: -50 }} transition={{ duration: 0.3 }}>
+                <motion.div initial={{ opacity: 1, y: 0, x: 0 }} exit={{ opacity: 0, y: -30, x: 0 }} transition={{ duration: 0.3 }}>
                     <AuthFloatingButtons />
                 </motion.div>
                 )}
@@ -186,8 +186,8 @@ export function SidebarDemo() {
                       className={cn(
                         'cursor-pointer px-2 py-2 rounded-md transition-all duration-200 text-white flex items-center gap-2',
                         tech.id === activeTechId
-                          ? 'bg-orange-100 text-blue-950 font-semibold'
-                          : 'hover:bg-orange-100 hover:text-blue-950'
+                          ? 'bg-sky-100 text-blue-950 font-semibold'
+                          : 'hover:bg-sky-100 hover:text-blue-950'
                       )}
                     />
                   ))
@@ -240,8 +240,8 @@ export function SidebarDemo() {
                     //   })
                     // }
                   >
-                    <div className='text-lg font-in text-orange-400 mb-2'>{topic.topicTitle}</div>
-                    <div className='pl-4 border-l border-orange-300'>
+                    <div className='text-lg font-in text-sky-400 mb-2'>{topic.topicTitle}</div>
+                    <div className='pl-4 border-l border-sky-300'>
                       {topic.subTopics.map((sub, idx) => (
                         <motion.div
                           key={idx}
@@ -273,13 +273,13 @@ export function SidebarDemo() {
                 <motion.div onClick={e => e.stopPropagation()} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className='bg-white rounded-lg max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-lg'>
                     <div className='text-xl font-bold text-blue-950 mb-4'>{modalContent.title}</div>
                     <p className='text-base text-blue-950 whitespace-pre-wrap mb-6' dangerouslySetInnerHTML={{ __html: modalContent.explanation }} />
-                    <button onClick={closeModal} className='mt-6 px-4 py-2 bg-orange-400 text-white rounded hover:bg-orange-500 transition'>Close</button>
+                    <button onClick={closeModal} className='mt-6 px-4 py-2 bg-sky-400 text-white rounded hover:bg-sky-500 transition'>Close</button>
                 </motion.div>
              </div>
         )}
       </div>
 
-      <section className='w-screen overflow-hidden'>
+      <section className='w-full overflow-hidden'>
         <Footer />
       </section>
     </main>

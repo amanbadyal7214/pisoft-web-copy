@@ -618,16 +618,16 @@ export default function RegistrationForm() {
   const activeSectorObj = VISUAL_SECTORS.find((s) => s.id === selectedSectorCard) || VISUAL_SECTORS[0];
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans antialiased overflow-x-clip selection:bg-orange-500 selection:text-white">
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans antialiased overflow-x-clip selection:bg-sky-500 selection:text-white">
       <ScrollToHashElement />
       <SocialLinks className="hidden lg:block" />
       <ScrollButtons />
 
       {/* Navigation */}
-      <div className="fixed -top-9 left-0 w-full z-50 hidden lg:block">
+      <div className="fixed top-0 left-0 w-full pt-2 px-4 xl:px-8 z-50 hidden lg:block">
         <AnimatePresence>
           {showAuthButtons && (
-            <motion.div initial={{ opacity: 1, y: 40 }} exit={{ opacity: 0, y: -50 }}>
+            <motion.div initial={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -50 }}>
               <AuthFloatingButtons />
             </motion.div>
           )}
@@ -653,9 +653,9 @@ export default function RegistrationForm() {
             <motion.div
               initial={{ opacity: 0, y: -15 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-100 text-orange-700 border border-orange-200 text-xs font-bold uppercase tracking-wider mb-3.5 shadow-xs"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold uppercase tracking-wider mb-3.5 shadow-xs"
             >
-              <Sparkles size={14} className="text-orange-600" />
+              <Sparkles size={14} className="text-blue-600" />
               <span>Pisoft Cloud Hub • Enterprise Licensing & Staging Console</span>
             </motion.div>
 
@@ -667,7 +667,7 @@ export default function RegistrationForm() {
               className="text-3xl sm:text-4xl md:text-5xl font-INB text-[#182b67] tracking-tight leading-[1.18] sm:leading-[1.14] mb-3.5"
             >
               Configure Your Enterprise ERP <br />
-              <span className="text-orange-500">Live Modular Deployment & Pricing</span>
+              <span className="text-sky-500">Live Modular Deployment & Pricing</span>
             </motion.h1>
 
             <motion.p
@@ -690,7 +690,7 @@ export default function RegistrationForm() {
                 <div className="text-[10px] sm:text-[11px] text-slate-500 font-medium">Active Deployments</div>
               </div>
               <div className="p-3 rounded-2xl bg-white border border-slate-200/90 shadow-xs text-center">
-                <div className="font-INB text-base sm:text-lg text-orange-600">100%</div>
+                <div className="font-INB text-base sm:text-lg text-blue-600">100%</div>
                 <div className="text-[10px] sm:text-[11px] text-slate-500 font-medium">Git Code Ownership</div>
               </div>
               <div className="p-3 rounded-2xl bg-white border border-slate-200/90 shadow-xs text-center">
@@ -706,12 +706,12 @@ export default function RegistrationForm() {
                 onClick={() => setStep(1)}
                 className={`flex-1 flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   step === 1
-                    ? 'bg-orange-500 text-white shadow-md shadow-orange-500/25'
+                    ? 'bg-sky-500 text-white shadow-md shadow-sky-500/25'
                     : 'text-[#182b67] hover:bg-slate-100'
                 }`}
               >
                 <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black ${
-                  step === 1 ? 'bg-white text-orange-600' : 'bg-slate-200 text-slate-700'
+                  step === 1 ? 'bg-white text-blue-600' : 'bg-slate-200 text-slate-700'
                 }`}>
                   1
                 </div>
@@ -729,12 +729,12 @@ export default function RegistrationForm() {
                 disabled={!businessNature}
                 className={`flex-1 flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
                   step === 2
-                    ? 'bg-orange-500 text-white shadow-md shadow-orange-500/25'
+                    ? 'bg-sky-500 text-white shadow-md shadow-sky-500/25'
                     : 'text-[#182b67] hover:bg-slate-100'
                 }`}
               >
                 <div className={`w-6 h-6 rounded-full flex items-center justify-center text-xs font-black ${
-                  step === 2 ? 'bg-white text-orange-600' : 'bg-slate-200 text-slate-700'
+                  step === 2 ? 'bg-white text-blue-600' : 'bg-slate-200 text-slate-700'
                 }`}>
                   2
                 </div>
@@ -774,7 +774,7 @@ export default function RegistrationForm() {
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-100">
                   <div>
-                    <span className="text-orange-600 font-bold uppercase tracking-wider text-xs">
+                    <span className="text-blue-600 font-bold uppercase tracking-wider text-xs">
                       Step 1 • Visual Sector Selector
                     </span>
                     <h2 className="text-xl sm:text-2xl font-INB text-[#182b67] mt-0.5">
@@ -786,7 +786,7 @@ export default function RegistrationForm() {
                   </div>
 
                   <div className="flex items-center gap-2 self-start sm:self-auto">
-                    <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 text-orange-700 border border-orange-200">
+                    <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-100 text-sky-700 border border-sky-200">
                       Active: {activeSectorObj.tag}
                     </span>
                   </div>
@@ -804,26 +804,26 @@ export default function RegistrationForm() {
                         onClick={() => handleSelectVisualSector(sector)}
                         className={`group p-4 rounded-2xl border-2 transition-all duration-200 cursor-pointer flex flex-col justify-between relative overflow-hidden ${
                           isSelected
-                            ? 'bg-orange-50/50 border-orange-500 shadow-md ring-2 ring-orange-500/10'
+                            ? 'bg-sky-50/50 border-sky-500 shadow-md ring-2 ring-sky-500/10'
                             : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-sm'
                         }`}
                       >
                         {/* Selected Checkmark Badge */}
                         {isSelected && (
-                          <div className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-orange-500 text-white flex items-center justify-center shadow-xs">
+                          <div className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-sky-500 text-white flex items-center justify-center shadow-xs">
                             <Check size={12} strokeWidth={3} />
                           </div>
                         )}
 
                         <div>
                           <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 transition-colors ${
-                            isSelected ? 'bg-orange-500 text-white' : 'bg-[#182b67]/10 text-[#182b67] group-hover:bg-[#182b67] group-hover:text-white'
+                            isSelected ? 'bg-sky-500 text-white' : 'bg-[#182b67]/10 text-[#182b67] group-hover:bg-[#182b67] group-hover:text-white'
                           }`}>
                             <Icon size={20} />
                           </div>
 
                           <h3 className={`font-INB text-xs sm:text-sm leading-snug mb-1.5 ${
-                            isSelected ? 'text-orange-700' : 'text-[#182b67]'
+                            isSelected ? 'text-sky-700' : 'text-[#182b67]'
                           }`}>
                             {sector.name}
                           </h3>
@@ -834,10 +834,10 @@ export default function RegistrationForm() {
                         </div>
 
                         <div className="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] font-bold">
-                          <span className={isSelected ? 'text-orange-600' : 'text-slate-400'}>
+                          <span className={isSelected ? 'text-blue-600' : 'text-slate-400'}>
                             {sector.tag}
                           </span>
-                          <span className={isSelected ? 'text-orange-600 font-extrabold' : 'text-slate-400'}>
+                          <span className={isSelected ? 'text-blue-600 font-extrabold' : 'text-slate-400'}>
                             {isSelected ? 'SELECTED ●' : 'SELECT →'}
                           </span>
                         </div>
@@ -852,11 +852,11 @@ export default function RegistrationForm() {
                     <img
                       src={activeSectorObj.image}
                       alt={activeSectorObj.name}
-                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover object-top border-2 border-orange-400/60 shadow-md flex-shrink-0"
+                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover object-top border-2 border-sky-400/60 shadow-md flex-shrink-0"
                     />
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="px-2 py-0.5 rounded-full bg-orange-500 text-white text-[10px] font-bold uppercase tracking-wider">
+                        <span className="px-2 py-0.5 rounded-full bg-sky-500 text-white text-[10px] font-bold uppercase tracking-wider">
                           Ready for Deployment
                         </span>
                         <span className="text-emerald-400 text-xs font-bold flex items-center gap-1">
@@ -876,7 +876,7 @@ export default function RegistrationForm() {
                   <button
                     type="button"
                     onClick={handleStepProceed}
-                    className="w-full md:w-auto px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-INB text-xs uppercase tracking-wider shadow-lg shadow-orange-500/25 transition-all flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer"
+                    className="w-full md:w-auto px-6 py-3 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs uppercase tracking-wider shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer"
                   >
                     <span>Proceed to Modules</span>
                     <ArrowRight size={15} />
@@ -891,12 +891,12 @@ export default function RegistrationForm() {
                   <div>
                     <div className="flex items-center justify-between pb-3.5 mb-5 border-b border-slate-100">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-lg bg-sky-100 text-blue-600 flex items-center justify-center">
                           <Building2 size={16} />
                         </div>
                         <h3 className="font-INB text-base text-[#182b67]">Enterprise Profile</h3>
                       </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full border border-orange-200">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">
                         Section 01
                       </span>
                     </div>
@@ -962,7 +962,7 @@ export default function RegistrationForm() {
                   </div>
 
                   <div className="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-[11px] text-slate-500">
-                    <Lock size={12} className="text-orange-500" />
+                    <Lock size={12} className="text-sky-500" />
                     <span>Information encrypted and strictly confidential under corporate NDA.</span>
                   </div>
                 </div>
@@ -972,12 +972,12 @@ export default function RegistrationForm() {
                   <div>
                     <div className="flex items-center justify-between pb-3.5 mb-5 border-b border-slate-100">
                       <div className="flex items-center gap-2.5">
-                        <div className="w-8 h-8 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-lg bg-sky-100 text-blue-600 flex items-center justify-center">
                           <MapPin size={16} />
                         </div>
                         <h3 className="font-INB text-base text-[#182b67]">Registered Operating Territory</h3>
                       </div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-orange-600 bg-orange-50 px-2 py-0.5 rounded-full border border-orange-200">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-blue-600 bg-sky-50 px-2 py-0.5 rounded-full border border-sky-200">
                         Section 02
                       </span>
                     </div>
@@ -1117,7 +1117,7 @@ export default function RegistrationForm() {
                   type="button"
                   disabled={!businessNature || isLoadingModules}
                   onClick={handleStepProceed}
-                  className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-orange-500 hover:bg-orange-600 disabled:bg-slate-300 text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-orange-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer transform hover:-translate-y-0.5"
+                  className="w-full sm:w-auto px-8 py-4 rounded-2xl bg-sky-500 hover:bg-blue-600 disabled:bg-slate-300 text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer transform hover:-translate-y-0.5"
                 >
                   {isLoadingModules ? (
                     <span>Loading Modular Matrix...</span>
@@ -1148,7 +1148,7 @@ export default function RegistrationForm() {
                 <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs">
                   <button
                     onClick={() => setStep(1)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#182b67] hover:text-orange-600 transition cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#182b67] hover:text-blue-600 transition cursor-pointer"
                   >
                     <ChevronLeft size={16} />
                     <span>Back to Organization Profile</span>
@@ -1156,7 +1156,7 @@ export default function RegistrationForm() {
 
                   <div className="flex items-center gap-2">
                     <span className="text-xs text-slate-500">Active Sector:</span>
-                    <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-orange-100 text-orange-700 border border-orange-200">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-700 border border-sky-200">
                       {businessNatureLabel || "Enterprise Solution"}
                     </span>
                   </div>
@@ -1168,7 +1168,7 @@ export default function RegistrationForm() {
                   <div className="bg-[#182b67] p-5 sm:p-6 rounded-3xl text-white shadow-md relative overflow-hidden">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
                       <div>
-                        <div className="text-orange-400 font-bold uppercase tracking-wider text-[11px] mb-0.5">
+                        <div className="text-sky-400 font-bold uppercase tracking-wider text-[11px] mb-0.5">
                           Enterprise Solution Architecture
                         </div>
                         <h3 className="font-INB text-lg sm:text-xl text-white">
@@ -1181,12 +1181,12 @@ export default function RegistrationForm() {
 
                       <div className="flex items-center gap-2.5 flex-wrap">
                         <div className="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs font-bold text-white flex items-center gap-2">
-                          <Layers size={14} className="text-orange-400" />
+                          <Layers size={14} className="text-sky-400" />
                           <span>{totalSelectedCount} of {totalModuleCount} Active</span>
                         </div>
                         <button
                           onClick={() => setExpandAllGroups(!expandAllGroups)}
-                          className="px-3 py-1.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-400/40 text-xs font-bold text-orange-200 transition cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs font-bold text-sky-200 transition cursor-pointer"
                         >
                           {expandAllGroups ? "Collapse Groups" : "Expand Groups"}
                         </button>
@@ -1203,7 +1203,7 @@ export default function RegistrationForm() {
                           onClick={() => setModuleFilterTab("all")}
                           className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                             moduleFilterTab === "all"
-                              ? 'bg-orange-500 text-white shadow-xs'
+                              ? 'bg-sky-500 text-white shadow-xs'
                               : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                           }`}
                         >
@@ -1214,7 +1214,7 @@ export default function RegistrationForm() {
                           onClick={() => setModuleFilterTab("selected")}
                           className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                             moduleFilterTab === "selected"
-                              ? 'bg-orange-500 text-white shadow-xs'
+                              ? 'bg-sky-500 text-white shadow-xs'
                               : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                           }`}
                         >
@@ -1225,7 +1225,7 @@ export default function RegistrationForm() {
                           onClick={() => setModuleFilterTab("mandatory")}
                           className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
                             moduleFilterTab === "mandatory"
-                              ? 'bg-orange-500 text-white shadow-xs'
+                              ? 'bg-sky-500 text-white shadow-xs'
                               : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                           }`}
                         >
@@ -1247,7 +1247,7 @@ export default function RegistrationForm() {
                             selectAll(fetchedModules);
                             setSelectedModules(allOnes);
                           }}
-                          className="text-xs font-bold text-orange-600 hover:text-orange-700 transition cursor-pointer"
+                          className="text-xs font-bold text-blue-600 hover:text-sky-700 transition cursor-pointer"
                         >
                           + Select All
                         </button>
@@ -1266,7 +1266,7 @@ export default function RegistrationForm() {
                             resetToMandatory(fetchedModules);
                             setSelectedModules(mandatoryOnly);
                           }}
-                          className="text-xs font-bold text-slate-500 hover:text-orange-600 transition cursor-pointer flex items-center gap-1"
+                          className="text-xs font-bold text-slate-500 hover:text-blue-600 transition cursor-pointer flex items-center gap-1"
                         >
                           <RotateCcw size={12} />
                           <span>Reset Core</span>
@@ -1282,7 +1282,7 @@ export default function RegistrationForm() {
                         placeholder="Search capabilities (e.g. Profile, Ledger, Invoicing, Attendance, Inventory)..."
                         value={moduleSearchQuery}
                         onChange={(e) => setModuleSearchQuery(e.target.value)}
-                        className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm outline-none focus:border-orange-500 focus:bg-white focus:ring-2 focus:ring-orange-500/20 transition"
+                        className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm outline-none focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-500/20 transition"
                       />
                     </div>
                   </div>
@@ -1292,7 +1292,7 @@ export default function RegistrationForm() {
                     <div className="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-xs">
                       <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
                         <div className="flex items-center gap-2">
-                          <Sparkles size={16} className="text-orange-500" />
+                          <Sparkles size={16} className="text-sky-500" />
                           <h4 className="font-INB text-sm text-[#182b67]">Base & Single-Feature Modules</h4>
                         </div>
                         <span className="text-[11px] text-slate-500 font-semibold">
@@ -1340,17 +1340,17 @@ export default function RegistrationForm() {
                 <div className="bg-gradient-to-br from-[#182b67] via-[#101e4a] to-[#0c1636] text-white rounded-3xl p-6 sm:p-7 border border-[#182b67]/60 shadow-xl relative overflow-hidden">
                   
                   {/* Subtle Orange Glow */}
-                  <div className="absolute top-0 right-0 w-48 h-48 bg-orange-500/10 rounded-full blur-2xl pointer-events-none" />
+                  <div className="absolute top-0 right-0 w-48 h-48 bg-sky-500/10 rounded-full blur-2xl pointer-events-none" />
 
                   <div className="relative z-10">
                     <div className="flex items-center justify-between mb-4">
                       <div className="flex items-center gap-2">
-                        <div className="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 border border-orange-400/30 flex items-center justify-center">
+                        <div className="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 border border-sky-400/30 flex items-center justify-center">
                           <Receipt size={16} />
                         </div>
                         <h4 className="font-INB text-sm uppercase tracking-wider text-white">Deployment Console</h4>
                       </div>
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-orange-500 text-white shadow-xs">
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-500 text-white shadow-xs">
                         Live Quote
                       </span>
                     </div>
@@ -1375,7 +1375,7 @@ export default function RegistrationForm() {
                           onClick={() => setDeploymentMode("cloud")}
                           className={`py-2 px-2.5 rounded-xl text-xs font-bold transition-all text-center cursor-pointer ${
                             deploymentMode === "cloud"
-                              ? 'bg-orange-500 text-white shadow-xs'
+                              ? 'bg-sky-500 text-white shadow-xs'
                               : 'bg-white/10 text-blue-200 hover:bg-white/15'
                           }`}
                         >
@@ -1387,7 +1387,7 @@ export default function RegistrationForm() {
                           onClick={() => setDeploymentMode("onpremise")}
                           className={`py-2 px-2.5 rounded-xl text-xs font-bold transition-all text-center cursor-pointer ${
                             deploymentMode === "onpremise"
-                              ? 'bg-orange-500 text-white shadow-xs'
+                              ? 'bg-sky-500 text-white shadow-xs'
                               : 'bg-white/10 text-blue-200 hover:bg-white/15'
                           }`}
                         >
@@ -1414,7 +1414,7 @@ export default function RegistrationForm() {
                       </div>
                       <div className="flex justify-between items-center text-blue-100/80">
                         <span>Source Code Handover & Git IP</span>
-                        <span className="font-bold text-orange-400">100% Perpetual</span>
+                        <span className="font-bold text-sky-400">100% Perpetual</span>
                       </div>
                     </div>
 
@@ -1423,7 +1423,7 @@ export default function RegistrationForm() {
                       <button
                         onClick={handleFinalize}
                         disabled={isProcessing}
-                        className="w-full py-4 px-4 rounded-xl bg-orange-500 hover:bg-orange-600 disabled:bg-orange-400 text-white font-INB text-xs uppercase tracking-wider shadow-lg shadow-orange-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer transform hover:-translate-y-0.5 disabled:transform-none"
+                        className="w-full py-4 px-4 rounded-xl bg-sky-500 hover:bg-blue-600 disabled:bg-sky-400 text-white font-INB text-xs uppercase tracking-wider shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer transform hover:-translate-y-0.5 disabled:transform-none"
                       >
                         <ShieldCheck size={16} />
                         <span>{isProcessing ? "Processing Security Check..." : "Finalize & Secure Deployment"}</span>
@@ -1454,7 +1454,7 @@ export default function RegistrationForm() {
                 <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs">
                   <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center">
+                      <div className="w-8 h-8 rounded-lg bg-sky-100 text-blue-600 flex items-center justify-center">
                         <Layers size={16} />
                       </div>
                       <div>
@@ -1462,7 +1462,7 @@ export default function RegistrationForm() {
                         <p className="text-[11px] text-slate-500">Live capability composition</p>
                       </div>
                     </div>
-                    <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-orange-50 text-orange-700 border border-orange-200">
+                    <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">
                       {totalSelectedCount} Active
                     </span>
                   </div>
@@ -1475,9 +1475,9 @@ export default function RegistrationForm() {
                         {selectedModulesList.filter((m) => m.mandatoryModule).length} Modules
                       </div>
                     </div>
-                    <div className="p-2.5 rounded-xl bg-orange-50/60 border border-orange-200/70 text-center">
-                      <div className="text-[10px] font-bold text-orange-600 uppercase tracking-wider">Custom Add-ons</div>
-                      <div className="text-xs font-INB text-orange-700 mt-0.5">
+                    <div className="p-2.5 rounded-xl bg-sky-50/60 border border-sky-200/70 text-center">
+                      <div className="text-[10px] font-bold text-blue-600 uppercase tracking-wider">Custom Add-ons</div>
+                      <div className="text-xs font-INB text-sky-700 mt-0.5">
                         {selectedModulesList.filter((m) => !m.mandatoryModule).length} Modules
                       </div>
                     </div>
@@ -1496,7 +1496,7 @@ export default function RegistrationForm() {
                           className="flex items-center justify-between p-2 rounded-xl bg-slate-50/80 hover:bg-slate-100 border border-slate-100 transition group"
                         >
                           <div className="flex items-center gap-2 min-w-0">
-                            <div className="w-1.5 h-1.5 rounded-full bg-orange-500 flex-shrink-0" />
+                            <div className="w-1.5 h-1.5 rounded-full bg-sky-500 flex-shrink-0" />
                             <span className="font-semibold text-slate-700 truncate" title={mod.name}>
                               {mod.name}
                             </span>
@@ -1558,13 +1558,13 @@ export default function RegistrationForm() {
                   <div className="space-y-3 relative before:absolute before:left-3 before:top-2 before:bottom-2 before:w-0.5 before:bg-slate-200">
                     {/* Phase 1 */}
                     <div className="flex items-start gap-3 relative">
-                      <div className="w-6 h-6 rounded-full bg-orange-500 text-white flex items-center justify-center text-[10px] font-black flex-shrink-0 z-10 shadow-xs">
+                      <div className="w-6 h-6 rounded-full bg-sky-500 text-white flex items-center justify-center text-[10px] font-black flex-shrink-0 z-10 shadow-xs">
                         1
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center justify-between">
                           <h5 className="font-INB text-xs text-[#182b67]">Private Cloud Sandbox</h5>
-                          <span className="text-[10px] font-bold text-orange-600 bg-orange-50 px-1.5 py-0.2 rounded">Day 01</span>
+                          <span className="text-[10px] font-bold text-blue-600 bg-sky-50 px-1.5 py-0.2 rounded">Day 01</span>
                         </div>
                         <p className="text-[11px] text-slate-500 leading-tight mt-0.5">
                           Dedicated AWS staging instance initialized with root administrative credentials.
@@ -1633,7 +1633,7 @@ export default function RegistrationForm() {
 
                   <div className="space-y-3 text-xs">
                     <div className="flex items-start gap-2.5">
-                      <Code2 size={16} className="text-orange-500 flex-shrink-0 mt-0.5" />
+                      <Code2 size={16} className="text-sky-500 flex-shrink-0 mt-0.5" />
                       <div>
                         <div className="font-bold text-[#182b67]">100% Code & Database Ownership</div>
                         <div className="text-[11px] text-slate-500 leading-tight mt-0.5">
@@ -1643,7 +1643,7 @@ export default function RegistrationForm() {
                     </div>
 
                     <div className="flex items-start gap-2.5">
-                      <Receipt size={16} className="text-orange-500 flex-shrink-0 mt-0.5" />
+                      <Receipt size={16} className="text-sky-500 flex-shrink-0 mt-0.5" />
                       <div>
                         <div className="font-bold text-[#182b67]">Indian Statutory GST Compliance</div>
                         <div className="text-[11px] text-slate-500 leading-tight mt-0.5">
@@ -1653,7 +1653,7 @@ export default function RegistrationForm() {
                     </div>
 
                     <div className="flex items-start gap-2.5">
-                      <Database size={16} className="text-orange-500 flex-shrink-0 mt-0.5" />
+                      <Database size={16} className="text-sky-500 flex-shrink-0 mt-0.5" />
                       <div>
                         <div className="font-bold text-[#182b67]">Dedicated Mohali Engineering SLA</div>
                         <div className="text-[11px] text-slate-500 leading-tight mt-0.5">
@@ -1682,7 +1682,7 @@ export default function RegistrationForm() {
                       href="tel:+918288029916"
                       className="py-2.5 px-3 rounded-xl bg-[#182b67] hover:bg-[#122254] text-white text-xs font-bold transition flex items-center justify-center gap-2 shadow-xs cursor-pointer"
                     >
-                      <PhoneCall size={14} className="text-orange-400" />
+                      <PhoneCall size={14} className="text-sky-400" />
                       <span>Call Architect</span>
                     </a>
 
@@ -1755,7 +1755,7 @@ export default function RegistrationForm() {
                       setShowConfirmation(false);
                       window.location.href = "/";
                     }}
-                    className="w-full sm:w-auto px-6 py-3 bg-orange-500 hover:bg-orange-600 text-white font-INB text-xs uppercase tracking-wider rounded-xl transition shadow-md shadow-orange-500/20"
+                    className="w-full sm:w-auto px-6 py-3 bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs uppercase tracking-wider rounded-xl transition shadow-md shadow-sky-500/20"
                   >
                     Return to Homepage
                   </button>
@@ -1789,15 +1789,15 @@ function CompactModuleTile({ module, isSelected, toggleModule }) {
       onClick={() => toggleModule(module, !isSelected)}
       className={`group relative p-2.5 sm:p-3 rounded-xl border transition-all duration-150 cursor-pointer flex items-center justify-between gap-2.5 select-none ${
         isSelected
-          ? 'bg-orange-50/70 border-orange-400 shadow-2xs ring-1 ring-orange-500/10'
-          : 'bg-white border-slate-200 hover:border-orange-300 hover:bg-slate-50/50'
+          ? 'bg-sky-50/70 border-sky-400 shadow-2xs ring-1 ring-sky-500/10'
+          : 'bg-white border-slate-200 hover:border-sky-300 hover:bg-slate-50/50'
       }`}
     >
       <div className="flex items-center gap-2.5 min-w-0">
         <div
           className={`w-4 h-4 rounded flex items-center justify-center flex-shrink-0 transition-colors ${
             isSelected
-              ? 'bg-orange-500 text-white'
+              ? 'bg-sky-500 text-white'
               : 'bg-slate-100 border border-slate-300 text-transparent group-hover:border-slate-400'
           }`}
         >
@@ -1823,7 +1823,7 @@ function CompactModuleTile({ module, isSelected, toggleModule }) {
         </div>
       </div>
 
-      <span className="font-mono text-[11px] font-bold text-orange-600 flex-shrink-0">
+      <span className="font-mono text-[11px] font-bold text-blue-600 flex-shrink-0">
         ₹{Number(module.price).toLocaleString('en-IN')}
       </span>
     </div>
@@ -1867,8 +1867,8 @@ function ModuleGroupCard({ group, selectedModules, toggleModule, defaultExpanded
             }}
             className={`w-5 h-5 rounded-md flex items-center justify-center cursor-pointer transition-colors flex-shrink-0 ${
               isSelected
-                ? 'bg-orange-500 text-white'
-                : 'bg-white border-2 border-slate-300 hover:border-orange-400'
+                ? 'bg-sky-500 text-white'
+                : 'bg-white border-2 border-slate-300 hover:border-sky-400'
             }`}
           >
             {isSelected && <Check size={13} strokeWidth={3} />}
@@ -1880,7 +1880,7 @@ function ModuleGroupCard({ group, selectedModules, toggleModule, defaultExpanded
                 {group.name}
               </h4>
               {group.mandatoryModule && (
-                <span className="text-[9px] bg-orange-100 text-orange-700 font-bold px-2 py-0.5 rounded-full border border-orange-200">
+                <span className="text-[9px] bg-sky-100 text-sky-700 font-bold px-2 py-0.5 rounded-full border border-sky-200">
                   Core Mandatory
                 </span>
               )}
@@ -1888,7 +1888,7 @@ function ModuleGroupCard({ group, selectedModules, toggleModule, defaultExpanded
             <div className="text-[11px] text-slate-500 flex items-center gap-2 mt-0.5">
               <span>{allGroupItems.length - 1} Capabilities</span>
               <span>•</span>
-              <span className="text-orange-600 font-bold">
+              <span className="text-blue-600 font-bold">
                 {selectedCount} Active
               </span>
             </div>
@@ -1896,7 +1896,7 @@ function ModuleGroupCard({ group, selectedModules, toggleModule, defaultExpanded
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="font-mono text-xs sm:text-sm font-bold text-orange-600 hidden sm:inline">
+          <span className="font-mono text-xs sm:text-sm font-bold text-blue-600 hidden sm:inline">
             ₹{Number(group.price).toLocaleString('en-IN')}
           </span>
           <button
@@ -1905,7 +1905,7 @@ function ModuleGroupCard({ group, selectedModules, toggleModule, defaultExpanded
           >
             <ChevronDown
               size={18}
-              className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-orange-500' : ''}`}
+              className={`transition-transform duration-200 ${isOpen ? 'rotate-180 text-sky-500' : ''}`}
             />
           </button>
         </div>
@@ -1956,7 +1956,7 @@ function SubGroupCluster({ sub, selectedModules, toggleModule }) {
         >
           <div
             className={`w-4 h-4 rounded flex items-center justify-center flex-shrink-0 transition-colors ${
-              isSelected ? 'bg-orange-500 text-white' : 'bg-white border border-slate-300'
+              isSelected ? 'bg-sky-500 text-white' : 'bg-white border border-slate-300'
             }`}
           >
             {isSelected && <Check size={11} strokeWidth={3} />}
@@ -1970,7 +1970,7 @@ function SubGroupCluster({ sub, selectedModules, toggleModule }) {
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="font-mono text-xs font-bold text-orange-600">
+          <span className="font-mono text-xs font-bold text-blue-600">
             ₹{Number(sub.price).toLocaleString('en-IN')}
           </span>
           {sub.children && sub.children.length > 0 && (
@@ -1980,7 +1980,7 @@ function SubGroupCluster({ sub, selectedModules, toggleModule }) {
             >
               <ChevronDown
                 size={15}
-                className={`transition-transform duration-200 ${isSubOpen ? 'rotate-180 text-orange-500' : ''}`}
+                className={`transition-transform duration-200 ${isSubOpen ? 'rotate-180 text-sky-500' : ''}`}
               />
             </button>
           )}
@@ -2018,7 +2018,7 @@ function ModernInputField({ icon, label, error, ...props }) {
           className={`w-full py-3 pl-10 pr-3.5 rounded-xl border text-xs sm:text-sm outline-none transition bg-white ${
             error
               ? 'border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
-              : 'border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20'
+              : 'border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20'
           }`}
           {...props}
         />
@@ -2042,7 +2042,7 @@ function ModernSelectField({ label, icon, options = [], value, onChange, disable
           className={`w-full py-3 pl-10 pr-9 rounded-xl border text-xs sm:text-sm outline-none appearance-none transition bg-white cursor-pointer disabled:opacity-50 disabled:bg-slate-50 ${
             error
               ? 'border-rose-400 focus:border-rose-500 focus:ring-2 focus:ring-rose-500/20'
-              : 'border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20'
+              : 'border-slate-200 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20'
           }`}
           value={value}
           onChange={onChange}

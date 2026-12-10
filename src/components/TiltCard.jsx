@@ -121,7 +121,7 @@ export default function TiltedCard({
 
       {showTooltip && (
         <motion.figcaption
-          className="pointer-events-none absolute left-0 top-0 rounded-[8px] bg-amber-600 px-[10px] py-[4px] text-[15px] text-white opacity-0 z-[3] hidden sm:block"
+          className="pointer-events-none absolute left-0 top-0 rounded-[8px] bg-violet-700 px-[10px] py-[4px] text-[15px] text-white opacity-0 z-[3] hidden sm:block"
           style={{
             x,
             y,
