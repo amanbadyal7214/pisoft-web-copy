@@ -539,9 +539,9 @@ export default function Firstt() {
       {/* Marquee */}
       <div className='pt-1'>
         <div className='text-sky-600'>
-          <span className='block text-center mt-1 ml-0 xl:ml-230 text-lg font-medium'>
+          {/* <span className='block text-center mt-1 ml-0 xl:ml-230 text-lg font-medium'>
             Many More...
-          </span>
+          </span> */}
         </div>
         <div className='text-center font-INB pt-1 text-md md:text-2xl text-[#091642]'>
           A Few of our Projects

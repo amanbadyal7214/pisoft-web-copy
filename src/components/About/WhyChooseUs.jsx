@@ -74,11 +74,11 @@ const WhyUs = () => {
         <div className='grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center'>
           {/* Left Visual & Headline */}
           <MotionDiv
-            initial={{ opacity: 0, x: -24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: false, amount: 0.15 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
-            className='lg:col-span-5 flex flex-col gap-4 2xl:gap-5'
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.12 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className='lg:col-span-5 flex flex-col gap-4 2xl:gap-5 will-change-transform'
           >
             <div className='inline-flex w-fit items-center gap-2 rounded-full bg-sky-50 border border-sky-200/80 px-3.5 py-1 text-xs 2xl:text-sm font-bold uppercase tracking-wider text-[#0EA5E9]'>
               <Sparkles className='h-3.5 w-3.5' />
@@ -138,12 +138,16 @@ const WhyUs = () => {
               return (
                 <MotionDiv
                   key={feature.id || index}
-                  initial={{ opacity: 0, y: 24, scale: 0.97 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: false, amount: 0.15 }}
-                  transition={{ duration: 0.4, delay: index * 0.08 }}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{
+                    duration: 0.45,
+                    delay: Math.min(index * 0.06, 0.24),
+                    ease: [0.22, 1, 0.36, 1]
+                  }}
                   whileHover={{ y: -4 }}
-                  className='group rounded-2xl bg-white border border-slate-200/80 p-5 2xl:p-6 shadow-[0_12px_30px_-15px_rgba(15,23,42,0.06)] hover:shadow-[0_20px_45px_-15px_rgba(9,22,66,0.14)] hover:border-sky-200 transition-all duration-300 flex flex-col justify-between gap-4'
+                  className='group rounded-2xl bg-white border border-slate-200/80 p-5 2xl:p-6 shadow-[0_12px_30px_-15px_rgba(15,23,42,0.06)] hover:shadow-[0_20px_45px_-15px_rgba(9,22,66,0.14)] hover:border-sky-200 transition-[box-shadow,border-color] duration-300 will-change-transform flex flex-col justify-between gap-4'
                 >
                   <div className='flex items-center justify-between'>
                     <div

@@ -337,7 +337,12 @@ export default function ERPSolutions() {
         title: platform.name || platform.subHeading || '',
         badge: platform.heading || 'Enterprise ERP',
         image: formatPlatformImage(
-          platform.image,
+          platform.imagePath || platform.image,
+          platform.imageContentType,
+          theme?.mainImage || '/erp3.webp'
+        ),
+        imagePath: formatPlatformImage(
+          platform.imagePath || platform.image,
           platform.imageContentType,
           theme?.mainImage || '/erp3.webp'
         ),
@@ -368,12 +373,12 @@ export default function ERPSolutions() {
         borderColor: theme?.borderColor || 'border-sky-200',
         textColor: theme?.textColor || 'text-[#0EA5E9]',
         mainImage: formatPlatformImage(
-          platform.image,
+          platform.imagePath || platform.image,
           platform.imageContentType,
           theme?.mainImage || '/erp3.webp'
         ),
         subImage: formatPlatformImage(
-          platform.image,
+          platform.imagePath || platform.image,
           platform.imageContentType,
           theme?.subImage || '/erp3.webp'
         ),
@@ -853,33 +858,33 @@ export default function ERPSolutions() {
                           const el = document.getElementById('industry-suites')
                           if (el) el.scrollIntoView({ behavior: 'smooth' })
                         }}
-                        className='group cursor-pointer rounded-2xl relative overflow-hidden min-h-[260px] sm:min-h-[290px] border border-slate-200 hover:border-sky-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between p-4.5 sm:p-5'
+                        className='group cursor-pointer rounded-2xl relative overflow-hidden bg-[#091642] border border-slate-200 hover:border-sky-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between'
                       >
-                        {/* Full-Height Photographic Visual */}
-                        <img
-                          src={card.image}
-                          alt={card.title}
-                          className='absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700'
-                          loading='lazy'
-                        />
-                        {/* Contrast Gradient Overlay */}
-                        <div className='absolute inset-0 bg-gradient-to-t from-blue-950/95 via-blue-950/50 to-black/25 pointer-events-none' />
-
-                        {/* Top Badge */}
-                        <div className='relative z-10 flex items-center justify-between'>
-                          <span className='px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 backdrop-blur-md text-blue-950 border border-white/60 shadow-xs'>
-                            {card.badge}
-                          </span>
+                        {/* Compact Responsive Full-Image Header (No Crop) */}
+                        <div className='relative w-full h-36 sm:h-40 bg-slate-950/90 overflow-hidden flex items-center justify-center p-2'>
+                          <img
+                            src={card.imagePath}
+                            alt={card.title}
+                            className='w-full h-full object-contain block group-hover:scale-105 transition-transform duration-700'
+                            loading='lazy'
+                          />
+                          <div className='absolute top-2.5 left-2.5 z-10'>
+                            <span className='px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 backdrop-blur-md text-blue-950 border border-white/60 shadow-xs'>
+                              {card.badge}
+                            </span>
+                          </div>
                         </div>
 
                         {/* Bottom Details */}
-                        <div className='relative z-10 mt-auto pt-6'>
-                          <h4 className='font-INB text-sm sm:text-base text-white group-hover:text-sky-400 transition-colors'>
-                            {card.title}
-                          </h4>
-                          <p className='text-xs text-slate-200 mt-1 leading-snug line-clamp-2'>
-                            {card.highlight}
-                          </p>
+                        <div className='relative z-10 flex-1 flex flex-col justify-between p-3.5 sm:p-4 bg-gradient-to-b from-[#091642] to-[#060f2e]'>
+                          <div>
+                            <h4 className='font-INB text-sm sm:text-base text-white group-hover:text-sky-400 transition-colors'>
+                              {card.title}
+                            </h4>
+                            <p className='text-xs text-slate-200 mt-1 leading-snug line-clamp-2'>
+                              {card.highlight}
+                            </p>
+                          </div>
                           <div className='mt-3 flex items-center justify-between text-xs text-sky-400 font-bold pt-2 border-t border-white/20'>
                             <span>Explore Suite</span>
                             <ArrowRight size={13} className='group-hover:translate-x-1 transition-transform' />
@@ -1091,18 +1096,8 @@ export default function ERPSolutions() {
               ) : (
               <div className='bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden'>
                 <div className='grid lg:grid-cols-12 gap-0'>
-                  {/* Left Column: Real Photographic Preview spanning FULL HEIGHT edge-to-edge */}
-                  <div className='lg:col-span-5 relative overflow-hidden min-h-[440px] sm:min-h-[500px] lg:min-h-full flex flex-col justify-between p-5 sm:p-7 border-b lg:border-b-0 lg:border-r border-slate-200'>
-                    {/* Full-Height Photographic Visual */}
-                    <img
-                      src={currentSuite.mainImage}
-                      alt={currentSuite.title}
-                      className='absolute inset-0 w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700'
-                      loading='lazy'
-                    />
-                    {/* Deep aesthetic gradient overlay to ensure crystal-clear text readability over image */}
-                    <div className='absolute inset-0 bg-gradient-to-t from-blue-950/95 via-blue-950/40 to-slate-900/30 pointer-events-none' />
-
+                  {/* Left Column: Responsive Full-Image Showcase (No Crop, Filled Ambient Frame) */}
+                  <div className='lg:col-span-5 relative overflow-hidden bg-gradient-to-b from-[#060f2e] via-[#091642] to-blue-950 flex flex-col justify-between gap-4 p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-slate-200'>
                     {/* Top Tag */}
                     <div className='relative z-10 flex items-center justify-between'>
                       <div className='px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-blue-950 text-xs font-bold border border-white/60 shadow-md'>
@@ -1113,23 +1108,42 @@ export default function ERPSolutions() {
                       </span>
                     </div>
 
+                    {/* Fixed-Size Responsive Visual with Ambient Backdrop (No Crop, Zero Dead Space) */}
+                    <div className='relative z-10 w-full flex-1 min-h-[280px] sm:min-h-[320px] lg:min-h-[360px] rounded-2xl overflow-hidden bg-slate-950/70 border border-white/15 shadow-lg flex items-center justify-center p-2.5'>
+                      <img
+                        src={currentSuite.mainImage}
+                        alt=''
+                        aria-hidden='true'
+                        className='absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-40 pointer-events-none'
+                        loading='lazy'
+                      />
+                      <img
+                        src={currentSuite.mainImage}
+                        alt={currentSuite.title}
+                        className='relative z-10 w-full h-full max-h-[360px] object-contain block transform hover:scale-105 transition-transform duration-700 drop-shadow-xl'
+                        loading='lazy'
+                      />
+                    </div>
+
                     {/* Bottom Floating Cards: Metrics & Sub-module */}
-                    <div className='relative z-10 space-y-3 mt-auto pt-20'>
-                      {/* Operational Metrics */}
-                      <div>
-                        <div className='text-[11px] uppercase tracking-wider text-sky-400 font-bold mb-2 flex items-center gap-1.5'>
-                          <span className='w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse' />
-                          <span>Operational Impact Metrics</span>
+                    <div className='relative z-10 space-y-3'>
+                      {/* Operational Metrics (only when available) */}
+                      {currentSuite.metrics.length > 0 && (
+                        <div>
+                          <div className='text-[11px] uppercase tracking-wider text-sky-400 font-bold mb-2 flex items-center gap-1.5'>
+                            <span className='w-1.5 h-1.5 rounded-full bg-sky-400 animate-pulse' />
+                            <span>Operational Impact Metrics</span>
+                          </div>
+                          <div className='grid grid-cols-3 gap-2 text-center'>
+                            {currentSuite.metrics.map((m, idx) => (
+                              <div key={idx} className='p-2.5 rounded-xl bg-white/95 backdrop-blur-md border border-white/40 shadow-md'>
+                                <div className='text-sm sm:text-base font-INB text-blue-950'>{m.value}</div>
+                                <div className='text-[10px] text-slate-600 mt-0.5 leading-tight'>{m.label}</div>
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                        <div className='grid grid-cols-3 gap-2 text-center'>
-                          {currentSuite.metrics.map((m, idx) => (
-                            <div key={idx} className='p-2.5 rounded-xl bg-white/95 backdrop-blur-md border border-white/40 shadow-md'>
-                              <div className='text-sm sm:text-base font-INB text-blue-950'>{m.value}</div>
-                              <div className='text-[10px] text-slate-600 mt-0.5 leading-tight'>{m.label}</div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
+                      )}
 
                       {/* Sub-module thumbnail card */}
                       <div className='p-2.5 sm:p-3 rounded-xl bg-white/95 backdrop-blur-md border border-white/40 flex items-center gap-3 shadow-md'>

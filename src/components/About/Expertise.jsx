@@ -80,11 +80,11 @@ function OurExpertise() {
 
         <div className='relative z-10'>
           <MotionDiv
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0.2 }}
-            transition={{ duration: 0.45 }}
-            className='flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6'
+            viewport={{ once: false, amount: 0.1 }}
+            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            className='flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4 mb-6 will-change-transform'
           >
             <div>
               <div className='inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1 text-xs 2xl:text-sm font-bold uppercase tracking-wider text-sky-300 mb-3'>
@@ -114,12 +114,16 @@ function OurExpertise() {
               return (
                 <MotionDiv
                   key={value.id || index}
-                  initial={{ opacity: 0, y: 24, scale: 0.97 }}
-                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
-                  viewport={{ once: false, amount: 0.15 }}
-                  transition={{ delay: index * 0.08, duration: 0.4 }}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: false, amount: 0.08 }}
+                  transition={{
+                    delay: index * 0.14,
+                    duration: 0.85,
+                    ease: [0.22, 1, 0.36, 1]
+                  }}
                   whileHover={{ y: -4 }}
-                  className='group rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/15 hover:border-[#00B4FF]/50 hover:bg-white/[0.1] p-5 2xl:p-7 transition-all duration-300 flex flex-col justify-between gap-5'
+                  className='group rounded-2xl bg-white/[0.06] backdrop-blur-md border border-white/15 hover:border-[#00B4FF]/50 hover:bg-white/[0.1] p-5 2xl:p-7 transition-[background-color,border-color,box-shadow] duration-300 will-change-transform flex flex-col justify-between gap-5'
                 >
                   <div>
                     <div className='flex items-center justify-between mb-4'>

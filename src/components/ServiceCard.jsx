@@ -140,7 +140,7 @@ export default function AccordionMenu() {
               </p>
 
               {/* Quick Topic Filter Chips */}
-              <div className='flex flex-wrap gap-2 pt-1'>
+              <div className='flex flex-wrap gap-1 pt-1'>
                 {QUICK_TOPICS.map((topic) => (
                   <button
                     key={topic}
@@ -152,7 +152,7 @@ export default function AccordionMenu() {
                           : topic.split(' ')[0]
                       )
                     }
-                    className={`rounded-full px-3 py-1.5 text-xs font-semibold border transition-all cursor-pointer ${
+                    className={`rounded-full px-3 py-1 text-xs font-semibold border transition-all cursor-pointer ${
                       searchQuery.toLowerCase() ===
                       topic.split(' ')[0].toLowerCase()
                         ? 'bg-[#091642] text-white border-[#091642]'
@@ -185,7 +185,7 @@ export default function AccordionMenu() {
             </div>
 
             {/* Dark Navy Consultation Banner Card */}
-            <div className='relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#091642] via-[#132666] to-[#1d1148] p-6 text-white shadow-xl'>
+            {/* <div className='relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#091642] via-[#132666] to-[#1d1148] p-6 text-white shadow-xl'>
               <div className='pointer-events-none absolute -top-14 -right-14 h-40 w-40 rounded-full bg-[#00B4FF]/25 blur-2xl' />
               <div className='pointer-events-none absolute -bottom-14 -left-14 h-40 w-40 rounded-full bg-[#8B2CF5]/25 blur-2xl' />
 
@@ -211,7 +211,7 @@ export default function AccordionMenu() {
                   <ArrowUpRight className='h-4 w-4' />
                 </Link>
               </div>
-            </div>
+            </div> */}
           </div>
 
           {/* Right Column: Unified Architectural Accordion Container */}
@@ -292,7 +292,7 @@ export default function AccordionMenu() {
                           type='button'
                           onClick={() => setActiveId(isActive ? null : itemKey)}
                           aria-expanded={isActive}
-                          className='w-full text-left flex items-center justify-between gap-4 px-5 py-4 sm:px-7 sm:py-5 cursor-pointer'
+                          className='w-full text-left flex items-center justify-between gap-4 px-5 py-2 sm:px-7 sm:py-3 cursor-pointer'
                         >
                           <div className='flex items-center gap-3.5 sm:gap-4 min-w-0'>
                             <span

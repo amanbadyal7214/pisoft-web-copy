@@ -627,10 +627,14 @@ export default function FreeTraining() {
                   key={track.id}
                   initial={{ opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: false, amount: 0.15 }}
-                  transition={{ duration: 0.35, delay: idx * 0.05 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{
+                    duration: 0.5,
+                    delay: Math.min(idx * 0.06, 0.3),
+                    ease: [0.22, 1, 0.36, 1]
+                  }}
                   whileHover={{ y: -4 }}
-                  className='group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#060f2e] via-[#091642] to-[#170e3b] text-white border border-blue-900/70 hover:border-[#00B4FF]/70 shadow-[0_20px_50px_-18px_rgba(9,22,66,0.5)] hover:shadow-[0_24px_60px_-15px_rgba(0,180,255,0.28)] p-5 sm:p-6 transition-all duration-300 flex flex-col justify-between gap-4'
+                  className='group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#060f2e] via-[#091642] to-[#170e3b] text-white border border-blue-900/70 hover:border-[#00B4FF]/70 shadow-[0_20px_50px_-18px_rgba(9,22,66,0.5)] hover:shadow-[0_24px_60px_-15px_rgba(0,180,255,0.28)] p-5 sm:p-6 transition-[border-color,box-shadow] duration-300 will-change-transform flex flex-col justify-between gap-4'
                 >
                   {/* Top Glowing Gradient Line */}
                   <div
@@ -710,11 +714,11 @@ export default function FreeTraining() {
           <div className='grid grid-cols-1 lg:grid-cols-12 gap-4 items-center'>
             {/* Left: Real Student Collaboration Photo */}
             <MotionDiv
-              initial={{ opacity: 0, x: -18 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: 0.4 }}
-              className='lg:col-span-5 relative h-60 sm:h-68 lg:h-72 rounded-2xl overflow-hidden border border-slate-200 shadow-sm group'
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.12 }}
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className='lg:col-span-5 relative h-60 sm:h-68 lg:h-72 rounded-2xl overflow-hidden border border-slate-200 shadow-sm group will-change-transform'
             >
               <img
                 src='/website-Photo.webp'
@@ -742,10 +746,14 @@ export default function FreeTraining() {
                     key={item.title}
                     initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: false, amount: 0.2 }}
-                    transition={{ duration: 0.35, delay: idx * 0.06 }}
+                    viewport={{ once: true, amount: 0.1 }}
+                    transition={{
+                      duration: 0.5,
+                      delay: Math.min(idx * 0.06, 0.24),
+                      ease: [0.22, 1, 0.36, 1]
+                    }}
                     whileHover={{ y: -3 }}
-                    className='rounded-2xl bg-white border border-slate-200/85 hover:border-sky-300 p-4 shadow-2xs hover:shadow-md transition-all flex flex-col justify-start gap-2'
+                    className='rounded-2xl bg-white border border-slate-200/85 hover:border-sky-300 p-4 shadow-2xs hover:shadow-md transition-[border-color,box-shadow] duration-300 will-change-transform flex flex-col justify-start gap-2'
                   >
                     <div className='flex items-center justify-between gap-2'>
                       <div className='flex items-center gap-2.5'>

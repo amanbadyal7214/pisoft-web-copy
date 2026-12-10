@@ -96,7 +96,7 @@ const CircularText = ({
           width="160"
           height="160"
           loading="eager"
-          className="w-[115px] sm:w-[130px] lg:w-[145px] h-auto object-contain drop-shadow-md"
+          className="w-[88px] sm:w-[100px] lg:w-[125px] h-auto object-contain drop-shadow-md"
         />
       </div>
 

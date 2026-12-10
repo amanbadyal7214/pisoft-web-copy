@@ -78,25 +78,31 @@ function Tech() {
               title: 'AI & ML',
               images: ['26.webp', '27.webp', '25.webp', '22.webp'],
             },
-          ].map((category, index, arr) => (
+          ].map((category, index) => (
             <motion.div
-              key={index}
-              className="rounded-xl p-4 border-gray-200/50 border-2 text-center transition transform hover:scale-[1.05] hover:shadow-lg hover:shadow-blue-950 duration-300 ease-in-out"
-              initial={{ opacity: 0, x: index < arr.length / 2 ? -40 : 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: false, amount: 0.12 }}
-              transition={{ duration: 0.4, type: "spring", stiffness: 120 }}
+              key={category.title}
+              className="rounded-xl p-4 border-gray-200/50 border-2 text-center bg-white/80 transition-shadow duration-300 hover:shadow-lg hover:shadow-blue-950/15 hover:border-sky-300 will-change-transform"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{ y: -4, scale: 1.02 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{
+                duration: 0.45,
+                delay: Math.min(index * 0.035, 0.35),
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
               <div className="text-sm lg:text-md font-INB mb-5 text-blue-950">
                 {category.title}
               </div>
               <div className="grid grid-cols-2 items-center gap-0 lg:gap-4 justify-center">
                 {category.images.map((img, i) => (
-                  <motion.img
+                  <img
                     key={i}
                     src={`/${img}`}
                     alt={img.split('.')[0]}
-                    className="w-auto lg:w-full lg:h-25 h-auto object-contain bg-no-repeat rounded-md hover:scale-105 transition duration-200 ease-in-out flex items-center justify-center"
+                    loading="lazy"
+                    className="w-auto lg:w-full lg:h-25 h-auto object-contain bg-no-repeat rounded-md hover:scale-105 transition-transform duration-200 ease-out flex items-center justify-center"
                   />
                 ))}
               </div>

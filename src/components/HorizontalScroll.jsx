@@ -296,10 +296,10 @@ const Horizontal = () => {
             {showWeb && (
               <SpotlightCard className='group rounded-2xl bg-white border border-slate-200/80 shadow-[0_18px_40px_-15px_rgba(15,23,42,0.07)] hover:shadow-[0_24px_55px_-15px_rgba(24,43,103,0.14)] p-4 flex flex-col justify-between'>
                 <div className='relative z-20 flex flex-col h-full justify-between gap-3'>
-                  <div className='relative h-36 sm:h-40 rounded-xl bg-gradient-to-br from-sky-50 via-indigo-50/70 to-white border border-sky-100 p-2.5 flex flex-col justify-end overflow-hidden'>
+                  <div className='relative h-36 sm:h-40 rounded-xl overflow-hidden'>
                     {/* Mini Browser Frame */}
                     <div className='w-full h-full rounded-xl bg-white border border-slate-200/90 shadow-md overflow-hidden flex flex-col transition-transform duration-500 group-hover:scale-[1.03]'>
-                      <div className='flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 border-b border-slate-200/80'>
+                      <div className='flex items-center gap-1.5 px-3 py-1.5 bg-slate-50 border-b border-slate-200/80 shrink-0'>
                         <span className='h-2 w-2 rounded-full bg-rose-400' />
                         <span className='h-2 w-2 rounded-full bg-amber-400' />
                         <span className='h-2 w-2 rounded-full bg-emerald-400' />
@@ -311,7 +311,7 @@ const Horizontal = () => {
                         src='https://firebasestorage.googleapis.com/v0/b/carrier-lief.firebasestorage.app/o/bannerVideo%2Fweb.webp?alt=media&token=7b0e4e23-ea7a-4c3f-b75c-9bcb9ae59bd2'
                         alt='Web Development'
                         loading='lazy'
-                        className='w-full flex-1 object-cover'
+                        className='w-full flex-1 min-h-0 object-cover'
                       />
                     </div>
                   </div>
