@@ -788,7 +788,17 @@ export default function ERPSolutions() {
                     </div>
 
                     {/* Featured Image */}
-                    <div className='relative w-full overflow-hidden bg-slate-100'>
+                    <div className='relative w-full h-[210px] sm:h-[320px] md:h-[380px] lg:h-[420px] xl:h-[460px] 2xl:h-[490px] overflow-hidden bg-slate-900'>
+                      <img
+                        src={
+                          heroFeatured === 'overview'
+                            ? '/erp3.webp'
+                            : erpSuites.find((s) => s.id === heroFeatured)?.mainImage || '/erp3.webp'
+                        }
+                        alt=''
+                        aria-hidden='true'
+                        className='absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-55 pointer-events-none'
+                      />
                       <img
                         src={
                           heroFeatured === 'overview'
@@ -796,7 +806,7 @@ export default function ERPSolutions() {
                             : erpSuites.find((s) => s.id === heroFeatured)?.mainImage || '/erp3.webp'
                         }
                         alt='Pisoft Enterprise ERP Interface'
-                        className='w-full h-[210px] sm:h-[320px] md:h-[380px] lg:h-[420px] xl:h-[460px] 2xl:h-[490px] object-cover object-top transition-all duration-500'
+                        className='relative z-10 w-full h-full object-contain object-center transition-all duration-500'
                         loading='eager'
                       />
                     </div>
@@ -858,21 +868,31 @@ export default function ERPSolutions() {
                           const el = document.getElementById('industry-suites')
                           if (el) el.scrollIntoView({ behavior: 'smooth' })
                         }}
-                        className='group cursor-pointer rounded-2xl relative overflow-hidden bg-[#091642] border border-slate-200 hover:border-sky-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between'
+                        className='group cursor-pointer rounded-2xl relative overflow-hidden min-h-[260px] sm:min-h-[290px] bg-slate-900 border border-slate-200 hover:border-orange-400 hover:shadow-xl transition-all duration-300 flex flex-col justify-between p-4.5 sm:p-5'
                       >
-                        {/* Compact Responsive Full-Image Header (No Crop) */}
-                        <div className='relative w-full h-36 sm:h-40 bg-slate-950/90 overflow-hidden flex items-center justify-center p-2'>
-                          <img
-                            src={card.imagePath}
-                            alt={card.title}
-                            className='w-full h-full object-contain block group-hover:scale-105 transition-transform duration-700'
-                            loading='lazy'
-                          />
-                          <div className='absolute top-2.5 left-2.5 z-10'>
-                            <span className='px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 backdrop-blur-md text-blue-950 border border-white/60 shadow-xs'>
-                              {card.badge}
-                            </span>
-                          </div>
+                        {/* Ambient Blurred Backdrop (eliminates empty bars on any screen ratio) */}
+                        <img
+                          src={card.image}
+                          alt=''
+                          aria-hidden='true'
+                          className='absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-60 pointer-events-none'
+                          loading='lazy'
+                        />
+                        {/* Full-Height Uncropped Visual */}
+                        <img
+                          src={card.image}
+                          alt={card.title}
+                          className='absolute inset-0 w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-700'
+                          loading='lazy'
+                        />
+                        {/* Contrast Gradient Overlay */}
+                        <div className='absolute inset-0 bg-gradient-to-t from-blue-950/95 via-blue-950/45 to-black/25 pointer-events-none' />
+
+                        {/* Top Badge */}
+                        <div className='relative z-10 flex items-center justify-between'>
+                          <span className='px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/95 backdrop-blur-md text-blue-950 border border-white/60 shadow-xs'>
+                            {card.badge}
+                          </span>
                         </div>
 
                         {/* Bottom Details */}
@@ -1096,8 +1116,26 @@ export default function ERPSolutions() {
               ) : (
               <div className='bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden'>
                 <div className='grid lg:grid-cols-12 gap-0'>
-                  {/* Left Column: Responsive Full-Image Showcase (No Crop, Filled Ambient Frame) */}
-                  <div className='lg:col-span-5 relative overflow-hidden bg-gradient-to-b from-[#060f2e] via-[#091642] to-blue-950 flex flex-col justify-between gap-4 p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-slate-200'>
+                  {/* Left Column: Real Photographic Preview spanning FULL HEIGHT edge-to-edge */}
+                  <div className='lg:col-span-5 relative overflow-hidden min-h-[440px] sm:min-h-[500px] lg:min-h-full bg-slate-900 flex flex-col justify-between p-5 sm:p-7 border-b lg:border-b-0 lg:border-r border-slate-200'>
+                    {/* Ambient Blurred Backdrop (eliminates empty bars on any screen ratio) */}
+                    <img
+                      src={currentSuite.mainImage}
+                      alt=''
+                      aria-hidden='true'
+                      className='absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-60 pointer-events-none'
+                      loading='lazy'
+                    />
+                    {/* Full-Height Uncropped Visual */}
+                    <img
+                      src={currentSuite.mainImage}
+                      alt={currentSuite.title}
+                      className='absolute inset-0 w-full h-full object-contain object-center transform hover:scale-105 transition-transform duration-700'
+                      loading='lazy'
+                    />
+                    {/* Deep aesthetic gradient overlay to ensure crystal-clear text readability over image */}
+                    <div className='absolute inset-0 bg-gradient-to-t from-blue-950/95 via-blue-950/40 to-slate-900/30 pointer-events-none' />
+
                     {/* Top Tag */}
                     <div className='relative z-10 flex items-center justify-between'>
                       <div className='px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-blue-950 text-xs font-bold border border-white/60 shadow-md'>
@@ -1150,7 +1188,7 @@ export default function ERPSolutions() {
                         <img
                           src={currentSuite.subImage}
                           alt='Module preview'
-                          className='w-11 h-11 rounded-lg object-cover border border-slate-200 flex-shrink-0'
+                          className='w-11 h-11 rounded-lg object-contain bg-slate-50 border border-slate-200 flex-shrink-0'
                           loading='lazy'
                         />
                         <div className='text-xs'>
