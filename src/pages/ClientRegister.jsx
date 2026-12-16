@@ -1144,11 +1144,12 @@ export default function RegistrationForm() {
                 {/* Selected Sector Live Showcase Preview Strip */}
                 <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#182b67] to-[#12245c] text-white flex flex-col md:flex-row items-center justify-between gap-5">
                   <div className="flex items-center gap-4">
-                    <img
-                      src={activeSectorObj.image}
-                      alt={activeSectorObj.name}
-                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover object-top border-2 border-sky-400/60 shadow-md flex-shrink-0"
-                    />
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-sky-500/20 border-2 border-sky-400/60 shadow-md flex-shrink-0 flex items-center justify-center text-sky-300">
+                      {(() => {
+                        const ActiveIcon = activeSectorObj.icon || Building2;
+                        return <ActiveIcon size={32} />;
+                      })()}
+                    </div>
                     <div>
                       <div className="flex items-center gap-2 mb-1">
                         <span className="px-2 py-0.5 rounded-full bg-sky-500 text-white text-[10px] font-bold uppercase tracking-wider">
