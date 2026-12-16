@@ -896,7 +896,7 @@ export default function ERPSolutions() {
                         </div>
 
                         {/* Bottom Details */}
-                        <div className='relative z-10 flex-1 flex flex-col justify-between p-3.5 sm:p-4 bg-gradient-to-b from-[#091642] to-[#060f2e]'>
+                        <div className='relative z-10 mt-auto pt-3'>
                           <div>
                             <h4 className='font-INB text-sm sm:text-base text-white group-hover:text-sky-400 transition-colors'>
                               {card.title}

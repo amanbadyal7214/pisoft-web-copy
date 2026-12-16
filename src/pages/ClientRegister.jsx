@@ -133,6 +133,7 @@ export default function RegistrationForm() {
   const [moduleSearchQuery, setModuleSearchQuery] = useState("");
   const [moduleFilterTab, setModuleFilterTab] = useState("all"); // "all" | "selected" | "mandatory"
   const [expandAllGroups, setExpandAllGroups] = useState(true);
+  const [showFullArchitectureModal, setShowFullArchitectureModal] = useState(false);
 
   // Confirmation Modal Handler
   const openConfirmationModal = (message) => {
@@ -198,11 +199,17 @@ export default function RegistrationForm() {
         const list = Array.isArray(data) ? data : [];
         setAllBusinessNature(list);
 
-        // Pre-select first nature if available
-        if (list.length > 0 && !businessNature) {
-          const first = list[0];
-          setBusinessNature(String(first.id));
-          setBusinessNatureLabel(first.businessNature);
+        // Pre-select from URL ?sectorId= if present, otherwise first nature
+        if (list.length > 0) {
+          const urlSectorId = new URLSearchParams(window.location.search).get("sectorId");
+          const matched = urlSectorId
+            ? list.find((item) => String(item.id) === String(urlSectorId))
+            : null;
+          const target = matched || (!businessNature ? list[0] : null);
+          if (target) {
+            setBusinessNature(String(target.id));
+            setBusinessNatureLabel(target.businessNature);
+          }
         }
       } catch (err) {
         console.error("Error fetching business natures:", err);
@@ -258,10 +265,15 @@ export default function RegistrationForm() {
         const res = await axios.get(
           `${baseURl}/business-modules/client-business-natures/${businessNature}`
         );
-        const responseData = res.data?.data || res.data;
-        setModuleCategoryName(responseData.moduleName || "Modules");
-        setFetchedModules(responseData.modules || []);
-        setBaseMandatoryPrice(responseData.mandatoryPrice || 0);
+        const raw = res.data?.data ?? res.data;
+        const modulesList = Array.isArray(raw)
+          ? raw
+          : Array.isArray(raw?.modules)
+          ? raw.modules
+          : [];
+        setModuleCategoryName(raw?.moduleName || "Modules");
+        setFetchedModules(modulesList);
+        setBaseMandatoryPrice(raw?.mandatoryPrice || 0);
 
         const mandatoryOnes = {};
         const processMandatory = (list) => {
@@ -270,7 +282,7 @@ export default function RegistrationForm() {
             if (m.children) processMandatory(m.children);
           });
         };
-        processMandatory(responseData.modules || []);
+        processMandatory(modulesList);
         setSelectedModules(mandatoryOnes);
       } catch (err) {
         console.error("Error fetching modules:", err);
@@ -439,7 +451,7 @@ export default function RegistrationForm() {
     setValidationErrors(errors);
 
     if (Object.keys(errors).length > 0) {
-      setStep(1);
+      setStep(2);
       return false;
     }
     return true;
@@ -447,7 +459,7 @@ export default function RegistrationForm() {
 
   const handleStepProceed = () => {
     if (!validateForm()) return;
-    setStep(2);
+    setStep(1);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -615,7 +627,22 @@ export default function RegistrationForm() {
     return { standaloneModules: standalone, groupModules: groups };
   }, [fetchedModules, moduleSearchQuery, moduleFilterTab, selectedModules]);
 
-  const activeSectorObj = VISUAL_SECTORS.find((s) => s.id === selectedSectorCard) || VISUAL_SECTORS[0];
+  const activeNatureObj = allBusinessNature.find((n) => String(n.id) === String(businessNature));
+  const matchedVisualSector = activeNatureObj
+    ? VISUAL_SECTORS.find((v) =>
+        (v.keywords || []).some((k) => activeNatureObj.businessNature?.toLowerCase().includes(k))
+      )
+    : null;
+  const activeSectorObj = activeNatureObj
+    ? {
+        id: activeNatureObj.id,
+        name: activeNatureObj.businessNature,
+        tag: matchedVisualSector?.tag || 'SECTOR',
+        image: matchedVisualSector?.image || VISUAL_SECTORS[0].image,
+        icon: matchedVisualSector?.icon || Building2,
+        desc: matchedVisualSector?.desc || 'Tailored enterprise modules, workflows & Indian compliance',
+      }
+    : VISUAL_SECTORS[0];
 
   return (
     <div className="min-h-screen bg-[#f8fafc] text-slate-900 font-sans antialiased overflow-x-clip selection:bg-sky-500 selection:text-white">
@@ -715,19 +742,16 @@ export default function RegistrationForm() {
                 }`}>
                   1
                 </div>
-                <span className="hidden sm:inline">01. Enterprise Profile & Territory</span>
-                <span className="sm:hidden">01. Profile</span>
+                <span className="hidden sm:inline">01. Module Matrix & Deployment</span>
+                <span className="sm:hidden">01. Modules</span>
               </button>
 
               <div className="w-6 sm:w-10 h-0.5 bg-slate-200 mx-1 flex-shrink-0"></div>
 
               {/* Step 2 Pill */}
               <button
-                onClick={() => {
-                  if (validateForm()) setStep(2);
-                }}
-                disabled={!businessNature}
-                className={`flex-1 flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${
+                onClick={() => setStep(2)}
+                className={`flex-1 flex items-center justify-center gap-2.5 py-3 px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                   step === 2
                     ? 'bg-sky-500 text-white shadow-md shadow-sky-500/25'
                     : 'text-[#182b67] hover:bg-slate-100'
@@ -738,15 +762,15 @@ export default function RegistrationForm() {
                 }`}>
                   2
                 </div>
-                <span className="hidden sm:inline">02. Module Matrix & Deployment</span>
-                <span className="sm:hidden">02. Modules</span>
+                <span className="hidden sm:inline">02. Enterprise Profile & Territory</span>
+                <span className="sm:hidden">02. Profile</span>
               </button>
             </div>
           </div>
         </section>
 
         {/* Global Validation Warning */}
-        {Object.keys(validationErrors).length > 0 && step === 1 && (
+        {Object.keys(validationErrors).length > 0 && step === 2 && (
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -758,7 +782,7 @@ export default function RegistrationForm() {
         )}
 
         <AnimatePresence mode="wait">
-          {step === 1 ? (
+          {step === 2 ? (
             /* =========================================================================
                 STEP 1: INTERACTIVE SECTOR SELECTOR & REGISTRATION PROFILE
                ========================================================================= */
@@ -770,120 +794,6 @@ export default function RegistrationForm() {
               transition={{ duration: 0.3 }}
               className="space-y-8"
             >
-              {/* Visual Sector Selector Header */}
-              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-100">
-                  <div>
-                    <span className="text-blue-600 font-bold uppercase tracking-wider text-xs">
-                      Step 1 • Visual Sector Selector
-                    </span>
-                    <h2 className="text-xl sm:text-2xl font-INB text-[#182b67] mt-0.5">
-                      Select Your Operating Industry Sector
-                    </h2>
-                    <p className="text-slate-500 text-xs sm:text-sm">
-                      Click your enterprise domain below to load tailored modules, workflows, and Indian regulatory compliance frameworks.
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-2 self-start sm:self-auto">
-                    <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-100 text-sky-700 border border-sky-200">
-                      Active: {activeSectorObj.tag}
-                    </span>
-                  </div>
-                </div>
-
-                {/* 6 Visual Sector Cards Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5 sm:gap-4 mb-6">
-                  {VISUAL_SECTORS.map((sector) => {
-                    const Icon = sector.icon;
-                    const isSelected = selectedSectorCard === sector.id;
-
-                    return (
-                      <div
-                        key={sector.id}
-                        onClick={() => handleSelectVisualSector(sector)}
-                        className={`group p-4 rounded-2xl border-2 transition-all duration-200 cursor-pointer flex flex-col justify-between relative overflow-hidden ${
-                          isSelected
-                            ? 'bg-sky-50/50 border-sky-500 shadow-md ring-2 ring-sky-500/10'
-                            : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-sm'
-                        }`}
-                      >
-                        {/* Selected Checkmark Badge */}
-                        {isSelected && (
-                          <div className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-sky-500 text-white flex items-center justify-center shadow-xs">
-                            <Check size={12} strokeWidth={3} />
-                          </div>
-                        )}
-
-                        <div>
-                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 transition-colors ${
-                            isSelected ? 'bg-sky-500 text-white' : 'bg-[#182b67]/10 text-[#182b67] group-hover:bg-[#182b67] group-hover:text-white'
-                          }`}>
-                            <Icon size={20} />
-                          </div>
-
-                          <h3 className={`font-INB text-xs sm:text-sm leading-snug mb-1.5 ${
-                            isSelected ? 'text-sky-700' : 'text-[#182b67]'
-                          }`}>
-                            {sector.name}
-                          </h3>
-
-                          <p className="text-[11px] text-slate-500 leading-tight">
-                            {sector.desc}
-                          </p>
-                        </div>
-
-                        <div className="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] font-bold">
-                          <span className={isSelected ? 'text-blue-600' : 'text-slate-400'}>
-                            {sector.tag}
-                          </span>
-                          <span className={isSelected ? 'text-blue-600 font-extrabold' : 'text-slate-400'}>
-                            {isSelected ? 'SELECTED ●' : 'SELECT →'}
-                          </span>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* Selected Sector Live Showcase Preview Strip */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#182b67] to-[#12245c] text-white flex flex-col md:flex-row items-center justify-between gap-5">
-                  <div className="flex items-center gap-4">
-                    <img
-                      src={activeSectorObj.image}
-                      alt={activeSectorObj.name}
-                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover object-top border-2 border-sky-400/60 shadow-md flex-shrink-0"
-                    />
-                    <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="px-2 py-0.5 rounded-full bg-sky-500 text-white text-[10px] font-bold uppercase tracking-wider">
-                          Ready for Deployment
-                        </span>
-                        <span className="text-emerald-400 text-xs font-bold flex items-center gap-1">
-                          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                          Full Indian Statutory Rules Included
-                        </span>
-                      </div>
-                      <h4 className="font-INB text-base sm:text-lg text-white">
-                        {activeSectorObj.name}
-                      </h4>
-                      <p className="text-blue-100/75 text-xs max-w-xl leading-relaxed">
-                        Pre-integrated with GST invoicing, automated ledger postings, role-based mobile apps, and direct Mohali engineering lead assignment.
-                      </p>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={handleStepProceed}
-                    className="w-full md:w-auto px-6 py-3 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs uppercase tracking-wider shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer"
-                  >
-                    <span>Proceed to Modules</span>
-                    <ArrowRight size={15} />
-                  </button>
-                </div>
-              </div>
-
               {/* Enterprise Profile & Operating Jurisdiction Dual Forms */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
                 {/* Form Column 1: Organization & Primary Channels (6 Cols) */}
@@ -1140,18 +1050,146 @@ export default function RegistrationForm() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, x: 15 }}
               transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start"
+              className="space-y-8"
             >
+              {/* Visual Sector Selector Header */}
+              <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-5 mb-6 border-b border-slate-100">
+                  <div>
+                    <span className="text-blue-600 font-bold uppercase tracking-wider text-xs">
+                      Step 1 • Visual Sector Selector
+                    </span>
+                    <h2 className="text-xl sm:text-2xl font-INB text-[#182b67] mt-0.5">
+                      Select Your Operating Industry Sector
+                    </h2>
+                    <p className="text-slate-500 text-xs sm:text-sm">
+                      Click your enterprise domain below to load tailored modules, workflows, and Indian regulatory compliance frameworks.
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 self-start sm:self-auto">
+                    <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-sky-100 text-sky-700 border border-sky-200">
+                      Active: {activeSectorObj.tag}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Dynamic Sector Cards Grid from API */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3.5 sm:gap-4 mb-6">
+                  {allBusinessNature.length === 0 ? (
+                    <div className="col-span-full py-8 text-center text-xs text-slate-400">
+                      Loading industry sectors...
+                    </div>
+                  ) : (
+                    allBusinessNature.map((nature) => {
+                      const visualMatch = VISUAL_SECTORS.find((v) =>
+                        (v.keywords || []).some((k) => nature.businessNature?.toLowerCase().includes(k))
+                      );
+                      const Icon = visualMatch?.icon || Building2;
+                      const isSelected = String(nature.id) === String(businessNature);
+
+                      return (
+                        <div
+                          key={nature.id}
+                          onClick={() => {
+                            setBusinessNature(String(nature.id));
+                            setBusinessNatureLabel(nature.businessNature);
+                            if (visualMatch) setSelectedSectorCard(visualMatch.id);
+                          }}
+                          className={`group p-4 rounded-2xl border-2 transition-all duration-200 cursor-pointer flex flex-col justify-between relative overflow-hidden ${
+                            isSelected
+                              ? 'bg-sky-50/50 border-sky-500 shadow-md ring-2 ring-sky-500/10'
+                              : 'bg-white border-slate-200 hover:border-slate-300 hover:shadow-sm'
+                          }`}
+                        >
+                          {/* Selected Checkmark Badge */}
+                          {isSelected && (
+                            <div className="absolute top-2.5 right-2.5 w-5 h-5 rounded-full bg-sky-500 text-white flex items-center justify-center shadow-xs">
+                              <Check size={12} strokeWidth={3} />
+                            </div>
+                          )}
+
+                          <div>
+                            <div className={`w-10 h-10 rounded-xl flex items-center justify-center mb-3 transition-colors ${
+                              isSelected ? 'bg-sky-500 text-white' : 'bg-[#182b67]/10 text-[#182b67] group-hover:bg-[#182b67] group-hover:text-white'
+                            }`}>
+                              <Icon size={20} />
+                            </div>
+
+                            <h3 className={`font-INB text-xs sm:text-sm leading-snug mb-1.5 ${
+                              isSelected ? 'text-sky-700' : 'text-[#182b67]'
+                            }`}>
+                              {nature.businessNature}
+                            </h3>
+
+                            <p className="text-[11px] text-slate-500 leading-tight">
+                              {visualMatch?.desc || 'Tailored modules, workflows & compliance'}
+                            </p>
+                          </div>
+
+                          <div className="mt-4 pt-2 border-t border-slate-100 flex items-center justify-between text-[10px] font-bold">
+                            <span className={isSelected ? 'text-blue-600' : 'text-slate-400'}>
+                              {visualMatch?.tag || 'SECTOR'}
+                            </span>
+                            <span className={isSelected ? 'text-blue-600 font-extrabold' : 'text-slate-400'}>
+                              {isSelected ? 'SELECTED ●' : 'SELECT →'}
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+
+                {/* Selected Sector Live Showcase Preview Strip */}
+                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#182b67] to-[#12245c] text-white flex flex-col md:flex-row items-center justify-between gap-5">
+                  <div className="flex items-center gap-4">
+                    <img
+                      src={activeSectorObj.image}
+                      alt={activeSectorObj.name}
+                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover object-top border-2 border-sky-400/60 shadow-md flex-shrink-0"
+                    />
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="px-2 py-0.5 rounded-full bg-sky-500 text-white text-[10px] font-bold uppercase tracking-wider">
+                          Ready for Deployment
+                        </span>
+                        <span className="text-emerald-400 text-xs font-bold flex items-center gap-1">
+                          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                          Full Indian Statutory Rules Included
+                        </span>
+                      </div>
+                      <h4 className="font-INB text-base sm:text-lg text-white">
+                        {activeSectorObj.name}
+                      </h4>
+                      <p className="text-blue-100/75 text-xs max-w-xl leading-relaxed">
+                        Pre-integrated with GST invoicing, automated ledger postings, role-based mobile apps, and direct Mohali engineering lead assignment.
+                      </p>
+                    </div>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleStepProceed}
+                    className="w-full md:w-auto px-6 py-3 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs uppercase tracking-wider shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer"
+                  >
+                    <span>Proceed to Modules</span>
+                    <ArrowRight size={15} />
+                  </button>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
               {/* Left Column: Interactive Module Studio (8 Cols) */}
               <div className="lg:col-span-8 space-y-4">
                 {/* Back Bar & Quick Sector Stat */}
                 <div className="flex flex-wrap items-center justify-between gap-3 bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200 shadow-2xs">
                   <button
-                    onClick={() => setStep(1)}
+                    onClick={() => setStep(2)}
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-[#182b67] hover:text-blue-600 transition cursor-pointer"
                   >
                     <ChevronLeft size={16} />
-                    <span>Back to Organization Profile</span>
+                    <span>Enterprise Profile &amp; Territory</span>
                   </button>
 
                   <div className="flex items-center gap-2">
@@ -1184,6 +1222,14 @@ export default function RegistrationForm() {
                           <Layers size={14} className="text-sky-400" />
                           <span>{totalSelectedCount} of {totalModuleCount} Active</span>
                         </div>
+                        <button
+                          type="button"
+                          onClick={() => setShowFullArchitectureModal(true)}
+                          className="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-xs font-bold text-white transition cursor-pointer inline-flex items-center gap-1.5"
+                        >
+                          <Layers size={13} className="text-sky-300" />
+                          <span>View Full Architecture</span>
+                        </button>
                         <button
                           onClick={() => setExpandAllGroups(!expandAllGroups)}
                           className="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/40 text-xs font-bold text-sky-200 transition cursor-pointer"
@@ -1300,7 +1346,7 @@ export default function RegistrationForm() {
                         </span>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                      <div className="grid grid-cols-1 gap-2">
                         {standaloneModules.map((module) => (
                           <CompactModuleTile
                             key={module.id}
@@ -1316,7 +1362,11 @@ export default function RegistrationForm() {
                   {/* 2. GROUP MODULES (ELEVATED FEATURE CLUSTERS WITH 3-COL TILE GRIDS) */}
                   {groupModules.length === 0 && standaloneModules.length === 0 ? (
                     <div className="bg-white rounded-3xl p-12 text-center text-slate-400 text-sm border border-slate-200">
-                      {moduleSearchQuery ? "No modules matching your search query." : "Loading modular architecture catalog..."}
+                      {isLoadingModules
+                        ? "Loading modular architecture catalog..."
+                        : moduleSearchQuery
+                        ? "No modules matching your search query."
+                        : "No modules available for this sector."}
                     </div>
                   ) : (
                     <div className="space-y-3.5">
@@ -1335,7 +1385,10 @@ export default function RegistrationForm() {
               </div>
 
               {/* Right Column: Sticky Deployment Console, Live Manifest & SLAs (4 Cols) */}
-              <div className="lg:col-span-4 lg:sticky lg:top-24 space-y-4 lg:max-h-[calc(100vh-6.5rem)] lg:overflow-y-auto lg:scrollbar-thin lg:pr-1">
+              <div
+                data-lenis-prevent
+                className="lg:col-span-4 lg:sticky lg:top-24 space-y-4 lg:max-h-[calc(100vh-6.5rem)] lg:overflow-y-auto overscroll-contain lg:scrollbar-thin lg:pr-1"
+              >
                 {/* 1. DEPLOYMENT CONSOLE & LIVE QUOTE */}
                 <div className="bg-gradient-to-br from-[#182b67] via-[#101e4a] to-[#0c1636] text-white rounded-3xl p-6 sm:p-7 border border-[#182b67]/60 shadow-xl relative overflow-hidden">
                   
@@ -1702,7 +1755,126 @@ export default function RegistrationForm() {
                   </div>
                 </div>
               </div>
+              </div>
             </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* =========================================================================
+            FULL ARCHITECTURE & MODULE KEY POINTS MODAL
+           ========================================================================= */}
+        <AnimatePresence>
+          {showFullArchitectureModal && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/65 backdrop-blur-sm">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96, y: 12 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96, y: 12 }}
+                className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-5xl max-h-[88vh] flex flex-col overflow-hidden"
+              >
+                {/* Modal Header */}
+                <div className="bg-gradient-to-r from-[#182b67] via-[#101e4a] to-[#0c1636] text-white px-6 py-5 flex items-center justify-between gap-4 shrink-0">
+                  <div>
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-[10px] font-bold uppercase tracking-wider">
+                        Full System Architecture
+                      </span>
+                      <span className="text-xs text-blue-200/80">
+                        {totalModuleCount} Capabilities Available
+                      </span>
+                    </div>
+                    <h3 className="font-INB text-lg sm:text-xl text-white">
+                      {businessNatureLabel || activeSectorObj?.name || "Enterprise ERP"} — Module Breakdown
+                    </h3>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowFullArchitectureModal(false)}
+                    className="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer shrink-0"
+                  >
+                    <X size={18} />
+                  </button>
+                </div>
+
+                {/* Modal Body: Cards with Detailed Descriptions & Key Points */}
+                <div className="p-5 sm:p-6 overflow-y-auto space-y-5 bg-slate-50/70">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {fetchedModules.map((mod) => {
+                      const subGroups = (mod.children || []).filter((c) => c.children && c.children.length > 0);
+                      const directLeaves = (mod.children || []).filter((c) => !c.children || c.children.length === 0);
+                      const allKeyPoints = [
+                        ...directLeaves.map((l) => l.name),
+                        ...subGroups.flatMap((sg) => sg.children.map((c) => `${sg.name}: ${c.name}`)),
+                      ];
+
+                      return (
+                        <div
+                          key={mod.id}
+                          className="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col justify-between gap-4"
+                        >
+                          <div>
+                            <div className="flex items-start justify-between gap-3 mb-2">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <h4 className="font-INB text-base text-[#182b67]">
+                                  {mod.name}
+                                </h4>
+                                {mod.mandatoryModule && (
+                                  <span className="text-[10px] bg-sky-100 text-sky-700 font-bold px-2 py-0.5 rounded-full border border-sky-200">
+                                    Core
+                                  </span>
+                                )}
+                              </div>
+                              <span className="font-mono text-xs font-bold text-blue-600 shrink-0">
+                                ₹{Number(mod.price || 0).toLocaleString('en-IN')}
+                              </span>
+                            </div>
+
+                            <p className="text-xs text-slate-600 leading-relaxed mb-3">
+                              {mod.description ||
+                                `Comprehensive ${mod.name} module designed for ${businessNatureLabel || "enterprise"} operations with role-based access, audit trails, and real-time reporting.`}
+                            </p>
+
+                            {allKeyPoints.length > 0 && (
+                              <div className="space-y-1.5">
+                                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                  Key Capabilities ({allKeyPoints.length})
+                                </div>
+                                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                  {allKeyPoints.map((point, idx) => (
+                                    <li
+                                      key={idx}
+                                      className="flex items-start gap-1.5 text-[11px] text-slate-700 bg-slate-50 border border-slate-100 rounded-lg px-2.5 py-1.5"
+                                    >
+                                      <Check size={12} className="text-sky-500 shrink-0 mt-0.5" />
+                                      <span className="leading-snug">{point}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* Modal Footer */}
+                <div className="bg-white border-t border-slate-200 px-6 py-4 flex items-center justify-between gap-3 shrink-0">
+                  <span className="text-xs text-slate-500">
+                    Select or customize any module in the matrix to build your deployment quote.
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setShowFullArchitectureModal(false)}
+                    className="px-5 py-2 rounded-xl bg-[#182b67] hover:bg-blue-700 text-white text-xs font-bold transition cursor-pointer"
+                  >
+                    Close
+                  </button>
+                </div>
+              </motion.div>
+            </div>
           )}
         </AnimatePresence>
 
@@ -1926,7 +2098,7 @@ function ModuleGroupCard({ group, selectedModules, toggleModule, defaultExpanded
 
           {/* Direct leaves under this group */}
           {directLeaves.length > 0 && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+            <div className="grid grid-cols-1 gap-2">
               {directLeaves.map((leaf) => (
                 <CompactModuleTile
                   key={leaf.id}
@@ -1989,7 +2161,7 @@ function SubGroupCluster({ sub, selectedModules, toggleModule }) {
 
       {/* Grid of Compact Tiles for Sub-group items */}
       {isSubOpen && sub.children && sub.children.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 gap-2">
           {sub.children.map((child) => (
             <CompactModuleTile
               key={child.id}

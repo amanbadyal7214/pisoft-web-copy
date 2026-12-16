@@ -1,4 +1,5 @@
 "use client";
+import { useEffect, useState } from "react";
 import {
   Navbar,
   NavBody,
@@ -6,6 +7,17 @@ import {
 } from "../ResizableNavbar";
 
 export function NavbarDemo() {
+  const [erpNatures, setErpNatures] = useState([]);
+
+  useEffect(() => {
+    fetch("https://project.pisofterp.com/pipl/restworld/client-business-natures")
+      .then((res) => res.json())
+      .then((data) => {
+        const list = Array.isArray(data?.data) ? data.data : Array.isArray(data) ? data : [];
+        setErpNatures(list);
+      })
+      .catch((err) => console.error("Error fetching ERP natures:", err));
+  }, []);
   const navItems = [
     {
       name: "Home",
@@ -23,6 +35,12 @@ export function NavbarDemo() {
     {
       name: "ERP Services",
       link: "/ERPSolutions",
+      ...(erpNatures.length > 0 && {
+        children: erpNatures.map((nature) => ({
+          name: nature.businessNature,
+          link: `/clientRegister?sectorId=${nature.id}`,
+        })),
+      }),
     },
     {
       name: "Our Services",
