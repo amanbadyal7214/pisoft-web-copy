@@ -30,6 +30,7 @@ export function NavbarDemo() {
         { name: "About Us", link: "/about#about-us" },
         { name: "Our Vision", link: "/about#our-vision" },
         { name: "Our Mission", link: "/about#our-mission" },
+        { name: "Our Projects", link: "/all-projects" },
       ],
     },
     {

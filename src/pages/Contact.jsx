@@ -309,7 +309,7 @@ function Contact() {
 
               {/* Interactive 3D Globe */}
               <div className="relative z-10 flex-1 flex items-center justify-center my-1">
-                <div className="w-full h-[380px] xl:h-[420px]">
+                <div className="w-full max-w-[380px] xl:max-w-[420px] aspect-square mx-auto">
                   {showGlobe ? (
                     <World globeConfig={globeConfig} data={data} />
                   ) : (

@@ -11,7 +11,7 @@ import ScrollButtons from '../components/TopBottomButtons'
 import SocialLinks from '../components/SocialLinks'
 import Footer from '../components/Footer'
 
-function ProjectDrawer ({ project, onClose }) {
+function ProjectDrawer({ project, onClose }) {
   useEffect(() => {
     const scrollY = window.scrollY
     document.body.style.position = 'fixed'
@@ -154,7 +154,7 @@ function ProjectDrawer ({ project, onClose }) {
                       <svg xmlns='http://www.w3.org/2000/svg' className='w-4 h-4' fill='none' viewBox='0 0 24 24' stroke='currentColor' strokeWidth={2}>
                         <path strokeLinecap='round' strokeLinejoin='round' d='M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' />
                       </svg>
-                      Download Case Study
+                      View Case Study
                     </a>
                   )}
 
@@ -186,7 +186,7 @@ const dummyProjects = [
   {
     id: 7,
     category: 'Website',
-  caption: 'SOFTWARE PRODUCT',
+    caption: 'SOFTWARE PRODUCT',
     description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.",
     website_url: 'https://www.pisoftinformatics.com/',
     image_url:
@@ -219,7 +219,7 @@ const dummyProjects = [
   {
     id: 5,
     category: 'Website',
-   caption: 'SOFTWARE PRODUCT',
+    caption: 'SOFTWARE PRODUCT',
     description: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset's Body Type sheets. It has survived not only many decades, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised thanks to these sheets and more recently with desktop publishing software like Aldus PageMaker and Microsoft Word including versions of Lorem Ipsum.",
     website_url: '',
     image_url:
@@ -273,7 +273,7 @@ const dummyProjects = [
   }
 ]
 
-function AllProjects () {
+function AllProjects() {
   const [showAuthButtons, setShowAuthButtons] = useState(true)
   const [showLanyard, setShowLanyard] = useState(false)
   const [selectedProject, setSelectedProject] = useState(null)
@@ -430,7 +430,7 @@ function AllProjects () {
                 </div>
 
                 <h1 className='text-4xl md:text-6xl lg:text-6xl font-INB mb-6 leading-[1.1] text-slate-900'>
-                  Our Client <br />  
+                  Our Client <br />
                   <span className='text-sky-500'>Masterpieces</span>
                 </h1>
 
@@ -549,11 +549,10 @@ function AllProjects () {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`px-6 py-2.5 rounded-full font-INB text-xs md:text-sm transition-all duration-300 ${
-                      activeTab === tab.id
-                        ? 'bg-sky-500 text-white shadow-lg scale-105'
-                        : 'bg-white text-blue-950 border border-blue-100 hover:bg-blue-50 shadow-sm'
-                    }`}
+                    className={`px-6 py-2.5 rounded-full font-INB text-xs md:text-sm transition-all duration-300 ${activeTab === tab.id
+                      ? 'bg-sky-500 text-white shadow-lg scale-105'
+                      : 'bg-white text-blue-950 border border-blue-100 hover:bg-blue-50 shadow-sm'
+                      }`}
                   >
                     {tab.label}
                   </button>

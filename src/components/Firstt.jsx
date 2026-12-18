@@ -175,7 +175,7 @@ export default function Firstt() {
   const introTrustItems = useMemo(
     () => [
       { label: 'Established 2016', value: 'Mohali, Punjab' },
-      { label: 'Core Tech Stack', value: 'MERN • Java • Python • Next.js' },
+      { label: 'Core Tech Stack', value: 'MERN • Java • Python • AI Core' },
       { label: 'Clients Served', value: '350+ Global & Indian Brands' },
       { label: 'Delivered Solutions', value: '450+ Production Projects' }
     ],
