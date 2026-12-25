@@ -132,7 +132,7 @@ export default function RegistrationForm() {
   const [deploymentMode, setDeploymentMode] = useState("cloud"); // "cloud" | "onpremise"
   const [moduleSearchQuery, setModuleSearchQuery] = useState("");
   const [moduleFilterTab, setModuleFilterTab] = useState("all"); // "all" | "selected" | "mandatory"
-  const [expandAllGroups, setExpandAllGroups] = useState(true);
+  const [expandAllGroups, setExpandAllGroups] = useState(false);
   const [showFullArchitectureModal, setShowFullArchitectureModal] = useState(false);
 
   // Confirmation Modal Handler
@@ -2004,7 +2004,7 @@ function CompactModuleTile({ module, isSelected, toggleModule }) {
 }
 
 function ModuleGroupCard({ group, selectedModules, toggleModule, defaultExpanded }) {
-  const [isOpen, setIsOpen] = useState(defaultExpanded ?? true);
+  const [isOpen, setIsOpen] = useState(defaultExpanded ?? false);
 
   // Sync state if expand all changes
   useEffect(() => {
@@ -2036,6 +2036,7 @@ function ModuleGroupCard({ group, selectedModules, toggleModule, defaultExpanded
           <div
             onClick={(e) => {
               e.stopPropagation();
+              if (!isSelected) setIsOpen(true);
               toggleModule(group, !isSelected);
             }}
             className={`w-5 h-5 rounded-md flex items-center justify-center cursor-pointer transition-colors flex-shrink-0 ${
@@ -2084,32 +2085,42 @@ function ModuleGroupCard({ group, selectedModules, toggleModule, defaultExpanded
         </div>
       </div>
 
-      {/* Group Body: Clean Sub-group Clusters & Leaf Grid */}
+      {/* Group Body: Tree-View Sub-group Clusters & Leaf Grid */}
       {isOpen && (
-        <div className="p-4 sm:p-5 space-y-3.5">
-          {/* Sub-groups with children (e.g. General) */}
-          {subGroups.map((sub) => (
-            <SubGroupCluster
-              key={sub.id}
-              sub={sub}
-              selectedModules={selectedModules}
-              toggleModule={toggleModule}
-            />
-          ))}
-
-          {/* Direct leaves under this group */}
-          {directLeaves.length > 0 && (
-            <div className="grid grid-cols-1 gap-2">
-              {directLeaves.map((leaf) => (
-                <CompactModuleTile
-                  key={leaf.id}
-                  module={leaf}
-                  isSelected={!!selectedModules[leaf.id]}
+        <div className="p-4 sm:p-5">
+          <div className="relative ml-2.5 pl-5 border-l-2 border-slate-300/80 space-y-3">
+            {/* Sub-groups with children (e.g. General) */}
+            {subGroups.map((sub) => (
+              <div
+                key={sub.id}
+                className="relative before:content-[''] before:absolute before:-left-5 before:top-6 before:w-5 before:h-[2px] before:bg-slate-300/80"
+              >
+                <SubGroupCluster
+                  sub={sub}
+                  selectedModules={selectedModules}
                   toggleModule={toggleModule}
                 />
-              ))}
-            </div>
-          )}
+              </div>
+            ))}
+
+            {/* Direct leaves under this group */}
+            {directLeaves.length > 0 && (
+              <div className="grid grid-cols-1 gap-2">
+                {directLeaves.map((leaf) => (
+                  <div
+                    key={leaf.id}
+                    className="relative before:content-[''] before:absolute before:-left-5 before:top-1/2 before:-translate-y-1/2 before:w-5 before:h-[2px] before:bg-slate-300/80"
+                  >
+                    <CompactModuleTile
+                      module={leaf}
+                      isSelected={!!selectedModules[leaf.id]}
+                      toggleModule={toggleModule}
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       )}
     </div>
@@ -2117,14 +2128,17 @@ function ModuleGroupCard({ group, selectedModules, toggleModule, defaultExpanded
 }
 
 function SubGroupCluster({ sub, selectedModules, toggleModule }) {
-  const [isSubOpen, setIsSubOpen] = useState(true);
+  const [isSubOpen, setIsSubOpen] = useState(false);
   const isSelected = !!selectedModules[sub.id];
 
   return (
     <div className="rounded-2xl bg-slate-50/70 border border-slate-200/80 p-3.5 sm:p-4 overflow-hidden">
       <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-slate-200/70">
         <div
-          onClick={() => toggleModule(sub, !isSelected)}
+          onClick={() => {
+            if (!isSelected) setIsSubOpen(true);
+            toggleModule(sub, !isSelected);
+          }}
           className="flex items-center gap-2.5 cursor-pointer min-w-0"
         >
           <div
@@ -2160,16 +2174,20 @@ function SubGroupCluster({ sub, selectedModules, toggleModule }) {
         </div>
       </div>
 
-      {/* Grid of Compact Tiles for Sub-group items */}
+      {/* Tree-View List of Compact Tiles for Sub-group items */}
       {isSubOpen && sub.children && sub.children.length > 0 && (
-        <div className="grid grid-cols-1 gap-2">
+        <div className="relative ml-2 pl-5 border-l-2 border-slate-300/80 grid grid-cols-1 gap-2">
           {sub.children.map((child) => (
-            <CompactModuleTile
+            <div
               key={child.id}
-              module={child}
-              isSelected={!!selectedModules[child.id]}
-              toggleModule={toggleModule}
-            />
+              className="relative before:content-[''] before:absolute before:-left-5 before:top-1/2 before:-translate-y-1/2 before:w-5 before:h-[2px] before:bg-slate-300/80"
+            >
+              <CompactModuleTile
+                module={child}
+                isSelected={!!selectedModules[child.id]}
+                toggleModule={toggleModule}
+              />
+            </div>
           ))}
         </div>
       )}
