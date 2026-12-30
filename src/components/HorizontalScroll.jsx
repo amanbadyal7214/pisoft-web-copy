@@ -82,7 +82,7 @@ const Horizontal = () => {
 
           <h2 className='font-INB text-3xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight text-[#091642]'>
             Elevate Your Business with{' '}
-            <span className='block mt-1 bg-gradient-to-r from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] bg-clip-text text-transparent'>
+            <span className='block mt-1 text-[#00B4FF]'>
               Next-Gen Tech &amp; AI Services
             </span>
           </h2>
@@ -151,7 +151,7 @@ const Horizontal = () => {
 
                       <h3 className='font-INB text-2xl sm:text-3xl text-[#091642] leading-tight'>
                         Centralize Operations with{' '}
-                        <span className='bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] bg-clip-text text-transparent'>
+                        <span className='text-[#00B4FF]'>
                           Intelligent ERP
                         </span>
                       </h3>
@@ -263,7 +263,7 @@ const Horizontal = () => {
                   <div>
                     <h3 className='font-INB text-2xl text-white leading-tight'>
                       Custom Software &amp;{' '}
-                      <span className='bg-gradient-to-r from-[#00B4FF] to-[#C084FC] bg-clip-text text-transparent'>
+                      <span className='text-[#00B4FF]'>
                         AI Architecture
                       </span>
                     </h3>

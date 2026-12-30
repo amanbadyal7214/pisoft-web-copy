@@ -128,7 +128,7 @@ export default function AccordionMenu() {
 
               <h2 className='font-INB text-3xl sm:text-4xl lg:text-5xl leading-[1.08] tracking-tight text-[#091642]'>
                 You Might Be{' '}
-                <span className='bg-gradient-to-r from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] bg-clip-text text-transparent'>
+                <span className='text-[#00B4FF]'>
                   Wondering…
                 </span>
               </h2>

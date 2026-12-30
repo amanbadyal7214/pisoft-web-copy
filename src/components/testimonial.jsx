@@ -71,7 +71,7 @@ function Testimonial() {
 
             <h2 className='font-INB text-3xl sm:text-4xl md:text-5xl leading-[1.08] tracking-tight text-[#091642]'>
               A Word From Our{' '}
-              <span className='bg-gradient-to-r from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] bg-clip-text text-transparent'>
+              <span className='text-[#00B4FF]'>
                 Satisfied Clients
               </span>
             </h2>

@@ -201,7 +201,7 @@ function About() {
 
                   <h1 className='font-INB text-3xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.5rem] 2xl:text-6xl text-[#091642] leading-[1.08] tracking-tight'>
                     Bringing Bold Ideas to{' '}
-                    <span className='bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] bg-clip-text text-transparent'>
+                    <span className='text-[#00B4FF]'>
                       Digital Reality
                     </span>
                   </h1>

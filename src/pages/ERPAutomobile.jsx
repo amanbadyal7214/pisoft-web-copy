@@ -119,7 +119,7 @@ function ERPAutoMobile() {
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className='text-5xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-950 to-sky-400 drop-shadow-xl'
+            className='text-5xl md:text-6xl font-extrabold text-blue-950 drop-shadow-xl'
           >
             (VWMS)
           </motion.h1>

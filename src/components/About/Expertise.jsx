@@ -94,7 +94,7 @@ function OurExpertise() {
 
               <h2 className='font-INB text-3xl sm:text-4xl lg:text-5xl leading-tight'>
                 Our{' '}
-                <span className='bg-gradient-to-r from-[#00B4FF] to-[#C084FC] bg-clip-text text-transparent'>
+                <span className='text-[#00B4FF]'>
                   Expertise
                 </span>
               </h2>

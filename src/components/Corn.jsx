@@ -134,16 +134,16 @@ export function Example() {
             }}
           >
             <div className="relative z-10 pt-15 md:pt-0">
-              <div className="text-3xl sm:text-5xl md:text-7xl font-bebas tracking-wide bg-clip-text text-transparent bg-white/80">
+              <div className="text-3xl sm:text-5xl md:text-7xl font-bebas tracking-wide text-white/80">
                 Pisoft
               </div>
-              <div className="text-3xl sm:text-5xl md:text-7xl font-bebas tracking-wide bg-clip-text text-transparent bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5]">
+              <div className="text-3xl sm:text-5xl md:text-7xl font-bebas tracking-wide text-[#00B4FF]">
                 Informatics
               </div>
-              <div className="text-xl sm:text-2xl md:text-6xl font-bebas tracking-wide bg-clip-text text-transparent bg-sky-400/90">
+              <div className="text-xl sm:text-2xl md:text-6xl font-bebas tracking-wide text-sky-400/90">
                 Contact
               </div>
-              <div className="text-base sm:text-lg md:text-2xl font-bebas tracking-wide bg-clip-text text-transparent bg-white/80">
+              <div className="text-base sm:text-lg md:text-2xl font-bebas tracking-wide text-white/80">
                 <p className="text-sm sm:text-base md:text-lg">
                   {addressLine}
                 </p>

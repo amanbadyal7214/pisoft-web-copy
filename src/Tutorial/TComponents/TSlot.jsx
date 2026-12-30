@@ -183,7 +183,7 @@ export default function TSlot({ userId, technologyId, technologyName, onClose })
           </motion.div>
 
           <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }} className="space-y-2">
-            <h2 className="text-2xl font-extrabold bg-gradient-to-r from-blue-600 via-violet-600 to-rose-500 bg-clip-text text-transparent">
+            <h2 className="text-2xl font-extrabold text-blue-600">
               Congratulations!
             </h2>
             <p className="text-slate-700 font-semibold text-base">Your Final Exam Slot Has Been Booked!</p>

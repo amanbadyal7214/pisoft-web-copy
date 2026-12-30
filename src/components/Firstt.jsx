@@ -292,7 +292,7 @@ export default function Firstt() {
             className='absolute bottom-15 left-4 sm:bottom-6 sm:left-6 md:bottom-9 md:left-8 p-2 sm:p-4 text-black z-10 max-w-[90%]'
           >
             <div className='font-in font-bold leading-snug text-[9vw] sm:text-[7vw] md:text-[5.5vw] lg:text-[4vw] flex flex-wrap'>
-              <span className='bg-gradient-to-r from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] bg-clip-text text-transparent mr-2'>
+              <span className='text-[#00B4FF] mr-2'>
                 Engineering
               </span>
               Excellence in
@@ -331,7 +331,7 @@ export default function Firstt() {
 
               <h1 className='font-INB text-4xl sm:text-5xl md:text-6xl xl:text-7xl text-[#091642] leading-[1.06] tracking-tight'>
                 Turning Code into{' '}
-                <span className='bg-gradient-to-r from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] bg-clip-text text-transparent block sm:inline'>
+                <span className='text-[#00B4FF] block sm:inline'>
                   Enterprise Impact.
                 </span>
               </h1>
@@ -343,7 +343,7 @@ export default function Firstt() {
                 <div className='text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5'>Clients Served</div>
               </div>
               <div className='text-center lg:text-left border-x border-slate-200 px-2 sm:px-4'>
-                <div className='font-INB text-2xl sm:text-3xl bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] bg-clip-text text-transparent'>450+</div>
+                <div className='font-INB text-2xl sm:text-3xl text-[#00B4FF]'>450+</div>
                 <div className='text-[11px] sm:text-xs font-semibold text-slate-600 mt-0.5'>Projects Delivered</div>
               </div>
               <div className='text-center lg:text-left'>

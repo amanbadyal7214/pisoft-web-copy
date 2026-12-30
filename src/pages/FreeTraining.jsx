@@ -312,7 +312,7 @@ export default function FreeTraining() {
 
               <h1 className='font-INB text-3xl sm:text-5xl lg:text-[3.3rem] 2xl:text-6xl text-[#091642] leading-[1.08] tracking-tight'>
                 Learn Free. Certify.{' '}
-                <span className='bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] bg-clip-text text-transparent'>
+                <span className='text-[#00B4FF]'>
                   Build Real Projects.
                 </span>
               </h1>

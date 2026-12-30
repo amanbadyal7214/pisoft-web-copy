@@ -518,7 +518,7 @@ function AllProjects() {
             <div className='w-full overflow-hidden mb-8 whitespace-nowrap'>
               <motion.div
                 style={{ x: xTransform }}
-                className='text-4xl md:text-5xl font-INB text-transparent bg-clip-text bg-gradient-to-r from-blue-950 to-blue-900 tracking-tighter uppercase flex items-center space-x-8'
+                className='text-4xl md:text-5xl font-INB text-blue-950 tracking-tighter uppercase flex items-center space-x-8'
               >
                 <span>OUR PROJECTS </span>
                 <span className='text-blue-300 mx-4'>•</span>

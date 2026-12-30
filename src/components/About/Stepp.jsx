@@ -129,7 +129,7 @@ function Stepp() {
 
             <h2 className='font-INB text-3xl sm:text-4xl lg:text-5xl text-[#091642] leading-tight'>
               Our 5-Step{' '}
-              <span className='bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] bg-clip-text text-transparent'>
+              <span className='text-[#00B4FF]'>
                 Execution Process
               </span>
             </h2>

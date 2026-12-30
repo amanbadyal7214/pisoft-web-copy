@@ -87,7 +87,7 @@ const WhyUs = () => {
 
             <h2 className='font-INB text-3xl sm:text-4xl 2xl:text-5xl text-[#091642] leading-tight'>
               Built for Precision,{' '}
-              <span className='bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] bg-clip-text text-transparent'>
+              <span className='text-[#00B4FF]'>
                 Trusted for Scale
               </span>
             </h2>

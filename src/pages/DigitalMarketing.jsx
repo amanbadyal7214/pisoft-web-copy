@@ -317,7 +317,7 @@ function DigitalMarketing() {
 
               <h1 className='font-INB text-3xl sm:text-5xl lg:text-[3.3rem] 2xl:text-6xl text-white leading-[1.08] tracking-tight'>
                 We Engineer{' '}
-                <span className='bg-gradient-to-r from-[#00B4FF] via-[#60A5FA] to-[#C084FC] bg-clip-text text-transparent'>
+                <span className='text-[#00B4FF]'>
                   Digital Growth
                 </span>{' '}
                 That Compounds.
@@ -471,7 +471,7 @@ function DigitalMarketing() {
               </div>
               <h2 className='font-INB text-3xl sm:text-4xl lg:text-5xl text-[#091642] leading-tight'>
                 Interactive{' '}
-                <span className='bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] bg-clip-text text-transparent'>
+                <span className='text-[#00B4FF]'>
                   Channel Architecture
                 </span>
               </h2>
