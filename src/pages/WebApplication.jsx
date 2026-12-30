@@ -528,7 +528,7 @@ export default function WebApplication() {
                 initial={{ opacity: 0, y: 25 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                className='text-slate-700 text-sm sm:text-base md:text-lg lg:text-xl font-in leading-relaxed mb-7 max-w-3xl mx-auto drop-shadow-2xs'
+                className='text-white font-medium text-sm sm:text-base md:text-lg lg:text-xl font-in leading-relaxed mb-7 max-w-3xl mx-auto bg-slate-900/55 backdrop-blur-xs px-5 py-3 rounded-2xl border border-white/10 shadow-md'
               >
                 Pisoft Informatics is a premier web engineering firm delivering high-speed websites, custom cloud portals, and enterprise web platforms. Handcrafted with <strong>MERN Stack</strong>, <strong>Java Spring Boot</strong>, <strong>Python (Django, FastAPI, Flask)</strong>, and <strong>Next.js</strong> in Mohali, Punjab.
               </motion.p>
@@ -562,28 +562,121 @@ export default function WebApplication() {
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.4 }}
-                className='flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-8 gap-y-2.5 text-xs sm:text-sm font-semibold text-slate-700 max-w-4xl mx-auto'
+                className='flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-8 gap-y-2.5 text-xs sm:text-sm font-semibold text-white bg-slate-900/55 backdrop-blur-xs px-5 py-2.5 rounded-2xl border border-white/10 max-w-4xl mx-auto'
               >
                 <div className='flex items-center gap-2'>
                   <span className='w-2 h-2 rounded-full bg-emerald-500'></span>
-                  <span>100% IP & Git Ownership</span>
+                  <span>Full Source Code Ownership</span>
                 </div>
                 <div className='flex items-center gap-2'>
                   <span className='w-2 h-2 rounded-full bg-sky-500'></span>
-                  <span>Direct Senior Mohali Engineers</span>
+                  <span>In-House Developers</span>
                 </div>
                 <div className='flex items-center gap-2'>
-                  <span className='w-2 h-2 rounded-full bg-[#182b67]'></span>
-                  <span>OWASP Bank-Grade Security</span>
+                  <span className='w-2 h-2 rounded-full bg-blue-400'></span>
+                  <span>Enterprise-Grade Security</span>
                 </div>
                 <div className='flex items-center gap-2'>
-                  <span className='w-2 h-2 rounded-full bg-indigo-500'></span>
-                  <span>2-Week Agile Sprints</span>
+                  <span className='w-2 h-2 rounded-full bg-indigo-400'></span>
+                  <span>99.9% Uptime &amp; Fast Delivery</span>
                 </div>
               </motion.div>
 
             </div>
           </header>
+
+          {/* =====================================================================
+              WEBSITE DELIVERABLES TIMELINE SECTION
+          ===================================================================== */}
+          <section className='py-16 sm:py-20 bg-slate-50 border-t border-slate-200/80'>
+            <div className='max-w-5xl mx-auto px-4 sm:px-6 lg:px-8'>
+              <div className='text-center max-w-2xl mx-auto mb-12 sm:mb-16'>
+                <span className='inline-block px-3.5 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold uppercase tracking-wider mb-3'>
+                  What We Provide
+                </span>
+                <h2 className='text-2xl sm:text-3xl md:text-4xl font-INB text-[#182b67]'>
+                  Everything Included in Your Website
+                </h2>
+                <p className='text-slate-600 text-sm sm:text-base mt-2'>
+                  From pixel-perfect design to post-launch support, here is our complete end-to-end website delivery timeline.
+                </p>
+              </div>
+
+              <div className='relative'>
+                {/* Vertical Timeline Line */}
+                <div className='absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 bg-sky-200 sm:-translate-x-1/2' />
+
+                <div className='space-y-8 sm:space-y-10'>
+                  {[
+                    {
+                      step: '01',
+                      title: 'Custom UI/UX & Responsive Design',
+                      desc: 'Mobile-first, brand-tailored layouts crafted for desktop, tablet, and smartphone screens with smooth micro-interactions.',
+                    },
+                    {
+                      step: '02',
+                      title: 'SEO-Ready Architecture & Fast Loading',
+                      desc: 'Clean semantic structure, meta tags, sitemap, and Core Web Vitals optimization so your site ranks and loads fast.',
+                    },
+                    {
+                      step: '03',
+                      title: 'Admin Dashboard & Content Control',
+                      desc: 'Easy-to-use admin panel to update pages, blogs, services, gallery, and banners anytime without writing code.',
+                    },
+                    {
+                      step: '04',
+                      title: 'Lead Forms, WhatsApp & CRM Integration',
+                      desc: 'Smart inquiry forms, instant email/WhatsApp notifications, and direct CRM lead capture to grow your conversions.',
+                    },
+                    {
+                      step: '05',
+                      title: 'SSL Security, Cloud Hosting & Backups',
+                      desc: 'HTTPS encryption, firewall protection, and automated backups to keep your business website safe and online 24/7.',
+                    },
+                    {
+                      step: '06',
+                      title: 'Post-Launch Support & Maintenance',
+                      desc: 'Dedicated technical support, regular updates, and ongoing performance monitoring after your website goes live.',
+                    },
+                  ].map((item, idx) => {
+                    const isEven = idx % 2 === 0
+                    return (
+                      <div
+                        key={item.step}
+                        className={`relative flex items-start sm:items-center ${
+                          isEven ? 'sm:flex-row' : 'sm:flex-row-reverse'
+                        }`}
+                      >
+                        {/* Timeline Node */}
+                        <div className='absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#182b67] text-white border-4 border-sky-100 flex items-center justify-center text-[11px] font-INB shadow-sm z-10'>
+                          {item.step}
+                        </div>
+
+                        {/* Content Card */}
+                        <div
+                          className={`ml-12 sm:ml-0 sm:w-[calc(50%-2rem)] ${
+                            isEven ? 'sm:pr-4' : 'sm:pl-4'
+                          }`}
+                        >
+                          <div className='bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-sky-300 transition-all'>
+                            <div className='text-[11px] font-bold uppercase tracking-wider text-sky-600 mb-1'>
+                              Deliverable {item.step}
+                            </div>
+                            <h3 className='font-INB text-base sm:text-lg text-[#182b67] mb-1.5'>
+                              {item.title}
+                            </h3>
+                            <p className='text-xs sm:text-sm text-slate-600 leading-relaxed'>
+                              {item.desc}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+          </section>
 
           {/* =========================================================================
               2. THE 4 CORE TECHNOLOGY PILLARS (DEEP DIVE MATRIX)
