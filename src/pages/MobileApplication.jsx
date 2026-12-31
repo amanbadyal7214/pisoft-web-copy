@@ -477,12 +477,12 @@ export default function MobileApplication() {
 
             <div className='relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12'>
               <div className='grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center'>
-                {/* Left Column: Copy, CTAs & Metrics */}
+                {/* Text Column (Desktop Right) */}
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.55, ease: 'easeOut' }}
-                  className='lg:col-span-6 text-left'
+                  className='lg:col-span-6 lg:order-2 text-left'
                 >
                   <div className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-sky-200 shadow-2xs text-sky-700 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-5'>
                     <span className='w-2 h-2 rounded-full bg-emerald-500 animate-pulse' />
@@ -559,136 +559,197 @@ export default function MobileApplication() {
                   </div>
                 </motion.div>
 
-                {/* Right Column: Sleek Smartphone Mockup Showcase */}
+                {/* Phone Showcase Column (Desktop Left) */}
                 <motion.div
-                  initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                  initial={{ opacity: 0, y: 24, scale: 0.96 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   transition={{ duration: 0.65, delay: 0.1, ease: 'easeOut' }}
-                  className='lg:col-span-6 relative flex items-center justify-center py-4'
+                  className='lg:col-span-6 lg:order-1 relative flex items-center justify-center py-6 sm:py-10'
                 >
-                  {/* Floating Badge: Top Left */}
-                  <div className='hidden sm:flex items-center gap-2.5 absolute top-8 left-4 xl:left-10 z-20 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-lg'>
-                    <div className='w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center'>
-                      <Zap size={16} />
+                  {/* Layered Ambient Glow Halo & Orbit Rings */}
+                  <div className='pointer-events-none absolute inset-0 flex items-center justify-center'>
+                    <div className='w-[320px] h-[320px] sm:w-[420px] sm:h-[420px] rounded-full bg-gradient-to-tr from-sky-400/25 via-indigo-400/20 to-cyan-300/25 blur-3xl' />
+                    <div className='absolute w-[310px] h-[310px] sm:w-[400px] sm:h-[400px] rounded-full border border-sky-300/40' />
+                    <div className='absolute w-[360px] h-[360px] sm:w-[460px] sm:h-[460px] rounded-full border border-dashed border-[#182b67]/15 animate-[spin_40s_linear_infinite]' />
+                  </div>
+
+                  {/* Floating Glass Badge: Top Left */}
+                  <motion.div
+                    animate={{ y: [0, -6, 0] }}
+                    transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+                    className='hidden sm:flex items-center gap-3 absolute top-6 left-2 xl:left-8 z-20 px-4 py-2.5 rounded-2xl bg-white/85 backdrop-blur-md border border-white shadow-xl shadow-slate-900/10'
+                  >
+                    <div className='w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white flex items-center justify-center shadow-md shadow-sky-500/30'>
+                      <Zap size={17} />
                     </div>
                     <div>
                       <div className='text-xs font-INB text-[#182b67] leading-none'>60 FPS Native</div>
-                      <div className='text-[10px] text-slate-500 mt-0.5'>Smooth Gestures</div>
+                      <div className='text-[10px] text-slate-500 mt-1'>Ultra-Smooth UI</div>
                     </div>
-                  </div>
+                  </motion.div>
 
-                  {/* Floating Badge: Mid Right */}
-                  <div className='hidden sm:flex items-center gap-2.5 absolute top-1/2 -translate-y-1/2 right-2 xl:right-8 z-20 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-lg'>
-                    <div className='w-8 h-8 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center'>
-                      <Award size={16} />
+                  {/* Floating Glass Badge: Mid Right */}
+                  <motion.div
+                    animate={{ y: [0, 7, 0] }}
+                    transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut', delay: 0.4 }}
+                    className='hidden sm:flex items-center gap-3 absolute top-1/2 -translate-y-1/2 right-0 xl:right-4 z-20 px-4 py-2.5 rounded-2xl bg-white/85 backdrop-blur-md border border-white shadow-xl shadow-slate-900/10'
+                  >
+                    <div className='w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-md shadow-amber-500/30'>
+                      <Award size={17} />
                     </div>
                     <div>
                       <div className='text-xs font-INB text-[#182b67] leading-none'>4.9★ Rated</div>
-                      <div className='text-[10px] text-slate-500 mt-0.5'>Store Quality</div>
+                      <div className='text-[10px] text-slate-500 mt-1'>App Store Ready</div>
                     </div>
-                  </div>
+                  </motion.div>
 
-                  {/* Floating Badge: Bottom Left */}
-                  <div className='hidden sm:flex items-center gap-2.5 absolute bottom-8 left-6 xl:left-12 z-20 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-lg'>
-                    <div className='w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center'>
-                      <ShieldCheck size={16} />
+                  {/* Floating Glass Badge: Bottom Left */}
+                  <motion.div
+                    animate={{ y: [0, -5, 0] }}
+                    transition={{ duration: 3.9, repeat: Infinity, ease: 'easeInOut', delay: 0.8 }}
+                    className='hidden sm:flex items-center gap-3 absolute bottom-6 left-4 xl:left-10 z-20 px-4 py-2.5 rounded-2xl bg-white/85 backdrop-blur-md border border-white shadow-xl shadow-slate-900/10'
+                  >
+                    <div className='w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/30'>
+                      <ShieldCheck size={17} />
                     </div>
                     <div>
                       <div className='text-xs font-INB text-[#182b67] leading-none'>Biometric Auth</div>
-                      <div className='text-[10px] text-slate-500 mt-0.5'>FaceID &amp; Encrypted</div>
+                      <div className='text-[10px] text-slate-500 mt-1'>FaceID &amp; Encrypted</div>
                     </div>
-                  </div>
+                  </motion.div>
 
-                  {/* Phone Device Frame */}
-                  <div className='relative w-[280px] sm:w-[300px] rounded-[2.6rem] bg-slate-900 p-2.5 shadow-2xl shadow-slate-900/25 ring-1 ring-slate-800'>
-                    {/* Screen */}
-                    <div className='rounded-[2rem] bg-slate-50 overflow-hidden'>
-                      {/* Status Bar & Dynamic Island */}
-                      <div className='flex items-center justify-between px-5 pt-3 pb-2 bg-white'>
-                        <span className='text-[10px] font-bold text-slate-800'>9:41</span>
-                        <div className='w-20 h-4.5 rounded-full bg-slate-900' />
-                        <div className='flex items-center gap-1'>
-                          <span className='w-3 h-2 rounded-xs bg-slate-800' />
-                        </div>
-                      </div>
+                  {/* Floating Glass Badge: Bottom Right */}
+                  <motion.div
+                    animate={{ y: [0, 6, 0] }}
+                    transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: 0.2 }}
+                    className='hidden md:flex items-center gap-2.5 absolute bottom-10 right-4 xl:right-10 z-20 px-3.5 py-2 rounded-full bg-[#182b67] text-white shadow-xl shadow-[#182b67]/30'
+                  >
+                    <span className='w-2 h-2 rounded-full bg-emerald-400 animate-pulse' />
+                    <span className='text-[11px] font-bold'>iOS &amp; Android Live</span>
+                  </motion.div>
 
-                      {/* App Header */}
-                      <div className='px-4 pt-2 pb-4 bg-gradient-to-br from-[#182b67] to-sky-600 text-white'>
-                        <div className='flex items-center justify-between mb-3'>
-                          <div>
-                            <div className='text-[10px] text-sky-100'>Good Morning</div>
-                            <div className='text-sm font-INB'>Your Mobile App</div>
-                          </div>
-                          <div className='w-8 h-8 rounded-full bg-white/15 flex items-center justify-center'>
-                            <Smartphone size={14} />
-                          </div>
-                        </div>
-                        <div className='p-3 rounded-2xl bg-white/12 backdrop-blur-sm border border-white/15'>
-                          <div className='text-[10px] text-sky-100'>Active App Users</div>
-                          <div className='flex items-end justify-between mt-0.5'>
-                            <span className='text-xl font-INB'>28,940</span>
-                            <span className='text-[10px] font-bold text-emerald-300'>+34% ↑</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* App Body Content */}
-                      <div className='p-4 space-y-3'>
-                        {/* Quick Actions */}
-                        <div className='grid grid-cols-3 gap-2'>
-                          {[
-                            { label: 'Orders', val: '142', color: 'text-sky-600 bg-sky-50' },
-                            { label: 'Push', val: '98%', color: 'text-emerald-600 bg-emerald-50' },
-                            { label: 'Sync', val: 'Live', color: 'text-indigo-600 bg-indigo-50' }
-                          ].map((item) => (
-                            <div
-                              key={item.label}
-                              className='p-2.5 rounded-xl bg-white border border-slate-200/80 text-center'
-                            >
-                              <div className={`text-xs font-INB rounded-md py-0.5 ${item.color}`}>
-                                {item.val}
-                              </div>
-                              <div className='text-[9px] text-slate-500 mt-1'>{item.label}</div>
-                            </div>
-                          ))}
-                        </div>
-
-                        {/* Activity Feed */}
-                        <div className='p-3 rounded-xl bg-white border border-slate-200/80 space-y-2.5'>
-                          <div className='text-[10px] font-bold text-[#182b67]'>Recent Activity</div>
-                          {[
-                            { title: 'Payment Verified', sub: 'UPI • Instant Sync' },
-                            { title: 'iOS Build v2.4 Live', sub: 'App Store Approved' },
-                            { title: 'Android Push Sent', sub: '99.2% Delivery' }
-                          ].map((row) => (
-                            <div key={row.title} className='flex items-center gap-2.5'>
-                              <span className='w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0'>
-                                <CheckCircle2 size={12} />
-                              </span>
-                              <div className='min-w-0'>
-                                <div className='text-[10px] font-bold text-slate-800 truncate'>
-                                  {row.title}
-                                </div>
-                                <div className='text-[9px] text-slate-400 truncate'>{row.sub}</div>
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Bottom App Tab Bar */}
-                      <div className='flex items-center justify-around py-2.5 bg-white border-t border-slate-200/80'>
-                        <span className='w-5 h-1.5 rounded-full bg-[#182b67]' />
-                        <span className='w-4 h-1.5 rounded-full bg-slate-200' />
-                        <span className='w-4 h-1.5 rounded-full bg-slate-200' />
-                        <span className='w-4 h-1.5 rounded-full bg-slate-200' />
-                      </div>
-                    </div>
-                  </div>
+                  {/* 3D Smartphone Model Render */}
+                  <motion.div
+                    animate={{ y: [0, -12, 0] }}
+                    transition={{ duration: 4.8, repeat: Infinity, ease: 'easeInOut' }}
+                    className='relative z-10 w-full max-w-[340px] sm:max-w-[400px] lg:max-w-[460px] mx-auto rounded-3xl'
+                  >
+                    <img
+                      src='/mobile-phone-model.jpg'
+                      alt='3D Smartphone App Showcase'
+                      className='w-full h-auto object-contain rounded-3xl mix-blend-multiply drop-shadow-[0_28px_45px_rgba(24,43,103,0.22)] select-none'
+                    />
+                  </motion.div>
                 </motion.div>
               </div>
             </div>
           </header>
+
+          {/* =====================================================================
+              WHAT YOU GET & WHY CHOOSE PISOFT
+          ===================================================================== */}
+          <section className='py-8 sm:py-10 bg-white border-t border-slate-200/80'>
+            <div className='w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12'>
+              <div className='text-center max-w-2xl mx-auto mb-6 sm:mb-8'>
+                <span className='inline-block px-3.5 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold uppercase tracking-wider mb-3'>
+                  What We Provide
+                </span>
+                <h2 className='text-2xl sm:text-3xl md:text-4xl font-INB text-[#182b67]'>
+                  What You Get With Our Mobile App Development Services
+                </h2>
+              </div>
+
+              <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-8'>
+                {[
+                  {
+                    num: '01',
+                    title: 'Attractive App Design',
+                    desc: 'Get a clean, modern, and easy-to-use mobile app interface that reflects your brand and keeps customers engaged.',
+                  },
+                  {
+                    num: '02',
+                    title: 'Works on Android & iOS',
+                    desc: 'Whether your customers use an Android phone or an iPhone, your app will run smoothly with consistent performance.',
+                  },
+                  {
+                    num: '03',
+                    title: 'Fast Performance & Offline Support',
+                    desc: 'We build responsive apps that load quickly and handle poor network conditions with smart caching and offline sync.',
+                  },
+                  {
+                    num: '04',
+                    title: 'Easy Admin Dashboard',
+                    desc: 'Manage users, orders, offers, and app content effortlessly from a simple web dashboard without needing a developer every time.',
+                  },
+                  {
+                    num: '05',
+                    title: 'Push Notifications & Alerts',
+                    desc: 'Keep customers informed and connected with instant push notifications for orders, updates, reminders, and special offers.',
+                  },
+                  {
+                    num: '06',
+                    title: 'App Security & Data Protection',
+                    desc: 'Keep user data protected with secure login, OTP or biometric authentication, encrypted APIs, and regular backups.',
+                  },
+                  {
+                    num: '07',
+                    title: 'Play Store & App Store Launch',
+                    desc: 'We handle store listings, signed builds, compliance checks, and publishing so your app goes live smoothly on both stores.',
+                  },
+                  {
+                    num: '08',
+                    title: 'Online Payments & Support',
+                    desc: 'Accept UPI, cards, and wallet payments inside your app with dedicated post-launch updates and technical maintenance.',
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.num}
+                    className='rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:bg-white hover:border-sky-300 hover:shadow-md transition-all'
+                  >
+                    <div className='text-xs font-INB text-sky-600 mb-1.5'>{item.num}.</div>
+                    <h3 className='font-INB text-base text-[#182b67] mb-2'>{item.title}</h3>
+                    <p className='text-xs sm:text-sm text-slate-600 leading-relaxed'>{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Why Choose Pisoft? */}
+              <div className='rounded-3xl bg-[#182b67] text-white p-6 sm:p-8'>
+                <h3 className='font-INB text-xl sm:text-2xl text-white mb-4'>
+                  Why Choose Pisoft?
+                </h3>
+                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs sm:text-sm'>
+                  {[
+                    {
+                      title: 'Everything Under One Roof',
+                      desc: 'Design, app development, store launch, and support in one place.',
+                    },
+                    {
+                      title: 'Made for Your Business',
+                      desc: 'Every mobile app is designed around your unique business goals.',
+                    },
+                    {
+                      title: 'Smooth & Reliable',
+                      desc: 'Tested across Android and iOS devices for crash-free performance.',
+                    },
+                    {
+                      title: 'Transparent Process',
+                      desc: 'Regular demos, clear milestones, and full source code ownership.',
+                    },
+                    {
+                      title: 'Dedicated Support',
+                      desc: 'Ongoing updates, OS compatibility fixes, and maintenance.',
+                    },
+                  ].map((item) => (
+                    <div key={item.title} className='rounded-2xl bg-white/10 p-4 border border-white/15'>
+                      <div className='font-INB text-white mb-1'>{item.title}</div>
+                      <p className='text-sky-100/90 leading-relaxed'>{item.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
 
           {/* =====================================================================
               MOBILE APP DELIVERABLES TIMELINE SECTION (COMPACT HORIZONTAL)
