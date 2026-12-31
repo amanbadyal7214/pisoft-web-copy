@@ -451,160 +451,267 @@ export default function MobileApplication() {
           <SocialLinks className='hidden lg:block' />
 
           {/* =========================================================================
-              1. HERO: BRIGHT LIGHT-THEME (WHITE) WITH DEVELOPMENT BACKGROUND VIDEO
-                 - Translucent frosted overlay (video clearly visible underneath)
-                 - Deep brand blue rgb(24, 43, 103) / Pisoft orange typography
-                 - Spacious, clean, enterprise IT agency feel
-                 - Navbar clearance: pt-32 sm:pt-36 lg:pt-40 xl:pt-44
+              1. HERO: MODERN SPLIT-SCREEN MOBILE ENGINEERING SHOWCASE
+                 - Crisp light canvas with subtle grid & ambient lighting
+                 - Left: High-contrast typography, clear CTAs, platform pills & KPI strip
+                 - Right: Sleek smartphone device frame with live app UI & floating badges
              ========================================================================= */}
-          <header className='relative min-h-[75vh] lg:min-h-[82vh] w-full flex items-center justify-center overflow-hidden bg-white pt-20 sm:pt-24 lg:pt-28 xl:pt-30 pb-8 sm:pb-10 border-b border-slate-200/80'>
-            
-            {/* Background Development Video with Luminous Translucent White Overlay */}
-            <div className='absolute inset-0 w-full h-full overflow-hidden z-0'>
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload='auto'
-                poster='/MobileApplication.webp'
-                className='w-full h-full object-cover object-center scale-105 opacity-100 filter contrast-[1.12] brightness-[1.02]'
-              >
-                <source
-                  src='https://firebasestorage.googleapis.com/v0/b/carrier-lief.firebasestorage.app/o/bannerVideo%2Fp2.mp4?alt=media&token=ef681c2f-bf7a-4f77-8ab3-ae9f1554e20e'
-                  type='video/mp4'
-                />
-              </video>
-
-              {/* Translucent Frosted Glass Overlay (Video is clearly visible underneath) */}
-              <div className='absolute inset-0 bg-gradient-to-b from-white/30 via-white/18 to-white/35' />
-              <div className='absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-100/15 via-transparent to-transparent pointer-events-none' />
-
-              {/* Subtle Tech Hex/Grid Pattern */}
+          <header className='relative w-full overflow-hidden bg-gradient-to-br from-slate-50 via-white to-sky-50/60 pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-20 border-b border-slate-200/80'>
+            {/* Tech & AI Background Image with Soft Luminous Overlay */}
+            <div className='pointer-events-none absolute inset-0 overflow-hidden z-0'>
+              <img
+                src='/mobile-hero-bg.jpg'
+                alt='AI and mobile app development background'
+                className='w-full h-full object-cover object-center opacity-100 contrast-[1.08] saturate-[1.15] scale-105'
+              />
+              <div className='absolute inset-0 bg-gradient-to-r from-white/65 via-white/25 to-transparent' />
               <div
-                className='absolute inset-0 opacity-10 pointer-events-none'
+                className='absolute inset-0 opacity-[0.12]'
                 style={{
-                  backgroundImage: `radial-gradient(rgba(15, 23, 42, 0.2) 1px, transparent 0)`,
-                  backgroundSize: '24px 24px'
+                  backgroundImage:
+                    'radial-gradient(rgba(24, 43, 103, 0.14) 1px, transparent 1px)',
+                  backgroundSize: '28px 28px'
                 }}
               />
             </div>
 
-            {/* Foreground Content */}
-            <div className='relative z-10 w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 text-center'>
-              
-              {/* Luminous Enterprise Badge with Live Indicator */}
-              <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className='inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-sky-700 text-xs font-bold uppercase tracking-wider mb-5 border border-sky-200/90 shadow-sm'
-              >
-                <span className='relative flex h-2 w-2'>
-                  <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75'></span>
-                  <span className='relative inline-flex rounded-full h-2 w-2 bg-emerald-600'></span>
-                </span>
-                <span>Pisoft Mobile Digital Labs • Enterprise iOS & Android Hub</span>
-              </motion.div>
-
-              {/* Main Headline */}
-              <motion.h1
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.1 }}
-                className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-INB text-[#182b67] leading-[1.14] sm:leading-[1.10] tracking-tight mb-5 max-w-5xl mx-auto drop-shadow-xs'
-              >
-                Engineering High-Performance <br />
-                <span className='text-sky-500'>
-                  iOS & Android Mobile Applications
-                </span> <br />
-                for Enterprise Scale
-              </motion.h1>
-
-              {/* Subtitle */}
-              <motion.p
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className='text-white font-medium text-sm sm:text-base md:text-lg lg:text-xl font-in leading-relaxed mb-7 max-w-3xl mx-auto bg-slate-900/55 backdrop-blur-xs px-5 py-3 rounded-2xl border border-white/10 shadow-md'
-              >
-                Pisoft Informatics is a premier mobile engineering company crafting fluid native and universal apps. Handcrafted with <strong>React Native</strong>, <strong>Swift (iOS)</strong>, and <strong>Kotlin (Android)</strong> in Mohali, Punjab.
-              </motion.p>
-
-              {/* Dual Action CTAs */}
-              <motion.div
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-                className='flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-9'
-              >
-                <a
-                  href='#project-consultation'
-                  className='w-full sm:w-auto px-8 py-3.5 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2.5 cursor-pointer transform hover:-translate-y-0.5'
+            <div className='relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12'>
+              <div className='grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center'>
+                {/* Left Column: Copy, CTAs & Metrics */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, ease: 'easeOut' }}
+                  className='lg:col-span-6 text-left'
                 >
-                  <span>Start Your Mobile Project / Quote</span>
-                  <ArrowRight size={16} />
-                </a>
+                  <div className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-sky-200 shadow-2xs text-sky-700 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-5'>
+                    <span className='w-2 h-2 rounded-full bg-emerald-500 animate-pulse' />
+                    <span>Pisoft Mobile Engineering Studio</span>
+                  </div>
 
-                <a
-                  href='tel:+918288029916'
-                  className='w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/95 hover:bg-white text-[#182b67] border border-slate-200/90 font-bold text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center gap-2.5 shadow-sm'
+                  <h1 className='text-3xl sm:text-5xl xl:text-[3.5rem] font-INB text-[#182b67] leading-[1.1] tracking-tight mb-5'>
+                    High-Performance{' '}
+                    <span className='text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-600'>
+                      iOS &amp; Android Apps
+                    </span>{' '}
+                    Built for Scale
+                  </h1>
+
+                  <p className='text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed mb-7 max-w-xl'>
+                    Native and cross-platform mobile apps engineered for smooth 60 FPS experiences with{' '}
+                    <strong className='text-[#182b67]'>React Native</strong>,{' '}
+                    <strong className='text-[#182b67]'>Flutter</strong>,{' '}
+                    <strong className='text-[#182b67]'>Swift</strong> &amp;{' '}
+                    <strong className='text-[#182b67]'>Kotlin</strong>.
+                  </p>
+
+                  {/* Action Buttons */}
+                  <div className='flex flex-wrap items-center gap-3 mb-6'>
+                    <a
+                      href='#project-consultation'
+                      className='px-7 py-3.5 rounded-xl bg-[#182b67] hover:bg-sky-600 text-white font-INB text-xs sm:text-sm transition-all inline-flex items-center gap-2 shadow-lg shadow-[#182b67]/20 hover:shadow-sky-500/25'
+                    >
+                      <span>Start Your App Project</span>
+                      <ArrowRight size={16} />
+                    </a>
+                    <a
+                      href='#tech-stacks'
+                      className='px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-[#182b67] border border-slate-300 font-bold text-xs sm:text-sm transition-all shadow-2xs'
+                    >
+                      Explore Tech Stack
+                    </a>
+                  </div>
+
+                  {/* Platform Badges */}
+                  <div className='flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600 mb-8'>
+                    <span className='inline-flex items-center gap-1.5'>
+                      <Apple size={14} className='text-[#182b67]' />
+                      Apple App Store Ready
+                    </span>
+                    <span className='inline-flex items-center gap-1.5'>
+                      <Play size={13} className='text-emerald-600' />
+                      Google Play Ready
+                    </span>
+                    <span className='inline-flex items-center gap-1.5'>
+                      <CheckCircle2 size={14} className='text-emerald-500' />
+                      Offline-First &amp; Secure
+                    </span>
+                  </div>
+
+                  {/* Compact KPI Strip */}
+                  <div className='grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 pt-6 border-t border-slate-200'>
+                    <div>
+                      <div className='text-xl sm:text-2xl font-INB text-[#182b67]'>150+</div>
+                      <div className='text-[11px] sm:text-xs text-slate-500'>Apps Launched</div>
+                    </div>
+                    <div>
+                      <div className='text-xl sm:text-2xl font-INB text-[#182b67]'>100%</div>
+                      <div className='text-[11px] sm:text-xs text-slate-500'>Store Approved</div>
+                    </div>
+                    <div>
+                      <div className='text-xl sm:text-2xl font-INB text-[#182b67]'>99.9%</div>
+                      <div className='text-[11px] sm:text-xs text-slate-500'>Crash-Free</div>
+                    </div>
+                    <div>
+                      <div className='text-xl sm:text-2xl font-INB text-[#182b67]'>24/7</div>
+                      <div className='text-[11px] sm:text-xs text-slate-500'>App Support</div>
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Right Column: Sleek Smartphone Mockup Showcase */}
+                <motion.div
+                  initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.65, delay: 0.1, ease: 'easeOut' }}
+                  className='lg:col-span-6 relative flex items-center justify-center py-4'
                 >
-                  <PhoneCall size={15} className='text-sky-500' />
-                  <span>Call Architects: +91 82880 29916</span>
-                </a>
-              </motion.div>
+                  {/* Floating Badge: Top Left */}
+                  <div className='hidden sm:flex items-center gap-2.5 absolute top-8 left-4 xl:left-10 z-20 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-lg'>
+                    <div className='w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center'>
+                      <Zap size={16} />
+                    </div>
+                    <div>
+                      <div className='text-xs font-INB text-[#182b67] leading-none'>60 FPS Native</div>
+                      <div className='text-[10px] text-slate-500 mt-0.5'>Smooth Gestures</div>
+                    </div>
+                  </div>
 
-              {/* Direct Trust Credentials Strip */}
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                className='flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-8 gap-y-2.5 text-xs sm:text-sm font-semibold text-white bg-slate-900/55 backdrop-blur-xs px-5 py-2.5 rounded-2xl border border-white/10 max-w-4xl mx-auto'
-              >
-                <div className='flex items-center gap-2'>
-                  <span className='w-2 h-2 rounded-full bg-emerald-500'></span>
-                  <span>100% Ownership</span>
-                </div>
-                <div className='flex items-center gap-2'>
-                  <span className='w-2 h-2 rounded-full bg-sky-500'></span>
-                  <span>Expirence App Developer</span>
-                </div>
-                <div className='flex items-center gap-2'>
-                  <span className='w-2 h-2 rounded-full bg-[#182b67]'></span>
-                  <span>App & Play Store Approved</span>
-                </div>
-                <div className='flex items-center gap-2'>
-                  <span className='w-2 h-2 rounded-full bg-indigo-500'></span>
-                  <span>Source Code Included</span>
-                </div>
-              </motion.div>
+                  {/* Floating Badge: Mid Right */}
+                  <div className='hidden sm:flex items-center gap-2.5 absolute top-1/2 -translate-y-1/2 right-2 xl:right-8 z-20 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-lg'>
+                    <div className='w-8 h-8 rounded-lg bg-amber-50 text-amber-500 flex items-center justify-center'>
+                      <Award size={16} />
+                    </div>
+                    <div>
+                      <div className='text-xs font-INB text-[#182b67] leading-none'>4.9★ Rated</div>
+                      <div className='text-[10px] text-slate-500 mt-0.5'>Store Quality</div>
+                    </div>
+                  </div>
 
+                  {/* Floating Badge: Bottom Left */}
+                  <div className='hidden sm:flex items-center gap-2.5 absolute bottom-8 left-6 xl:left-12 z-20 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-lg'>
+                    <div className='w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center'>
+                      <ShieldCheck size={16} />
+                    </div>
+                    <div>
+                      <div className='text-xs font-INB text-[#182b67] leading-none'>Biometric Auth</div>
+                      <div className='text-[10px] text-slate-500 mt-0.5'>FaceID &amp; Encrypted</div>
+                    </div>
+                  </div>
+
+                  {/* Phone Device Frame */}
+                  <div className='relative w-[280px] sm:w-[300px] rounded-[2.6rem] bg-slate-900 p-2.5 shadow-2xl shadow-slate-900/25 ring-1 ring-slate-800'>
+                    {/* Screen */}
+                    <div className='rounded-[2rem] bg-slate-50 overflow-hidden'>
+                      {/* Status Bar & Dynamic Island */}
+                      <div className='flex items-center justify-between px-5 pt-3 pb-2 bg-white'>
+                        <span className='text-[10px] font-bold text-slate-800'>9:41</span>
+                        <div className='w-20 h-4.5 rounded-full bg-slate-900' />
+                        <div className='flex items-center gap-1'>
+                          <span className='w-3 h-2 rounded-xs bg-slate-800' />
+                        </div>
+                      </div>
+
+                      {/* App Header */}
+                      <div className='px-4 pt-2 pb-4 bg-gradient-to-br from-[#182b67] to-sky-600 text-white'>
+                        <div className='flex items-center justify-between mb-3'>
+                          <div>
+                            <div className='text-[10px] text-sky-100'>Good Morning</div>
+                            <div className='text-sm font-INB'>Your Mobile App</div>
+                          </div>
+                          <div className='w-8 h-8 rounded-full bg-white/15 flex items-center justify-center'>
+                            <Smartphone size={14} />
+                          </div>
+                        </div>
+                        <div className='p-3 rounded-2xl bg-white/12 backdrop-blur-sm border border-white/15'>
+                          <div className='text-[10px] text-sky-100'>Active App Users</div>
+                          <div className='flex items-end justify-between mt-0.5'>
+                            <span className='text-xl font-INB'>28,940</span>
+                            <span className='text-[10px] font-bold text-emerald-300'>+34% ↑</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* App Body Content */}
+                      <div className='p-4 space-y-3'>
+                        {/* Quick Actions */}
+                        <div className='grid grid-cols-3 gap-2'>
+                          {[
+                            { label: 'Orders', val: '142', color: 'text-sky-600 bg-sky-50' },
+                            { label: 'Push', val: '98%', color: 'text-emerald-600 bg-emerald-50' },
+                            { label: 'Sync', val: 'Live', color: 'text-indigo-600 bg-indigo-50' }
+                          ].map((item) => (
+                            <div
+                              key={item.label}
+                              className='p-2.5 rounded-xl bg-white border border-slate-200/80 text-center'
+                            >
+                              <div className={`text-xs font-INB rounded-md py-0.5 ${item.color}`}>
+                                {item.val}
+                              </div>
+                              <div className='text-[9px] text-slate-500 mt-1'>{item.label}</div>
+                            </div>
+                          ))}
+                        </div>
+
+                        {/* Activity Feed */}
+                        <div className='p-3 rounded-xl bg-white border border-slate-200/80 space-y-2.5'>
+                          <div className='text-[10px] font-bold text-[#182b67]'>Recent Activity</div>
+                          {[
+                            { title: 'Payment Verified', sub: 'UPI • Instant Sync' },
+                            { title: 'iOS Build v2.4 Live', sub: 'App Store Approved' },
+                            { title: 'Android Push Sent', sub: '99.2% Delivery' }
+                          ].map((row) => (
+                            <div key={row.title} className='flex items-center gap-2.5'>
+                              <span className='w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0'>
+                                <CheckCircle2 size={12} />
+                              </span>
+                              <div className='min-w-0'>
+                                <div className='text-[10px] font-bold text-slate-800 truncate'>
+                                  {row.title}
+                                </div>
+                                <div className='text-[9px] text-slate-400 truncate'>{row.sub}</div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Bottom App Tab Bar */}
+                      <div className='flex items-center justify-around py-2.5 bg-white border-t border-slate-200/80'>
+                        <span className='w-5 h-1.5 rounded-full bg-[#182b67]' />
+                        <span className='w-4 h-1.5 rounded-full bg-slate-200' />
+                        <span className='w-4 h-1.5 rounded-full bg-slate-200' />
+                        <span className='w-4 h-1.5 rounded-full bg-slate-200' />
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
             </div>
           </header>
 
           {/* =====================================================================
-              MOBILE APP DELIVERABLES TIMELINE SECTION
+              MOBILE APP DELIVERABLES TIMELINE SECTION (COMPACT HORIZONTAL)
           ===================================================================== */}
-          <section className='py-16 sm:py-20 bg-slate-50 border-t border-slate-200/80'>
-            <div className='max-w-5xl mx-auto px-4 sm:px-6 lg:px-8'>
-              <div className='text-center max-w-2xl mx-auto mb-12 sm:mb-16'>
-                <span className='inline-block px-3.5 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold uppercase tracking-wider mb-3'>
+          <section className='py-8 sm:py-10 bg-slate-50 border-t border-slate-200/80'>
+            <div className='w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12'>
+              <div className='text-center max-w-2xl mx-auto mb-6'>
+                <span className='inline-block px-3 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[11px] font-bold uppercase tracking-wider mb-2'>
                   What We Provide
                 </span>
-                <h2 className='text-2xl sm:text-3xl md:text-4xl font-INB text-[#182b67]'>
+                <h2 className='text-2xl sm:text-3xl font-INB text-[#182b67]'>
                   Everything Included in Your Mobile App
                 </h2>
-                <p className='text-slate-600 text-sm sm:text-base mt-2'>
+                <p className='text-slate-600 text-xs sm:text-sm mt-1.5'>
                   From intuitive mobile UI/UX to App Store &amp; Play Store deployment, here is our complete end-to-end app delivery timeline.
                 </p>
               </div>
 
               <div className='relative'>
-                {/* Vertical Timeline Line */}
-                <div className='absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 bg-sky-200 sm:-translate-x-1/2' />
+                {/* Horizontal Connector Line (Desktop) */}
+                <div className='hidden lg:block absolute top-4 left-8 right-8 h-0.5 bg-sky-200' />
 
-                <div className='space-y-8 sm:space-y-10'>
+                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4'>
                   {[
                     {
                       step: '01',
@@ -636,41 +743,24 @@ export default function MobileApplication() {
                       title: 'Post-Launch Support & OS Updates',
                       desc: 'Dedicated crash monitoring, OS compatibility updates, and ongoing feature enhancements after launch.',
                     },
-                  ].map((item, idx) => {
-                    const isEven = idx % 2 === 0
-                    return (
-                      <div
-                        key={item.step}
-                        className={`relative flex items-start sm:items-center ${
-                          isEven ? 'sm:flex-row' : 'sm:flex-row-reverse'
-                        }`}
-                      >
-                        {/* Timeline Node */}
-                        <div className='absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#182b67] text-white border-4 border-sky-100 flex items-center justify-center text-[11px] font-INB shadow-sm z-10'>
-                          {item.step}
-                        </div>
-
-                        {/* Content Card */}
-                        <div
-                          className={`ml-12 sm:ml-0 sm:w-[calc(50%-2rem)] ${
-                            isEven ? 'sm:pr-4' : 'sm:pl-4'
-                          }`}
-                        >
-                          <div className='bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-sky-300 transition-all'>
-                            <div className='text-[11px] font-bold uppercase tracking-wider text-sky-600 mb-1'>
-                              Deliverable {item.step}
-                            </div>
-                            <h3 className='font-INB text-base sm:text-lg text-[#182b67] mb-1.5'>
-                              {item.title}
-                            </h3>
-                            <p className='text-xs sm:text-sm text-slate-600 leading-relaxed'>
-                              {item.desc}
-                            </p>
-                          </div>
-                        </div>
+                  ].map((item) => (
+                    <div key={item.step} className='relative flex flex-col items-start lg:items-center lg:text-center'>
+                      {/* Step Badge */}
+                      <div className='relative z-10 w-8 h-8 rounded-full bg-[#182b67] text-white border-4 border-sky-100 flex items-center justify-center text-[11px] font-INB shadow-xs mb-3'>
+                        {item.step}
                       </div>
-                    )
-                  })}
+
+                      {/* Compact Card */}
+                      <div className='w-full flex-1 bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs hover:shadow-md hover:border-sky-300 transition-all'>
+                        <h3 className='font-INB text-sm text-[#182b67] mb-1 leading-snug'>
+                          {item.title}
+                        </h3>
+                        <p className='text-xs text-slate-600 leading-relaxed'>
+                          {item.desc}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>

@@ -335,15 +335,15 @@ export default function WebApplication() {
         capabilities:
           Array.isArray(item.features) && item.features.length > 0
             ? item.features
-                .map((f) => (typeof f === 'string' ? f : f.description))
-                .filter(Boolean)
+              .map((f) => (typeof f === 'string' ? f : f.description))
+              .filter(Boolean)
             : matchedDefault?.capabilities || [],
         metrics:
           Array.isArray(item.metrics) && item.metrics.length > 0
             ? item.metrics.map((m) => ({
-                val: m.value ?? m.val ?? '',
-                label: m.label ?? ''
-              }))
+              val: m.value ?? m.val ?? '',
+              label: m.label ?? ''
+            }))
             : matchedDefault?.metrics || []
       }
     })
@@ -452,228 +452,429 @@ export default function WebApplication() {
           </div>
 
           {/* =========================================================================
-              1. HERO: BRIGHT LIGHT-THEME (WHITE) WITH DEVELOPMENT BACKGROUND VIDEO
-                 - Video playing in background with luminous light/white frosted overlay
-                 - Deep navy / Pisoft orange typography for razor-sharp readability
-                 - Clean, official, enterprise IT agency feel in light theme
-                 - Navbar clearance: pt-32 sm:pt-36 lg:pt-40 xl:pt-44
+              1. HERO: MODERN SPLIT-SCREEN WEB ENGINEERING SHOWCASE
+                 - Crisp light canvas with subtle grid & ambient lighting
+                 - Left: High-contrast typography, clear CTAs & KPI strip
+                 - Right: Interactive-style browser mockup with floating performance badges
              ========================================================================= */}
-          <header className='relative min-h-[75vh] lg:min-h-[82vh] w-full flex items-center justify-center overflow-hidden bg-white pt-20 sm:pt-24 lg:pt-28 xl:pt-30 pb-8 sm:pb-10 border-b border-slate-200/80'>
-            
-            {/* Background Development Video with Luminous Translucent White Overlay */}
-            <div className='absolute inset-0 w-full h-full overflow-hidden z-0'>
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload='auto'
-                poster='/website-Photo.webp'
-                className='w-full h-full object-cover object-center scale-105 opacity-100 filter contrast-[1.12] brightness-[1.02]'
-              >
-                {/* Official engineering video */}
-                <source
-                  src='https://firebasestorage.googleapis.com/v0/b/carrier-lief.firebasestorage.app/o/bannerVideo%2Fp2.mp4?alt=media&token=ef681c2f-bf7a-4f77-8ab3-ae9f1554e20e'
-                  type='video/mp4'
-                />
-              </video>
-
-              {/* Translucent Frosted Glass Overlay (Video is clearly visible underneath) */}
-              <div className='absolute inset-0 bg-gradient-to-b from-white/30 via-white/18 to-white/35' />
-              <div className='absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-sky-100/15 via-transparent to-transparent pointer-events-none' />
-
-              {/* Subtle Tech Hex/Grid Pattern */}
+          <header className='relative w-full overflow-hidden bg-gradient-to-br from-slate-50 via-white to-sky-50/60 pt-28 sm:pt-32 lg:pt-36 pb-14 sm:pb-20 border-b border-slate-200/80'>
+            {/* Tech & AI Background Image with Soft Luminous Overlay */}
+            <div className='pointer-events-none absolute inset-0 overflow-hidden z-0'>
+              <img
+                src='/web-hero-bg.jpg'
+                alt='AI and web development background'
+                className='w-full h-full object-cover object-center opacity-100 contrast-[1.08] saturate-[1.15] scale-105'
+              />
+              <div className='absolute inset-0 bg-gradient-to-r from-white/65 via-white/25 to-transparent' />
               <div
-                className='absolute inset-0 opacity-10 pointer-events-none'
+                className='absolute inset-0 opacity-[0.12]'
                 style={{
-                  backgroundImage: `radial-gradient(rgba(15, 23, 42, 0.2) 1px, transparent 0)`,
-                  backgroundSize: '24px 24px'
+                  backgroundImage:
+                    'radial-gradient(rgba(24, 43, 103, 0.14) 1px, transparent 1px)',
+                  backgroundSize: '28px 28px'
                 }}
               />
             </div>
 
-            {/* Foreground Content (Translucent IT Professional Presentation) */}
-            <div className='relative z-10 w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12 text-center'>
-              
-              {/* Luminous Enterprise Badge with Live Indicator */}
-              <motion.div
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className='inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 backdrop-blur-md text-sky-700 text-xs font-bold uppercase tracking-wider mb-5 border border-sky-200/90 shadow-sm'
-              >
-                <span className='relative flex h-2 w-2'>
-                  <span className='animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75'></span>
-                  <span className='relative inline-flex rounded-full h-2 w-2 bg-emerald-600'></span>
-                </span>
-                <span>Pisoft Digital Labs • Enterprise Software Engineering Hub</span>
-              </motion.div>
-
-              {/* Main Headline */}
-              <motion.h1
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.1 }}
-                className='text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-INB text-[#182b67] leading-[1.14] sm:leading-[1.10] tracking-tight mb-5 max-w-5xl mx-auto drop-shadow-xs'
-              >
-                Engineering High-Performance <br />
-                <span className='text-sky-500'>
-                  Custom Web Applications
-                </span> <br />
-                & Enterprise Websites
-              </motion.h1>
-
-              {/* Subtitle */}
-              <motion.p
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className='text-white font-medium text-sm sm:text-base md:text-lg lg:text-xl font-in leading-relaxed mb-7 max-w-3xl mx-auto bg-slate-900/55 backdrop-blur-xs px-5 py-3 rounded-2xl border border-white/10 shadow-md'
-              >
-                Pisoft Informatics is a premier web engineering firm delivering high-speed websites, custom cloud portals, and enterprise web platforms. Handcrafted with <strong>MERN Stack</strong>, <strong>Java Spring Boot</strong>, <strong>Python (Django, FastAPI, Flask)</strong>, and <strong>Next.js</strong> in Mohali, Punjab.
-              </motion.p>
-
-              {/* Dual Action CTAs */}
-              <motion.div
-                initial={{ opacity: 0, y: 25 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.3 }}
-                className='flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-9'
-              >
-                <a
-                  href='#project-consultation'
-                  className='w-full sm:w-auto px-8 py-3.5 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-sky-500/25 transition-all flex items-center justify-center gap-2.5 cursor-pointer transform hover:-translate-y-0.5'
+            <div className='relative z-10 w-full max-w-[1440px] mx-auto px-4 sm:px-6 md:px-10 lg:px-12'>
+              <div className='grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center'>
+                {/* Left Column: Copy, CTAs & Metrics */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.55, ease: 'easeOut' }}
+                  className='lg:col-span-6 text-left'
                 >
-                  <span>Start Your Web Project / Quote</span>
-                  <ArrowRight size={16} />
-                </a>
+                  <div className='inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-sky-200 shadow-2xs text-sky-700 text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-5'>
+                    <span className='w-2 h-2 rounded-full bg-emerald-500 animate-pulse' />
+                    <span>Pisoft Web Engineering Studio</span>
+                  </div>
 
-                <a
-                  href='tel:+918288029916'
-                  className='w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white/95 hover:bg-white text-[#182b67] border border-slate-200/90 font-bold text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center gap-2.5 shadow-sm'
+                  <h1 className='text-3xl sm:text-5xl xl:text-[3.5rem] font-INB text-[#182b67] leading-[1.1] tracking-tight mb-5'>
+                    Custom Websites &amp;{' '}
+                    <span className='text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-600'>
+                      Web Applications
+                    </span>{' '}
+                    Built for Growth
+                  </h1>
+
+                  <p className='text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed mb-7 max-w-xl'>
+                    High-speed business websites, custom cloud portals, and enterprise SaaS platforms engineered with{' '}
+                    <strong className='text-[#182b67]'>MERN</strong>,{' '}
+                    <strong className='text-[#182b67]'>Spring Boot</strong>,{' '}
+                    <strong className='text-[#182b67]'>Next.js</strong> &amp;{' '}
+                    <strong className='text-[#182b67]'>Python</strong>.
+                  </p>
+
+                  {/* Action Buttons */}
+                  <div className='flex flex-wrap items-center gap-3 mb-6'>
+                    <a
+                      href='#project-consultation'
+                      className='px-7 py-3.5 rounded-xl bg-[#182b67] hover:bg-sky-600 text-white font-INB text-xs sm:text-sm transition-all inline-flex items-center gap-2 shadow-lg shadow-[#182b67]/20 hover:shadow-sky-500/25'
+                    >
+                      <span>Start Your Project</span>
+                      <ArrowRight size={16} />
+                    </a>
+                    <a
+                      href='#tech-stacks'
+                      className='px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-[#182b67] border border-slate-300 font-bold text-xs sm:text-sm transition-all shadow-2xs'
+                    >
+                      Explore Tech Stack
+                    </a>
+                  </div>
+
+                  {/* Quick Trust Signals */}
+                  <div className='flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-600 mb-8'>
+                    <span className='inline-flex items-center gap-1.5'>
+                      <CheckCircle2 size={14} className='text-emerald-500' />
+                      Free Architecture Review
+                    </span>
+                    <span className='inline-flex items-center gap-1.5'>
+                      <CheckCircle2 size={14} className='text-emerald-500' />
+                      100% Source Code Ownership
+                    </span>
+                    <span className='inline-flex items-center gap-1.5'>
+                      <CheckCircle2 size={14} className='text-emerald-500' />
+                      SEO &amp; Mobile Ready
+                    </span>
+                  </div>
+
+                  {/* Compact KPI Strip */}
+                  <div className='grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 pt-6 border-t border-slate-200'>
+                    <div>
+                      <div className='text-xl sm:text-2xl font-INB text-[#182b67]'>450+</div>
+                      <div className='text-[11px] sm:text-xs text-slate-500'>Websites Built</div>
+                    </div>
+                    <div>
+                      <div className='text-xl sm:text-2xl font-INB text-[#182b67]'>99.9%</div>
+                      <div className='text-[11px] sm:text-xs text-slate-500'>Cloud Uptime</div>
+                    </div>
+                    <div>
+                      <div className='text-xl sm:text-2xl font-INB text-[#182b67]'>&lt; 0.6s</div>
+                      <div className='text-[11px] sm:text-xs text-slate-500'>Avg Load Speed</div>
+                    </div>
+                    <div>
+                      <div className='text-xl sm:text-2xl font-INB text-[#182b67]'>24/7</div>
+                      <div className='text-[11px] sm:text-xs text-slate-500'>Tech Support</div>
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* Right Column: Sleek Browser Mockup Showcase */}
+                <motion.div
+                  initial={{ opacity: 0, y: 24, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.65, delay: 0.1, ease: 'easeOut' }}
+                  className='lg:col-span-6 relative'
                 >
-                  <PhoneCall size={15} className='text-sky-500' />
-                  <span>Call Architects: +91 82880 29916</span>
-                </a>
-              </motion.div>
+                  {/* Floating Badge: Top Right */}
+                  <div className='hidden sm:flex items-center gap-2.5 absolute -top-4 -right-2 z-20 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-lg'>
+                    <div className='w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center'>
+                      <Zap size={16} />
+                    </div>
+                    <div>
+                      <div className='text-xs font-INB text-[#182b67] leading-none'>100/100</div>
+                      <div className='text-[10px] text-slate-500 mt-0.5'>Core Web Vitals</div>
+                    </div>
+                  </div>
 
-              {/* Direct Trust Credentials Strip */}
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.4 }}
-                className='flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-8 gap-y-2.5 text-xs sm:text-sm font-semibold text-white bg-slate-900/55 backdrop-blur-xs px-5 py-2.5 rounded-2xl border border-white/10 max-w-4xl mx-auto'
-              >
-                <div className='flex items-center gap-2'>
-                  <span className='w-2 h-2 rounded-full bg-emerald-500'></span>
-                  <span>Full Source Code Ownership</span>
-                </div>
-                <div className='flex items-center gap-2'>
-                  <span className='w-2 h-2 rounded-full bg-sky-500'></span>
-                  <span>In-House Developers</span>
-                </div>
-                <div className='flex items-center gap-2'>
-                  <span className='w-2 h-2 rounded-full bg-blue-400'></span>
-                  <span>Enterprise-Grade Security</span>
-                </div>
-                <div className='flex items-center gap-2'>
-                  <span className='w-2 h-2 rounded-full bg-indigo-400'></span>
-                  <span>99.9% Uptime &amp; Fast Delivery</span>
-                </div>
-              </motion.div>
+                  {/* Floating Badge: Bottom Left */}
+                  <div className='hidden sm:flex items-center gap-2.5 absolute -bottom-4 -left-3 z-20 px-4 py-2.5 rounded-2xl bg-white border border-slate-200/90 shadow-lg'>
+                    <div className='w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center'>
+                      <ShieldCheck size={16} />
+                    </div>
+                    <div>
+                      <div className='text-xs font-INB text-[#182b67] leading-none'>SSL &amp; SOC-2</div>
+                      <div className='text-[10px] text-slate-500 mt-0.5'>Enterprise Security</div>
+                    </div>
+                  </div>
 
+                  {/* Browser Window Frame */}
+                  <div className='rounded-2xl bg-white border border-slate-200 shadow-2xl shadow-slate-900/10 overflow-hidden'>
+                    {/* Browser Top Chrome */}
+                    <div className='flex items-center gap-3 px-4 py-3 bg-slate-100/90 border-b border-slate-200'>
+                      <div className='flex items-center gap-1.5'>
+                        <span className='w-2.5 h-2.5 rounded-full bg-rose-400' />
+                        <span className='w-2.5 h-2.5 rounded-full bg-amber-400' />
+                        <span className='w-2.5 h-2.5 rounded-full bg-emerald-400' />
+                      </div>
+                      <div className='flex-1 flex items-center justify-center gap-1.5 px-3 py-1 rounded-md bg-white border border-slate-200 text-[11px] text-slate-500'>
+                        <Lock size={11} className='text-emerald-500' />
+                        <span className='truncate'>app.yourbusiness.com/dashboard</span>
+                      </div>
+                      <Monitor size={14} className='text-slate-400 hidden sm:block' />
+                    </div>
+
+                    {/* Dashboard Preview Body */}
+                    <div className='p-5 sm:p-6 bg-gradient-to-b from-slate-50/70 to-white'>
+                      {/* Top Header Row */}
+                      <div className='flex items-center justify-between mb-5'>
+                        <div>
+                          <div className='text-sm font-INB text-[#182b67]'>Platform Overview</div>
+                          <div className='text-[11px] text-slate-500'>Real-time web performance &amp; traffic</div>
+                        </div>
+                        <span className='px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200'>
+                          ● Live
+                        </span>
+                      </div>
+
+                      {/* Mini Metric Cards */}
+                      <div className='grid grid-cols-3 gap-3 mb-5'>
+                        <div className='p-3 rounded-xl bg-white border border-slate-200/80 shadow-2xs'>
+                          <div className='text-[10px] text-slate-500'>Active Users</div>
+                          <div className='text-base sm:text-lg font-INB text-[#182b67] mt-0.5'>12,480</div>
+                          <div className='text-[10px] text-emerald-600 font-semibold mt-0.5'>+28.4% ↑</div>
+                        </div>
+                        <div className='p-3 rounded-xl bg-white border border-slate-200/80 shadow-2xs'>
+                          <div className='text-[10px] text-slate-500'>API Latency</div>
+                          <div className='text-base sm:text-lg font-INB text-[#182b67] mt-0.5'>4.2ms</div>
+                          <div className='text-[10px] text-sky-600 font-semibold mt-0.5'>Edge Cached</div>
+                        </div>
+                        <div className='p-3 rounded-xl bg-white border border-slate-200/80 shadow-2xs'>
+                          <div className='text-[10px] text-slate-500'>SEO Score</div>
+                          <div className='text-base sm:text-lg font-INB text-[#182b67] mt-0.5'>99/100</div>
+                          <div className='text-[10px] text-emerald-600 font-semibold mt-0.5'>Optimal</div>
+                        </div>
+                      </div>
+
+                      {/* Visual Bar Chart Card */}
+                      <div className='p-4 rounded-xl bg-white border border-slate-200/80 mb-5'>
+                        <div className='flex items-center justify-between mb-3'>
+                          <span className='text-xs font-bold text-[#182b67]'>Monthly Conversions</span>
+                          <span className='text-[10px] text-slate-400'>Last 7 months</span>
+                        </div>
+                        <div className='flex items-end justify-between gap-2 h-24'>
+                          {[38, 52, 46, 68, 74, 88, 96].map((h, i) => (
+                            <div key={i} className='flex-1 flex flex-col items-center gap-1'>
+                              <div
+                                className={`w-full rounded-t-md transition-all ${i === 6
+                                  ? 'bg-gradient-to-t from-[#182b67] to-sky-500'
+                                  : 'bg-sky-100 hover:bg-sky-200'
+                                  }`}
+                                style={{ height: `${h}%` }}
+                              />
+                              <span className='text-[9px] text-slate-400'>
+                                {['M', 'T', 'W', 'T', 'F', 'S', 'S'][i]}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Tech Stack Pill Footer */}
+                      <div className='flex flex-wrap items-center gap-2'>
+                        {['React 19', 'Next.js 15', 'Node.js', 'Spring Boot', 'FastAPI'].map((tech) => (
+                          <span
+                            key={tech}
+                            className='px-2.5 py-1 rounded-lg bg-slate-100 text-[#182b67] text-[10px] font-semibold border border-slate-200/70'
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              </div>
             </div>
           </header>
 
           {/* =====================================================================
-              WEBSITE DELIVERABLES TIMELINE SECTION
+              WHAT YOU GET & WHY CHOOSE PISOFT
           ===================================================================== */}
-          <section className='py-16 sm:py-20 bg-slate-50 border-t border-slate-200/80'>
-            <div className='max-w-5xl mx-auto px-4 sm:px-6 lg:px-8'>
-              <div className='text-center max-w-2xl mx-auto mb-12 sm:mb-16'>
+          <section className='py-8 sm:py-10 bg-white border-t border-slate-200/80'>
+            <div className='w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12'>
+              <div className='text-center max-w-2xl mx-auto mb-6 sm:mb-8'>
                 <span className='inline-block px-3.5 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold uppercase tracking-wider mb-3'>
                   What We Provide
                 </span>
                 <h2 className='text-2xl sm:text-3xl md:text-4xl font-INB text-[#182b67]'>
-                  Everything Included in Your Website
+                  What You Get With Our Website Development Services
                 </h2>
-                <p className='text-slate-600 text-sm sm:text-base mt-2'>
-                  From pixel-perfect design to post-launch support, here is our complete end-to-end website delivery timeline.
-                </p>
+              </div>
+
+              <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-8'>
+                {[
+                  {
+                    num: '01',
+                    title: 'Attractive Website Design',
+                    desc: 'Get a beautiful and professional website that represents your business, builds trust, and creates a great first impression.',
+                  },
+                  {
+                    num: '02',
+                    title: 'Works on Every Device',
+                    desc: 'Whether your customers visit from a mobile phone, tablet, or computer, your website will look great and work smoothly on every screen.',
+                  },
+                  {
+                    num: '03',
+                    title: 'Fast Website & Google Visibility',
+                    desc: 'We build websites that load quickly and follow Google-friendly practices, helping potential customers discover your business online.',
+                  },
+                  {
+                    num: '04',
+                    title: 'Easy Website Management',
+                    desc: 'Want to change a photo, update a service, or add a new offer? Manage your website content easily without needing a developer every time.',
+                  },
+                  {
+                    num: '05',
+                    title: 'Connect With More Customers',
+                    desc: 'Make it easy for customers to contact you through contact forms, phone calls, email, and WhatsApp. Receive inquiries and stay connected with potential customers.',
+                  },
+                  {
+                    num: '06',
+                    title: 'Website Security & Data Protection',
+                    desc: 'Keep your website protected with SSL security, regular backups, and reliable hosting solutions to help keep your business online.',
+                  },
+                  {
+                    num: '07',
+                    title: 'Technical Support Whenever You Need',
+                    desc: 'Need help after your website goes live? Our team is here to help with website updates, technical issues, and maintenance.',
+                  },
+                  {
+                    num: '08',
+                    title: 'Online Business & Shopping Features',
+                    desc: 'Want to sell products online? We can develop an online store where customers can browse products, place orders, and make payments.',
+                  },
+                ].map((item) => (
+                  <div
+                    key={item.num}
+                    className='rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:bg-white hover:border-sky-300 hover:shadow-md transition-all'
+                  >
+                    <div className='text-xs font-INB text-sky-600 mb-1.5'>{item.num}.</div>
+                    <h3 className='font-INB text-base text-[#182b67] mb-2'>{item.title}</h3>
+                    <p className='text-xs sm:text-sm text-slate-600 leading-relaxed'>{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Why Choose Pisoft? */}
+              <div className='rounded-3xl bg-[#182b67] text-white p-6 sm:p-8'>
+                <h3 className='font-INB text-xl sm:text-2xl text-white mb-4'>
+                  Why Choose Pisoft?
+                </h3>
+                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs sm:text-sm'>
+                  {[
+                    {
+                      title: 'Everything Under One Roof',
+                      desc: 'Design, development, hosting, and support in one place.',
+                    },
+                    {
+                      title: 'Made for Your Business',
+                      desc: 'Every website is designed according to your business needs.',
+                    },
+                    {
+                      title: 'Easy to Use',
+                      desc: 'Simple website management without unnecessary complications.',
+                    },
+                    {
+                      title: 'Room to Grow',
+                      desc: 'Add new features and services as your business grows.',
+                    },
+                    {
+                      title: 'Reliable Support',
+                      desc: 'Get assistance whenever you need technical help.',
+                    },
+                  ].map((item) => (
+                    <div key={item.title} className='rounded-2xl bg-white/10 border border-white/15 p-4'>
+                      <div className='font-INB text-sky-300 mb-1'>{item.title}</div>
+                      <p className='text-blue-100/85 text-xs leading-relaxed'>{item.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* =====================================================================
+              OUR WEBSITE DEVELOPMENT PROCESS (COMPACT HORIZONTAL TIMELINE)
+          ===================================================================== */}
+          <section className='py-8 sm:py-10 bg-slate-50 border-t border-slate-200/80'>
+            <div className='w-full max-w-[1850px] mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-12'>
+              <div className='text-center max-w-2xl mx-auto mb-6'>
+                <span className='inline-block px-3 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[11px] font-bold uppercase tracking-wider mb-2'>
+                  Step-by-Step
+                </span>
+                <h2 className='text-2xl sm:text-3xl font-INB text-[#182b67]'>
+                  Our Website Development Process
+                </h2>
               </div>
 
               <div className='relative'>
-                {/* Vertical Timeline Line */}
-                <div className='absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 bg-sky-200 sm:-translate-x-1/2' />
+                {/* Horizontal Connector Line (Desktop) */}
+                <div className='hidden lg:block absolute top-4 left-8 right-8 h-0.5 bg-sky-200' />
 
-                <div className='space-y-8 sm:space-y-10'>
+                <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4'>
                   {[
                     {
                       step: '01',
-                      title: 'Custom UI/UX & Responsive Design',
-                      desc: 'Mobile-first, brand-tailored layouts crafted for desktop, tablet, and smartphone screens with smooth micro-interactions.',
+                      title: 'Understanding Your Business',
+                      desc: 'We first understand your business, your goals, and what you want your website to achieve.',
                     },
                     {
                       step: '02',
-                      title: 'SEO-Ready Architecture & Fast Loading',
-                      desc: 'Clean semantic structure, meta tags, sitemap, and Core Web Vitals optimization so your site ranks and loads fast.',
+                      title: 'Designing Your Website',
+                      desc: 'We create a design that matches your brand and gives your customers a great experience.',
                     },
                     {
                       step: '03',
-                      title: 'Admin Dashboard & Content Control',
-                      desc: 'Easy-to-use admin panel to update pages, blogs, services, gallery, and banners anytime without writing code.',
+                      title: 'Building Your Website',
+                      desc: 'Our developers turn the approved design into a fully working website with the features you need.',
                     },
                     {
                       step: '04',
-                      title: 'Lead Forms, WhatsApp & CRM Integration',
-                      desc: 'Smart inquiry forms, instant email/WhatsApp notifications, and direct CRM lead capture to grow your conversions.',
+                      title: 'Testing Everything',
+                      desc: 'We check the website on different devices and browsers to make sure everything works properly.',
                     },
                     {
                       step: '05',
-                      title: 'SSL Security, Cloud Hosting & Backups',
-                      desc: 'HTTPS encryption, firewall protection, and automated backups to keep your business website safe and online 24/7.',
+                      title: 'Launching Your Website',
+                      desc: 'Once everything is ready, we make your website live so customers can visit it from anywhere.',
                     },
                     {
                       step: '06',
-                      title: 'Post-Launch Support & Maintenance',
-                      desc: 'Dedicated technical support, regular updates, and ongoing performance monitoring after your website goes live.',
+                      title: 'Support After Launch',
+                      desc: 'We continue to help you with maintenance, updates, and technical support.',
                     },
-                  ].map((item, idx) => {
-                    const isEven = idx % 2 === 0
-                    return (
-                      <div
-                        key={item.step}
-                        className={`relative flex items-start sm:items-center ${
-                          isEven ? 'sm:flex-row' : 'sm:flex-row-reverse'
-                        }`}
-                      >
-                        {/* Timeline Node */}
-                        <div className='absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-[#182b67] text-white border-4 border-sky-100 flex items-center justify-center text-[11px] font-INB shadow-sm z-10'>
-                          {item.step}
-                        </div>
-
-                        {/* Content Card */}
-                        <div
-                          className={`ml-12 sm:ml-0 sm:w-[calc(50%-2rem)] ${
-                            isEven ? 'sm:pr-4' : 'sm:pl-4'
-                          }`}
-                        >
-                          <div className='bg-white rounded-2xl border border-slate-200 p-5 shadow-xs hover:shadow-md hover:border-sky-300 transition-all'>
-                            <div className='text-[11px] font-bold uppercase tracking-wider text-sky-600 mb-1'>
-                              Deliverable {item.step}
-                            </div>
-                            <h3 className='font-INB text-base sm:text-lg text-[#182b67] mb-1.5'>
-                              {item.title}
-                            </h3>
-                            <p className='text-xs sm:text-sm text-slate-600 leading-relaxed'>
-                              {item.desc}
-                            </p>
-                          </div>
-                        </div>
+                  ].map((item) => (
+                    <div key={item.step} className='relative flex flex-col items-start lg:items-center lg:text-center'>
+                      {/* Step Badge */}
+                      <div className='relative z-10 w-8 h-8 rounded-full bg-[#182b67] text-white border-4 border-sky-100 flex items-center justify-center text-[11px] font-INB shadow-xs mb-3'>
+                        {item.step}
                       </div>
-                    )
-                  })}
+
+                      {/* Compact Card */}
+                      <div className='w-full flex-1 bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs hover:shadow-md hover:border-sky-300 transition-all'>
+                        <h3 className='font-INB text-sm text-[#182b67] mb-1 leading-snug'>
+                          {item.title}
+                        </h3>
+                        <p className='text-xs text-slate-600 leading-relaxed'>
+                          {item.desc}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
+              </div>
+
+              {/* Ready to Take Your Business Online? CTA */}
+              <div className='mt-6 rounded-2xl bg-gradient-to-r from-[#182b67] to-[#101e4a] text-white p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4'>
+                <div>
+                  <h3 className='font-INB text-xl sm:text-2xl text-white'>
+                    Ready to Take Your Business Online?
+                  </h3>
+                  <p className='text-blue-100/85 text-xs sm:text-sm mt-1.5 max-w-2xl'>
+                    Your business deserves a strong online presence. Let Pisoft help you build a website that attracts customers, builds trust, and supports your business growth.
+                  </p>
+                  <p className='text-sky-300 font-INB text-xs sm:text-sm mt-2'>
+                    Let&apos;s Build Something Great Together!
+                  </p>
+                </div>
+                <a
+                  href='#project-consultation'
+                  className='w-full md:w-auto px-6 py-3 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs uppercase tracking-wider shadow-lg transition text-center shrink-0'
+                >
+                  Get Started
+                </a>
               </div>
             </div>
           </section>
@@ -709,98 +910,98 @@ export default function WebApplication() {
               <div className='grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6'>
                 {technologiesLoading
                   ? Array.from({ length: 4 }).map((_, idx) => (
-                      <div
-                        key={idx}
-                        className='p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-sm animate-pulse flex flex-col justify-between min-h-[420px]'
-                      >
-                        <div>
-                          <div className='flex items-center justify-between gap-2 mb-4'>
-                            <div className='flex items-center gap-3'>
-                              <div className='w-11 h-11 rounded-xl bg-slate-200' />
-                              <div className='h-5 w-32 rounded bg-slate-200' />
-                            </div>
-                            <div className='h-5 w-20 rounded-full bg-slate-200' />
+                    <div
+                      key={idx}
+                      className='p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 shadow-sm animate-pulse flex flex-col justify-between min-h-[420px]'
+                    >
+                      <div>
+                        <div className='flex items-center justify-between gap-2 mb-4'>
+                          <div className='flex items-center gap-3'>
+                            <div className='w-11 h-11 rounded-xl bg-slate-200' />
+                            <div className='h-5 w-32 rounded bg-slate-200' />
                           </div>
-                          <div className='h-3 w-3/4 rounded bg-slate-200 mb-4' />
-                          <div className='space-y-2 mb-5'>
-                            <div className='h-3 w-full rounded bg-slate-200' />
-                            <div className='h-3 w-5/6 rounded bg-slate-200' />
-                          </div>
-                          <div className='space-y-2.5 mb-5'>
-                            <div className='h-3 w-full rounded bg-slate-100' />
-                            <div className='h-3 w-11/12 rounded bg-slate-100' />
-                            <div className='h-3 w-10/12 rounded bg-slate-100' />
-                            <div className='h-3 w-9/12 rounded bg-slate-100' />
-                          </div>
+                          <div className='h-5 w-20 rounded-full bg-slate-200' />
                         </div>
-                        <div className='h-10 w-full rounded-xl bg-slate-200' />
+                        <div className='h-3 w-3/4 rounded bg-slate-200 mb-4' />
+                        <div className='space-y-2 mb-5'>
+                          <div className='h-3 w-full rounded bg-slate-200' />
+                          <div className='h-3 w-5/6 rounded bg-slate-200' />
+                        </div>
+                        <div className='space-y-2.5 mb-5'>
+                          <div className='h-3 w-full rounded bg-slate-100' />
+                          <div className='h-3 w-11/12 rounded bg-slate-100' />
+                          <div className='h-3 w-10/12 rounded bg-slate-100' />
+                          <div className='h-3 w-9/12 rounded bg-slate-100' />
+                        </div>
                       </div>
-                    ))
+                      <div className='h-10 w-full rounded-xl bg-slate-200' />
+                    </div>
+                  ))
                   : techPillars.map((pillar) => {
-                      const Icon = pillar.icon
-                      return (
-                        <div
-                          key={pillar.id}
-                          className='p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 hover:border-sky-400 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden'
-                        >
-                          {/* Top Brand Orange Accent Bar */}
-                          <div className='absolute top-0 left-0 right-0 h-1.5 bg-sky-500'></div>
+                    const Icon = pillar.icon
+                    return (
+                      <div
+                        key={pillar.id}
+                        className='p-5 sm:p-6 rounded-2xl sm:rounded-3xl bg-white border border-slate-200 hover:border-sky-400 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group relative overflow-hidden'
+                      >
+                        {/* Top Brand Orange Accent Bar */}
+                        <div className='absolute top-0 left-0 right-0 h-1.5 bg-sky-500'></div>
 
-                          <div>
-                            {/* Top Badge & Icon with Title Side-by-Side */}
-                            <div className='flex items-center justify-between gap-2 mb-3 pt-1'>
-                              <div className='flex items-center gap-3'>
-                                <div className='w-11 h-11 rounded-xl bg-sky-100 text-blue-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform'>
-                                  <Icon size={22} />
-                                </div>
-                                <h3 className='font-INB text-base sm:text-lg text-[#182b67] leading-snug'>
-                                  {pillar.title}
-                                </h3>
+                        <div>
+                          {/* Top Badge & Icon with Title Side-by-Side */}
+                          <div className='flex items-center justify-between gap-2 mb-3 pt-1'>
+                            <div className='flex items-center gap-3'>
+                              <div className='w-11 h-11 rounded-xl bg-sky-100 text-blue-600 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform'>
+                                <Icon size={22} />
                               </div>
-                              <span className='px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-50 border border-sky-200 text-sky-700 font-mono flex-shrink-0'>
-                                {pillar.badge}
-                              </span>
+                              <h3 className='font-INB text-base sm:text-lg text-[#182b67] leading-snug'>
+                                {pillar.title}
+                              </h3>
                             </div>
-
-                            <p className='text-blue-600/90 text-xs font-semibold mb-3'>
-                              {pillar.tagline}
-                            </p>
-
-                            <p className='text-slate-600 text-xs sm:text-sm leading-relaxed mb-4'>
-                              {pillar.desc}
-                            </p>
-
-                            {/* Concrete Deliverables */}
-                            <div className='space-y-2 mb-4'>
-                              {pillar.capabilities.map((cap, i) => (
-                                <div key={i} className='flex items-start gap-2 text-xs text-slate-700'>
-                                  <CheckCircle size={14} className='text-emerald-600 flex-shrink-0 mt-0.5' />
-                                  <span className='leading-tight'>{cap}</span>
-                                </div>
-                              ))}
-                            </div>
-
-                            {/* 3 Metric Pills */}
-                            <div className='grid grid-cols-3 gap-1.5 py-3 border-y border-slate-200 text-center mb-5'>
-                              {pillar.metrics.map((m, idx) => (
-                                <div key={idx} className='p-2 rounded-xl bg-slate-50 border border-slate-200'>
-                                  <div className='font-INB text-xs text-[#182b67]'>{m.val}</div>
-                                  <div className='text-[9px] text-slate-500 leading-tight mt-0.5'>{m.label}</div>
-                                </div>
-                              ))}
-                            </div>
+                            <span className='px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-50 border border-sky-200 text-sky-700 font-mono flex-shrink-0'>
+                              {pillar.badge}
+                            </span>
                           </div>
 
-                          <a
-                            href='#project-consultation'
-                            className='w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-sky-500/20'
-                          >
-                            <span>Build with {pillar.badge}</span>
-                            <ArrowRight size={13} className='text-white/80' />
-                          </a>
+                          <p className='text-blue-600/90 text-xs font-semibold mb-3'>
+                            {pillar.tagline}
+                          </p>
+
+                          <p className='text-slate-600 text-xs sm:text-sm leading-relaxed mb-4'>
+                            {pillar.desc}
+                          </p>
+
+                          {/* Concrete Deliverables */}
+                          <div className='space-y-2 mb-4'>
+                            {pillar.capabilities.map((cap, i) => (
+                              <div key={i} className='flex items-start gap-2 text-xs text-slate-700'>
+                                <CheckCircle size={14} className='text-emerald-600 flex-shrink-0 mt-0.5' />
+                                <span className='leading-tight'>{cap}</span>
+                              </div>
+                            ))}
+                          </div>
+
+                          {/* 3 Metric Pills */}
+                          <div className='grid grid-cols-3 gap-1.5 py-3 border-y border-slate-200 text-center mb-5'>
+                            {pillar.metrics.map((m, idx) => (
+                              <div key={idx} className='p-2 rounded-xl bg-slate-50 border border-slate-200'>
+                                <div className='font-INB text-xs text-[#182b67]'>{m.val}</div>
+                                <div className='text-[9px] text-slate-500 leading-tight mt-0.5'>{m.label}</div>
+                              </div>
+                            ))}
+                          </div>
                         </div>
-                      )
-                    })}
+
+                        <a
+                          href='#project-consultation'
+                          className='w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-blue-600 text-white font-INB text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-1.5 shadow-md shadow-sky-500/20'
+                        >
+                          <span>Build with {pillar.badge}</span>
+                          <ArrowRight size={13} className='text-white/80' />
+                        </a>
+                      </div>
+                    )
+                  })}
               </div>
             </div>
           </section>
@@ -1193,9 +1394,8 @@ export default function WebApplication() {
                           </span>
                           <ChevronDown
                             size={16}
-                            className={`text-slate-500 flex-shrink-0 transition-transform duration-300 ${
-                              isOpen ? 'rotate-180 text-sky-500' : ''
-                            }`}
+                            className={`text-slate-500 flex-shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-sky-500' : ''
+                              }`}
                           />
                         </button>
                         {isOpen && (
