@@ -70,10 +70,8 @@ export default function MobileApplication() {
   const defaultCategoryOptions = useMemo(
     () => [
       { id: 'reactnative', title: 'React Native Universal App (iOS & Android)' },
-      { id: 'flutter', title: 'Flutter Cross-Platform App' },
-      { id: 'swift', title: 'Native Apple iOS App (Swift & SwiftUI)' },
-      { id: 'kotlin', title: 'Native Google Android App (Kotlin & Jetpack)' },
-      { id: 'dual', title: 'Dual Native Build (Swift iOS + Kotlin Android)' },
+      { id: 'ios', title: 'React Native iOS App' },
+      { id: 'android', title: 'React Native Android App' },
       { id: 'erp', title: 'Enterprise Mobile ERP & Field Workforce Solution' }
     ],
     []
@@ -227,63 +225,6 @@ export default function MobileApplication() {
         { val: '90%+', label: 'Code Sharing' },
         { val: '-50%', label: 'Dev Overhead' }
       ]
-    },
-    {
-      id: 'flutter',
-      title: 'Flutter Cross-Platform Apps',
-      badge: 'Flutter & Dart',
-      icon: Layers,
-      tagline: 'Flutter 3.x • Dart • Riverpod • Impeller Engine',
-      desc: 'Pixel-perfect, high-fidelity mobile applications rendered directly with Flutter’s Impeller engine, guaranteeing identical layouts and smooth 120Hz animations on iOS and Android.',
-      capabilities: [
-        'Custom Material 3 & Cupertino adaptive widget design',
-        'Riverpod and Bloc robust reactive state architectures',
-        'High-performance background tasks & push notifications',
-        'Seamless native channel integration for low-level SDKs'
-      ],
-      metrics: [
-        { val: '120 Hz', label: 'Impeller Engine' },
-        { val: '1 Codebase', label: 'iOS & Android' },
-        { val: '99.9%', label: 'Crash-Free' }
-      ]
-    },
-    {
-      id: 'swift',
-      title: 'Native Apple iOS Development',
-      badge: 'Native Swift',
-      icon: Apple,
-      tagline: 'Swift 6 • SwiftUI • UIKit • CoreData • StoreKit',
-      desc: 'Handcrafted native Apple iOS applications engineered strictly to Apple Human Interface Guidelines with Apple Pay, FaceID, WidgetKit, and App Store optimization.',
-      capabilities: [
-        'SwiftUI declarative UI architecture with UIKit interoperability',
-        'CoreData & SwiftData persistent offline storage',
-        'Apple Pay, Face ID / Touch ID biometric authentication',
-        'Apple Watch & iPad universal layout extensions'
-      ],
-      metrics: [
-        { val: '100%', label: 'HIG Compliant' },
-        { val: 'Swift 6', label: 'Memory Safe' },
-        { val: 'Zero', label: 'Rejection SLA' }
-      ]
-    },
-    {
-      id: 'kotlin',
-      title: 'Native Android Development',
-      badge: 'Native Kotlin',
-      icon: Play,
-      tagline: 'Kotlin 2.x • Jetpack Compose • Coroutines • Room DB',
-      desc: 'Mission-critical Android applications engineered with modern Jetpack libraries, MVVM architecture, material dynamic theming, and multi-device tablet / TV support.',
-      capabilities: [
-        'Jetpack Compose reactive UI with Kotlin Coroutines & Flow',
-        'Room database with SQLCipher encryption at rest',
-        'Google Play In-App Billing, FCM Push & Location Services',
-        'Android 15 edge-to-edge support & battery optimization'
-      ],
-      metrics: [
-        { val: '99.9%', label: 'Crash-Free Users' },
-        { val: 'MVVM', label: 'Clean Code' },
-        { val: 'AES-256', label: 'Encrypted DB' }
-      ]
     }
   ], [])
 
@@ -351,8 +292,8 @@ export default function MobileApplication() {
   // Concise Executive Mobile FAQs
   const executiveFaqs = [
     {
-      q: 'Should we choose React Native or Native iOS/Android (Swift/Kotlin) for our app?',
-      a: 'If your priority is faster time-to-market and cost efficiency without sacrificing native feel, React Native is the ideal choice with 90%+ shared code between iOS and Android. If your application demands deep OS-specific widgets, low-level hardware control, or specialized Apple/Google platform APIs, dedicated native Swift (iOS) and Kotlin (Android) development provides maximum control and raw hardware performance.'
+      q: 'Why do you use React Native for both iOS and Android apps?',
+      a: 'React Native delivers true 60 FPS native performance while sharing 90%+ of the codebase between iOS and Android. This gives you faster time-to-market, consistent features across both platforms, lower maintenance costs, and full access to native features like Biometrics, Push Notifications, Camera, and GPS.'
     },
     {
       q: 'Do you handle App Store and Google Play Store deployment and approval?',
@@ -374,16 +315,16 @@ export default function MobileApplication() {
         <title>Mobile App Development Company | iOS, Android, React Native | Pisoft Mohali</title>
         <meta
           name='description'
-          content='Pisoft Informatics is a premier mobile app development company building high-speed native and cross-platform mobile applications using React Native, Swift (iOS), and Kotlin (Android) in Mohali, Punjab.'
+          content='Pisoft Informatics is a premier mobile app development company building high-speed iOS and Android mobile applications using React Native in Mohali, Punjab.'
         />
         <meta
           name='keywords'
-          content='mobile app development Mohali, iOS app development Punjab, Android app developers India, React Native mobile apps, Swift SwiftUI developers, Kotlin Android apps, custom mobile software engineering Pisoft Informatics'
+          content='mobile app development Mohali, iOS app development Punjab, Android app developers India, React Native mobile apps, custom mobile software engineering Pisoft Informatics'
         />
         <meta property='og:title' content='Mobile App Development Company | iOS, Android, React Native | Pisoft Informatics' />
         <meta
           property='og:description'
-          content='Engineered with React Native, Swift (iOS) & Kotlin (Android). Explore Pisoft Informatics custom iOS, Android, and cross-platform mobile engineering.'
+          content='Engineered with React Native for iOS & Android. Explore Pisoft Informatics custom mobile app engineering.'
         />
         <meta property='og:url' content='https://Pisoftinformatics.com/MobileApplications' />
         <link rel='canonical' href='https://Pisoftinformatics.com/MobileApplications' />
@@ -404,7 +345,7 @@ export default function MobileApplication() {
               MOBILE APPLICATIONS
             </h1>
             <p className='text-slate-300 text-xs sm:text-sm mt-2 font-mono'>
-              React Native • Swift (iOS) • Kotlin (Android)
+              React Native • iOS &amp; Android
             </p>
           </div>
         </div>
@@ -498,11 +439,8 @@ export default function MobileApplication() {
                   </h1>
 
                   <p className='text-slate-600 text-sm sm:text-base lg:text-lg leading-relaxed mb-7 max-w-xl'>
-                    Native and cross-platform mobile apps engineered for smooth 60 FPS experiences with{' '}
-                    <strong className='text-[#182b67]'>React Native</strong>,{' '}
-                    <strong className='text-[#182b67]'>Flutter</strong>,{' '}
-                    <strong className='text-[#182b67]'>Swift</strong> &amp;{' '}
-                    <strong className='text-[#182b67]'>Kotlin</strong>.
+                    High-performance iOS &amp; Android mobile apps engineered for smooth 60 FPS experiences with{' '}
+                    <strong className='text-[#182b67]'>React Native</strong>.
                   </p>
 
                   {/* Action Buttons */}
@@ -841,7 +779,7 @@ export default function MobileApplication() {
                     Modern, Production-Hardened Mobile Technologies We Excel In
                   </h2>
                   <p className='text-slate-600 mt-2 text-sm sm:text-base'>
-                    We specialize in 4 industry-leading mobile development ecosystems: React Native, Flutter, Native Apple iOS (Swift), and Native Google Android (Kotlin). Every line of code is handwritten for fluid 60 FPS performance, offline reliability, and 100% intellectual property ownership.
+                    We specialize in 4 industry-leading mobile development ecosystems: React Native, Native Apple iOS , and Native Google Android . Every line of code is handwritten for fluid 60 FPS performance, offline reliability, and 100% intellectual property ownership.
                   </p>
                 </div>
 
