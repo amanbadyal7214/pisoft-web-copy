@@ -245,7 +245,7 @@ function DigitalMarketing() {
       {/* Scroll Progress Bar */}
       <MotionDiv
         style={{ scaleX: smoothProgress }}
-        className='fixed top-0 left-0 right-0 h-[3px] z-[60] origin-left bg-gradient-to-r from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] pointer-events-none'
+        className='fixed top-0 left-0 right-0 h-[3px] z-[60] origin-left bg-[#091642] pointer-events-none'
       />
 
       <SocialLinks className='hidden lg:block' />
@@ -332,7 +332,7 @@ function DigitalMarketing() {
               <div className='pt-1 flex flex-wrap items-center gap-3'>
                 <Link
                   to='/contact'
-                  className='inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] hover:shadow-[0_0_28px_rgba(0,180,255,0.45)] px-6 py-3 text-xs sm:text-sm font-semibold text-white transition-all duration-300'
+                  className='inline-flex items-center gap-2 rounded-full bg-[#091642] hover:bg-[#0EA5E9] px-6 py-3 text-xs sm:text-sm font-semibold text-white transition-all duration-300'
                 >
                   <span>Book a Free Growth Audit</span>
                   <ArrowUpRight className='h-4 w-4' />
@@ -371,7 +371,7 @@ function DigitalMarketing() {
               <div className='rounded-2xl bg-white/[0.07] backdrop-blur-xl border border-white/15 p-4 sm:p-5 shadow-xl'>
                 <div className='flex items-center justify-between gap-3 mb-3'>
                   <div className='flex items-center gap-2.5'>
-                    <div className='h-9 w-9 rounded-xl bg-gradient-to-br from-[#00B4FF] to-[#8B2CF5] flex items-center justify-center text-white'>
+                    <div className='h-9 w-9 rounded-xl bg-[#091642] flex items-center justify-center text-white'>
                       <TrendingUp className='h-4 w-4' />
                     </div>
                     <div>
@@ -504,14 +504,14 @@ function DigitalMarketing() {
                       onMouseEnter={() => setActiveChannelIdx(idx)}
                       className={`w-full text-left rounded-2xl p-2.5 sm:p-3 transition-all duration-300 flex items-center gap-3 cursor-pointer border ${
                         isActive
-                          ? 'bg-gradient-to-r from-[#091642] via-[#132a73] to-[#1b368f] border-[#00B4FF] shadow-lg'
+                          ? 'bg-[#091642] border-[#00B4FF] shadow-lg'
                           : 'bg-[#091642]/90 border-blue-900/60 hover:bg-[#0d1f59] hover:border-sky-400/50'
                       }`}
                     >
                       <div
                         className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 transition-all ${
                           isActive
-                            ? 'bg-gradient-to-br from-[#00B4FF] to-[#8B2CF5] text-white shadow-[0_0_16px_rgba(0,180,255,0.45)]'
+                            ? 'bg-[#091642] text-white shadow-[0_0_16px_rgba(0,180,255,0.45)]'
                             : 'bg-white/10 border border-white/15 text-sky-300'
                         }`}
                       >
@@ -604,7 +604,7 @@ function DigitalMarketing() {
 
                       <Link
                         to='/contact'
-                        className='inline-flex items-center gap-2 rounded-full bg-[#091642] text-white hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] px-5 py-2 text-xs sm:text-sm font-semibold shadow-sm transition-all duration-300'
+                        className='inline-flex items-center gap-2 rounded-full bg-[#091642] text-white hover:bg-[#0EA5E9] px-5 py-2 text-xs sm:text-sm font-semibold shadow-sm transition-all duration-300'
                       >
                         <span>Launch {activeChannel.step} Strategy</span>
                         <ArrowUpRight className='h-4 w-4' />
@@ -673,7 +673,7 @@ function DigitalMarketing() {
                       <span className='font-INB text-lg text-[#091642]'>
                         {m.channel}
                       </span>
-                      <span className='rounded-full bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] px-3 py-0.5 text-xs font-bold text-white'>
+                      <span className='rounded-full bg-[#091642] px-3 py-0.5 text-xs font-bold text-white'>
                         {m.share} Focus
                       </span>
                     </div>
@@ -690,7 +690,7 @@ function DigitalMarketing() {
 
       {/* 5. WHY PISOFT + CTA STUDIO BANNER */}
       <section className='w-full py-6 lg:py-8 pb-10 px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20'>
-        <div className='max-w-[1600px] 2xl:max-w-[1760px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-center rounded-3xl bg-gradient-to-r from-[#091642] via-[#122460] to-[#1d1148] text-white p-6 sm:p-8 lg:p-10 shadow-xl'>
+        <div className='max-w-[1600px] 2xl:max-w-[1760px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 items-center rounded-3xl bg-[#091642] text-white p-6 sm:p-8 lg:p-10 shadow-xl'>
           <div className='lg:col-span-5'>
             <div className='rounded-2xl overflow-hidden border border-white/15 h-56 sm:h-64'>
               <img
@@ -752,7 +752,7 @@ function DigitalMarketing() {
             <div className='pt-2'>
               <Link
                 to='/contact'
-                className='inline-flex items-center gap-2 rounded-full bg-white text-[#091642] hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] hover:text-white px-6 py-3 text-xs sm:text-sm font-semibold transition-all duration-300'
+                className='inline-flex items-center gap-2 rounded-full bg-white text-[#091642] hover:bg-[#0EA5E9] hover:text-white px-6 py-3 text-xs sm:text-sm font-semibold transition-all duration-300'
               >
                 <span>Schedule Your Free Audit</span>
                 <ArrowUpRight className='h-4 w-4' />

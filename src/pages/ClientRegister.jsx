@@ -1142,7 +1142,7 @@ export default function RegistrationForm() {
                 </div>
 
                 {/* Selected Sector Live Showcase Preview Strip */}
-                <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-[#182b67] to-[#12245c] text-white flex flex-col md:flex-row items-center justify-between gap-5">
+                <div className="p-4 sm:p-5 rounded-2xl bg-[#182b67] text-white flex flex-col md:flex-row items-center justify-between gap-5">
                   <div className="flex items-center gap-4">
                     <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-sky-500/20 border-2 border-sky-400/60 shadow-md flex-shrink-0 flex items-center justify-center text-sky-300">
                       {(() => {
@@ -1391,7 +1391,7 @@ export default function RegistrationForm() {
                 className="lg:col-span-4 lg:sticky lg:top-24 space-y-4 lg:max-h-[calc(100vh-6.5rem)] lg:overflow-y-auto overscroll-contain lg:scrollbar-thin lg:pr-1"
               >
                 {/* 1. DEPLOYMENT CONSOLE & LIVE QUOTE */}
-                <div className="bg-gradient-to-br from-[#182b67] via-[#101e4a] to-[#0c1636] text-white rounded-3xl p-6 sm:p-7 border border-[#182b67]/60 shadow-xl relative overflow-hidden">
+                <div className="bg-[#182b67] text-white rounded-3xl p-6 sm:p-7 border border-[#182b67]/60 shadow-xl relative overflow-hidden">
                   
                   {/* Subtle Orange Glow */}
                   <div className="absolute top-0 right-0 w-48 h-48 bg-sky-500/10 rounded-full blur-2xl pointer-events-none" />
@@ -1774,7 +1774,7 @@ export default function RegistrationForm() {
                 className="bg-white rounded-3xl border border-slate-200 shadow-2xl w-full max-w-5xl max-h-[88vh] flex flex-col overflow-hidden"
               >
                 {/* Modal Header */}
-                <div className="bg-gradient-to-r from-[#182b67] via-[#101e4a] to-[#0c1636] text-white px-6 py-5 flex items-center justify-between gap-4 shrink-0">
+                <div className="bg-[#182b67] text-white px-6 py-5 flex items-center justify-between gap-4 shrink-0">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <span className="px-2.5 py-0.5 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-[10px] font-bold uppercase tracking-wider">

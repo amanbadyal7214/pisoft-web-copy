@@ -230,7 +230,7 @@ const AuthFloatingButtons = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 whileTap={{ scale: 0.94 }}
-                className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] text-white font-INB text-xs shadow-md shrink-0 transition-all cursor-pointer"
+                className="relative flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#091642] hover:bg-[#0EA5E9] text-white font-INB text-xs shadow-md shrink-0 transition-all cursor-pointer"
                 title="Take a Test"
               >
                 <FaPenFancy className="w-3.5 h-3.5 text-white" />

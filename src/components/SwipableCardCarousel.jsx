@@ -9,10 +9,10 @@ import { baseURl } from '../../baseURL'
 import CodeSnippetCompiler, { LANGUAGE_MAP } from './CodeSnippetCompiler'
 
 const hoverStyles = [
-  'bg-gradient-to-br from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] text-white border-sky-300',
-  'bg-gradient-to-br from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] text-white border-sky-300',
-  'bg-gradient-to-br from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] text-white border-sky-300',
-  'bg-gradient-to-br from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] text-white border-sky-300'
+  'bg-[#091642] text-white border-sky-300',
+  'bg-[#091642] text-white border-sky-300',
+  'bg-[#091642] text-white border-sky-300',
+  'bg-[#091642] text-white border-sky-300'
 ]
 
 export default function SwipableCardCarousel () {

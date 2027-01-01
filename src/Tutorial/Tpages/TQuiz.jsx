@@ -1427,7 +1427,7 @@ const handleStartTest = async () => {
 
             {/* All levels cleared notification banner */}
             {/* {allLevelsCleared && (
-              <div className='flex flex-wrap items-center justify-between gap-3 p-3.5 bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-xl text-emerald-800 text-xs font-bold'>
+              <div className='flex flex-wrap items-center justify-between gap-3 p-3.5 bg-emerald-600 border border-emerald-200 rounded-xl text-emerald-800 text-xs font-bold'>
                 <div className='flex items-center gap-2'>
                   <CheckCircle2 className='w-4 h-4 text-emerald-600 shrink-0' />
                   <span>All assessment levels completed! You are eligible for the final exam.</span>

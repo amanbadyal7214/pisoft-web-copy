@@ -683,7 +683,7 @@ export default function ERPSolutions() {
                       rel='noopener noreferrer'
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
-                      className='w-full sm:w-auto px-4 sm:px-8 py-3.5 rounded-xl bg-[#091642] hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-blue-950/20 transition-all flex items-center justify-center gap-2 cursor-pointer'
+                      className='w-full sm:w-auto px-4 sm:px-8 py-3.5 rounded-xl bg-[#091642] hover:bg-[#0EA5E9] text-white font-INB text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-blue-950/20 transition-all flex items-center justify-center gap-2 cursor-pointer'
                     >
                       <span className='sm:hidden'>Take a Free Trial / Register</span>
                       <span className='hidden sm:inline'>Take a Free Trial / Client Register</span>
@@ -1449,7 +1449,7 @@ export default function ERPSolutions() {
                     href='/clientRegister'
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#091642] hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] text-white font-INB text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer'
+                    className='w-full sm:w-auto px-7 py-3.5 rounded-xl bg-[#091642] hover:bg-[#0EA5E9] text-white font-INB text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer'
                   >
                     <span>Configure in Client Portal (/clientRegister)</span>
                     <ArrowRight size={15} />
@@ -1878,7 +1878,7 @@ export default function ERPSolutions() {
                     href='/clientRegister'
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='px-4 py-2 rounded-xl bg-[#091642] hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] text-white font-INB text-xs uppercase tracking-wider shadow-md hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-1.5 flex-shrink-0 cursor-pointer'
+                    className='px-4 py-2 rounded-xl bg-[#091642] hover:bg-[#0EA5E9] text-white font-INB text-xs uppercase tracking-wider shadow-md hover:scale-105 active:scale-95 transition-all duration-300 flex items-center gap-1.5 flex-shrink-0 cursor-pointer'
                   >
                     <span>Register Now</span>
                     <ArrowRight size={13} />

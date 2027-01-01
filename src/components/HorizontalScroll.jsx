@@ -112,7 +112,7 @@ const Horizontal = () => {
                       <MotionDiv
                         layoutId='activeLuxuryTab'
                         transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                        className='absolute inset-0 rounded-xl bg-gradient-to-r from-[#091642] to-[#1e3a8a] shadow-sm'
+                        className='absolute inset-0 rounded-xl bg-[#091642] shadow-sm'
                       />
                     )}
                     <span className='relative z-10'>{tab.label}</span>
@@ -181,7 +181,7 @@ const Horizontal = () => {
                     <div className='pt-1'>
                       <Link
                         to='/ERPSolutions'
-                        className='inline-flex items-center gap-2 rounded-full bg-[#091642] hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md transition-all duration-300'
+                        className='inline-flex items-center gap-2 rounded-full bg-[#091642] hover:bg-[#0EA5E9] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-md transition-all duration-300'
                       >
                         <span>Explore ERP Solutions</span>
                         <ArrowUpRight className='h-4 w-4' />
@@ -221,7 +221,7 @@ const Horizontal = () => {
                 dark
                 className={`${
                   showErp ? 'lg:col-span-5' : 'lg:col-span-12'
-                } group rounded-2xl bg-gradient-to-br from-[#091642] via-[#132666] to-[#1d1148] text-white border border-blue-900/60 shadow-[0_24px_60px_-15px_rgba(9,22,66,0.45)] p-4 sm:p-5 flex flex-col justify-between`}
+                } group rounded-2xl bg-[#091642] text-white border border-blue-900/60 shadow-[0_24px_60px_-15px_rgba(9,22,66,0.45)] p-4 sm:p-5 flex flex-col justify-between`}
               >
                 <div className='pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[#8B2CF5]/30 blur-3xl' />
                 <div className='pointer-events-none absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-[#00B4FF]/25 blur-3xl' />

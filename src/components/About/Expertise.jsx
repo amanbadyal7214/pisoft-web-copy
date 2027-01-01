@@ -73,7 +73,7 @@ function OurExpertise() {
 
   return (
     <section className='w-full py-6 lg:py-8 px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20'>
-      <div className='max-w-[1600px] 2xl:max-w-[1760px] mx-auto relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#091642] via-[#10215b] to-[#1a1040] text-white p-5 sm:p-6 lg:p-8 shadow-[0_28px_70px_-20px_rgba(9,22,66,0.5)] border border-blue-900/50'>
+      <div className='max-w-[1600px] 2xl:max-w-[1760px] mx-auto relative overflow-hidden rounded-3xl bg-[#091642] text-white p-5 sm:p-6 lg:p-8 shadow-[0_28px_70px_-20px_rgba(9,22,66,0.5)] border border-blue-900/50'>
         {/* Ambient Glow Orbs */}
         <div className='pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-[#8B2CF5]/25 blur-3xl' />
         <div className='pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#00B4FF]/20 blur-3xl' />
@@ -127,7 +127,7 @@ function OurExpertise() {
                 >
                   <div>
                     <div className='flex items-center justify-between mb-4'>
-                      <div className='h-11 w-11 2xl:h-12 2xl:w-12 rounded-xl bg-gradient-to-br from-[#00B4FF]/25 to-[#8B2CF5]/25 border border-white/15 flex items-center justify-center text-sky-300'>
+                      <div className='h-11 w-11 2xl:h-12 2xl:w-12 rounded-xl bg-sky-500/20 border border-white/15 flex items-center justify-center text-sky-300'>
                         <Icon className='h-5 w-5 2xl:h-6 2xl:w-6' />
                       </div>
                       <span className='text-xs font-bold text-white/30 group-hover:text-sky-300 transition-colors'>

@@ -167,7 +167,7 @@ export const NavItems = ({ items, className, onItemClick, visible }) => {
                   className={cn(
                     'absolute inset-0 h-full w-full rounded-full z-10',
                     visible
-                      ? 'bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] text-white'
+                      ? 'bg-[#091642] text-white'
                       : 'bg-gradient-to-r from-sky-200 to-violet-200 text-blue-950'
                   )}
                 />

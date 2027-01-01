@@ -194,7 +194,7 @@ export default function TSlot({ userId, technologyId, technologyName, onClose })
 
           {selectedSlot && (
             <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55 }}
-              className="bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl p-5 text-left space-y-3 mx-auto max-w-sm">
+              className="bg-emerald-600 border border-emerald-200 rounded-2xl p-5 text-left space-y-3 mx-auto max-w-sm">
               <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm border-b border-emerald-200/60 pb-2.5">
                 <CalendarCheck className="w-4 h-4" /> Booking Confirmed
               </div>

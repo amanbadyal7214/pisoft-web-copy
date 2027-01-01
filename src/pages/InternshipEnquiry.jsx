@@ -862,7 +862,7 @@ export default function InternshipEnquiry() {
                 whileHover={{ scale: 1.01 }}
                 whileTap={{ scale: 0.99 }}
                 type='submit'
-                className='w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#0EA5E9] to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-INB py-3.5 px-8 rounded-xl transition-all shadow-lg shadow-sky-500/25 cursor-pointer text-sm sm:text-base'
+                className='w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#0EA5E9] hover:from-blue-600 hover:to-blue-700 text-white font-INB py-3.5 px-8 rounded-xl transition-all shadow-lg shadow-sky-500/25 cursor-pointer text-sm sm:text-base'
               >
                 PROCEED TO SUMMARY
                 <ArrowRight size={18} />
@@ -1096,7 +1096,7 @@ export default function InternshipEnquiry() {
                     <motion.div
                       initial={{ width: '0%' }}
                       animate={{ width: '85%' }}
-                      className='h-full bg-gradient-to-r from-sky-400 to-blue-600'
+                      className='h-full bg-sky-600'
                     />
                   </div>
                 </div>

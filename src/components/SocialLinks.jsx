@@ -64,7 +64,7 @@ const SocialLinks = () => {
 
       {/* Peek tab */}
       <div
-        className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-20 bg-gradient-to-b from-blue-900 to-blue-950 rounded-l-md flex items-center justify-center text-white text-xs font-semibold shadow-lg cursor-pointer"
+        className="absolute right-0 top-1/2 -translate-y-1/2 w-8 h-20 bg-blue-950 rounded-l-md flex items-center justify-center text-white text-xs font-semibold shadow-lg cursor-pointer"
         onClick={() => setIsOpen(!isOpen)}>
         <span className="-rotate-90 tracking-widest">SOCIAL</span>
       </div>

@@ -173,14 +173,14 @@ function Stepp() {
                     onClick={() => setActiveIndex(idx)}
                     onMouseEnter={() => setActiveIndex(idx)}
                     className={`relative w-full text-left rounded-2xl p-2.5 sm:p-3 transition-all duration-300 flex items-center gap-3 cursor-pointer border ${isActive
-                      ? 'bg-gradient-to-r from-[#091642] via-[#132a73] to-[#1b368f] border-[#00B4FF] shadow-[0_14px_30px_-10px_rgba(9,22,66,0.45)]'
+                      ? 'bg-[#091642] border-[#00B4FF] shadow-[0_14px_30px_-10px_rgba(9,22,66,0.45)]'
                       : 'bg-[#091642]/90 border-blue-900/60 hover:bg-[#0d1f59] hover:border-sky-400/50'
                       }`}
                   >
                     {/* Glowing Node */}
                     <div
                       className={`relative z-10 h-10 w-10 sm:h-11 sm:w-11 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${isActive
-                        ? 'bg-gradient-to-br from-[#00B4FF] to-[#8B2CF5] text-white shadow-[0_0_18px_rgba(0,180,255,0.5)] scale-105'
+                        ? 'bg-[#091642] text-white shadow-[0_0_18px_rgba(0,180,255,0.5)] scale-105'
                         : 'bg-white/10 border border-white/15 text-sky-300'
                         }`}
                     >
@@ -296,7 +296,7 @@ function Stepp() {
                           <CurrentIcon className='h-3.5 w-3.5 text-[#0EA5E9] shrink-0' />
                           <span className='truncate'>{current.subtitle}</span>
                         </div>
-                        <span className='rounded-full bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] px-2.5 py-0.5 text-[10px] font-bold text-white shadow-md shrink-0'>
+                        <span className='rounded-full bg-[#091642] px-2.5 py-0.5 text-[10px] font-bold text-white shadow-md shrink-0'>
                           {current.metric}
                         </span>
                       </div>
@@ -313,7 +313,7 @@ function Stepp() {
                           aria-label={`Select step ${idx + 1}`}
                           onClick={() => setActiveIndex(idx)}
                           className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === activeIndex
-                            ? 'w-7 bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5]'
+                            ? 'w-7 bg-[#091642]'
                             : 'w-2 bg-slate-300 hover:bg-slate-400'
                             }`}
                         />
@@ -325,7 +325,7 @@ function Stepp() {
 
                     <Link
                       to='/contact'
-                      className='inline-flex items-center gap-2 rounded-full bg-[#091642] text-white hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] px-5 py-2 text-xs sm:text-sm font-semibold shadow-sm transition-all duration-300'
+                      className='inline-flex items-center gap-2 rounded-full bg-[#091642] text-white hover:bg-[#0EA5E9] px-5 py-2 text-xs sm:text-sm font-semibold shadow-sm transition-all duration-300'
                     >
                       <span>Start Your Project</span>
                       <ArrowUpRight className='h-4 w-4' />

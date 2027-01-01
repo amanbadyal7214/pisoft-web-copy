@@ -139,7 +139,7 @@ export default function ScrollT() {
           <div className='mt-5 flex flex-wrap items-center justify-center gap-3'>
             <Link
               to='/all-projects'
-              className='inline-flex items-center gap-2 rounded-full bg-[#091642] hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all'
+              className='inline-flex items-center gap-2 rounded-full bg-[#091642] hover:bg-[#0EA5E9] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition-all'
             >
               <span>View Full Portfolio ({portfolio.length}+)</span>
               <ArrowUpRight className='h-4 w-4' />
@@ -224,7 +224,7 @@ export default function ScrollT() {
                   </div>
 
                   {/* Subtle Brand Gradient Accent Stand */}
-                  <div className='mx-auto h-1.5 w-28 sm:w-36 rounded-b-full bg-gradient-to-r from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] opacity-85 shadow-sm' />
+                  <div className='mx-auto h-1.5 w-28 sm:w-36 rounded-b-full bg-[#091642] opacity-85 shadow-sm' />
                 </div>
               </div>
 
@@ -297,7 +297,7 @@ export default function ScrollT() {
                     href={activeProject.url}
                     target='_blank'
                     rel='noopener noreferrer'
-                    className='inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] hover:opacity-95 px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all'
+                    className='inline-flex items-center gap-2 rounded-full bg-[#091642] hover:bg-[#0EA5E9] px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-950/20 transition-all'
                   >
                     <span>Visit Live Website</span>
                     <ArrowUpRight className='h-4 w-4' />
@@ -340,7 +340,7 @@ export default function ScrollT() {
                   <span
                     className={`absolute top-1.5 left-1.5 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-bold ${
                       isActive
-                        ? 'bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] text-white'
+                        ? 'bg-[#091642] text-white'
                         : 'bg-slate-900/75 text-white'
                     }`}
                   >

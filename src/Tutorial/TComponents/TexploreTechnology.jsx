@@ -230,7 +230,7 @@ export default function ModernExploreTechnologies () {
                   {isActive && (
                     <motion.div
                       layoutId='activeFilterBg'
-                      className='absolute inset-0 bg-gradient-to-r from-sky-500 to-blue-600 rounded-xl'
+                      className='absolute inset-0 bg-sky-600 rounded-xl'
                       transition={{
                         type: 'spring',
                         stiffness: 380,

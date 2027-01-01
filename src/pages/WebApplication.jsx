@@ -394,7 +394,7 @@ export default function WebApplication() {
       {!introComplete && (
         <div
           ref={introRef}
-          className='fixed inset-0 flex items-center justify-center z-[9999] bg-gradient-to-br from-blue-950 via-slate-900 to-blue-900 text-white'
+          className='fixed inset-0 flex items-center justify-center z-[9999] bg-blue-950 text-white'
         >
           <div className='text-center px-4'>
             <div className='inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 text-sky-400 text-xs font-bold uppercase tracking-widest mb-3 border border-sky-500/30'>
@@ -492,7 +492,7 @@ export default function WebApplication() {
 
                   <h1 className='text-3xl sm:text-5xl xl:text-[3.5rem] font-INB text-[#182b67] leading-[1.1] tracking-tight mb-5'>
                     Custom Websites &amp;{' '}
-                    <span className='text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-600'>
+                    <span className='text-transparent bg-clip-text bg-sky-600'>
                       Web Applications
                     </span>{' '}
                     Built for Growth
@@ -648,7 +648,7 @@ export default function WebApplication() {
                             <div key={i} className='flex-1 flex flex-col items-center gap-1'>
                               <div
                                 className={`w-full rounded-t-md transition-all ${i === 6
-                                  ? 'bg-gradient-to-t from-[#182b67] to-sky-500'
+                                  ? 'bg-[#182b67]'
                                   : 'bg-sky-100 hover:bg-sky-200'
                                   }`}
                                 style={{ height: `${h}%` }}
@@ -740,8 +740,10 @@ export default function WebApplication() {
                     key={item.num}
                     className='rounded-2xl border border-slate-200 bg-slate-50/70 p-5 hover:bg-white hover:border-sky-300 hover:shadow-md transition-all'
                   >
-                    <div className='text-xs font-INB text-sky-600 mb-1.5'>{item.num}.</div>
-                    <h3 className='font-INB text-base text-[#182b67] mb-2'>{item.title}</h3>
+                    <div className='flex items-baseline gap-2 mb-2'>
+                      <span className='text-sm font-INB text-sky-600 shrink-0'>{item.num}.</span>
+                      <h3 className='font-INB text-base text-[#182b67]'>{item.title}</h3>
+                    </div>
                     <p className='text-xs sm:text-sm text-slate-600 leading-relaxed'>{item.desc}</p>
                   </div>
                 ))}
@@ -857,7 +859,7 @@ export default function WebApplication() {
               </div>
 
               {/* Ready to Take Your Business Online? CTA */}
-              <div className='mt-6 rounded-2xl bg-gradient-to-r from-[#182b67] to-[#101e4a] text-white p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4'>
+              <div className='mt-6 rounded-2xl bg-[#182b67] text-white p-5 sm:p-6 flex flex-col md:flex-row items-center justify-between gap-4'>
                 <div>
                   <h3 className='font-INB text-xl sm:text-2xl text-white'>
                     Ready to Take Your Business Online?
@@ -1009,7 +1011,7 @@ export default function WebApplication() {
           {/* =========================================================================
               3. ENGINEERING RIGOR & GUARANTEES (THE 4 TRUST PILLARS) - SIGNATURE BLUE BAND
              ========================================================================= */}
-          <section className='py-6 sm:py-8 bg-gradient-to-br from-[#182b67] via-[#101e4a] to-[#0c1636] text-white border-y border-[#182b67]/60 relative overflow-hidden'>
+          <section className='py-6 sm:py-8 bg-[#182b67] text-white border-y border-[#182b67]/60 relative overflow-hidden'>
             {/* Ambient corporate blue glow: rgb(24, 43, 103) */}
             <div className='absolute -top-32 -left-32 w-96 h-96 bg-[#182b67]/60 rounded-full blur-3xl pointer-events-none' />
             <div className='absolute -bottom-32 -right-32 w-96 h-96 bg-[#182b67]/40 rounded-full blur-3xl pointer-events-none' />
@@ -1277,7 +1279,7 @@ export default function WebApplication() {
                 </div>
 
                 {/* Direct Engineering Channel Card (5 Cols) */}
-                <div className='lg:col-span-5 rounded-2xl sm:rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-[#182b67] via-[#122254] to-[#0c1636] border border-[#182b67]/60 shadow-xl shadow-[#182b67]/20 text-white flex flex-col justify-between'>
+                <div className='lg:col-span-5 rounded-2xl sm:rounded-3xl p-6 sm:p-8 bg-[#182b67] border border-[#182b67]/60 shadow-xl shadow-[#182b67]/20 text-white flex flex-col justify-between'>
                   <div>
                     <span className='px-3 py-1 rounded-full bg-sky-500 text-white text-[10px] font-bold uppercase tracking-wider shadow-xs'>
                       Mohali Software Center

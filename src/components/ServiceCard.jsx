@@ -185,7 +185,7 @@ export default function AccordionMenu() {
             </div>
 
             {/* Dark Navy Consultation Banner Card */}
-            {/* <div className='relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#091642] via-[#132666] to-[#1d1148] p-6 text-white shadow-xl'>
+            {/* <div className='relative overflow-hidden rounded-3xl bg-[#091642] p-6 text-white shadow-xl'>
               <div className='pointer-events-none absolute -top-14 -right-14 h-40 w-40 rounded-full bg-[#00B4FF]/25 blur-2xl' />
               <div className='pointer-events-none absolute -bottom-14 -left-14 h-40 w-40 rounded-full bg-[#8B2CF5]/25 blur-2xl' />
 
@@ -205,7 +205,7 @@ export default function AccordionMenu() {
 
                 <Link
                   to='/contact'
-                  className='inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] hover:opacity-95 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition-all shrink-0'
+                  className='inline-flex items-center justify-center gap-2 rounded-full bg-[#091642] hover:bg-[#0EA5E9] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-950/20 transition-all shrink-0'
                 >
                   <span>Ask Experts</span>
                   <ArrowUpRight className='h-4 w-4' />
@@ -217,7 +217,7 @@ export default function AccordionMenu() {
           {/* Right Column: Unified Architectural Accordion Container */}
           <div className='lg:col-span-7 flex flex-col justify-between'>
             <div className='relative overflow-hidden rounded-[28px] bg-white border border-slate-200/90 shadow-[0_24px_60px_-15px_rgba(9,22,66,0.08)] flex-1 flex flex-col'>
-              <div className='h-1 w-full bg-gradient-to-r from-[#00B4FF] via-[#2563EB] to-[#8B2CF5]' />
+              <div className='h-1 w-full bg-[#091642]' />
 
               {/* Integrated Search & Status Bar */}
               <div className='flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-5 sm:px-7 py-4 bg-slate-50/80 border-b border-slate-200/80'>
@@ -298,7 +298,7 @@ export default function AccordionMenu() {
                             <span
                               className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-bold transition-all ${
                                 isActive
-                                  ? 'bg-gradient-to-br from-[#00B4FF] to-[#8B2CF5] text-white shadow-md shadow-sky-500/20'
+                                  ? 'bg-[#091642] text-white shadow-md shadow-sky-500/20'
                                   : 'bg-slate-100 text-[#091642]'
                               }`}
                             >
@@ -377,7 +377,7 @@ export default function AccordionMenu() {
                         onClick={() => handlePageChange(page)}
                         className={`h-9 min-w-9 px-3 rounded-full font-mono text-xs font-bold transition-all cursor-pointer ${
                           page === safePage
-                            ? 'bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] text-white shadow-sm'
+                            ? 'bg-[#091642] text-white shadow-sm'
                             : 'bg-white border border-slate-200 text-slate-600 hover:border-[#0EA5E9]'
                         }`}
                       >

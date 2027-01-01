@@ -389,7 +389,7 @@ export default function Firstt() {
                     className='group rounded-2xl bg-white border border-slate-200/90 p-4 shadow-2xs hover:shadow-md hover:border-sky-300 transition-all duration-300'
                   >
                     <div className='flex items-start gap-3.5'>
-                      <div className='shrink-0 w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-[#0EA5E9] group-hover:bg-gradient-to-br group-hover:from-[#00B4FF] group-hover:to-[#8B2CF5] group-hover:text-white transition-colors'>
+                      <div className='shrink-0 w-10 h-10 rounded-xl bg-sky-50 border border-sky-100 flex items-center justify-center text-[#0EA5E9] group-hover:bg-[#0EA5E9] group-hover:text-white transition-colors'>
                         <item.icon className='w-5 h-5' />
                       </div>
                       <div>

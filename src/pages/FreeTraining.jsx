@@ -249,7 +249,7 @@ export default function FreeTraining() {
       {/* Top Scroll Progress Bar */}
       <MotionDiv
         style={{ scaleX: bar }}
-        className='fixed left-0 top-0 z-[60] h-[3px] w-full origin-left bg-gradient-to-r from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] pointer-events-none'
+        className='fixed left-0 top-0 z-[60] h-[3px] w-full origin-left bg-[#091642] pointer-events-none'
       />
 
       <SocialLinks className='hidden lg:block' />
@@ -349,7 +349,7 @@ export default function FreeTraining() {
                   href={LINK}
                   target='_blank'
                   rel='noopener noreferrer'
-                  className='inline-flex items-center gap-2 rounded-full bg-[#091642] hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-950/15 transition-all duration-300'
+                  className='inline-flex items-center gap-2 rounded-full bg-[#091642] hover:bg-[#0EA5E9] px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-lg shadow-blue-950/15 transition-all duration-300'
                 >
                   <span>Join Free Self Learning Program</span>
                   <ArrowUpRight className='h-4 w-4' />
@@ -398,7 +398,7 @@ export default function FreeTraining() {
                         type='button'
                         onClick={() => setActiveIdx(idx)}
                         className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${isActive
-                          ? 'bg-gradient-to-r from-[#00B4FF] to-[#8B2CF5] text-white shadow-sm'
+                          ? 'bg-[#091642] text-white shadow-sm'
                           : 'bg-white/[0.06] text-slate-300 hover:bg-white/[0.12]'
                           }`}
                       >
@@ -517,7 +517,7 @@ export default function FreeTraining() {
             <div className='lg:col-span-5 relative flex flex-col justify-between gap-2'>
               <div
                 aria-hidden='true'
-                className='hidden sm:block absolute left-[25px] top-8 bottom-8 w-[2px] bg-gradient-to-b from-[#00B4FF] via-[#2563EB] to-[#8B2CF5]'
+                className='hidden sm:block absolute left-[25px] top-8 bottom-8 w-[2px] bg-[#091642]'
               />
               {journeySteps.map((s, idx) => {
                 const Icon = s.icon
@@ -531,7 +531,7 @@ export default function FreeTraining() {
                     whileHover={{ x: 4 }}
                     className='relative z-10 flex items-start gap-3.5 rounded-2xl bg-white/95 border border-sky-200/80 hover:border-[#00B4FF] hover:shadow-md p-4 transition-all'
                   >
-                    <div className='h-10 w-10 rounded-xl bg-gradient-to-br from-[#00B4FF] to-[#8B2CF5] text-white flex items-center justify-center shrink-0 shadow-[0_6px_16px_rgba(0,180,255,0.3)]'>
+                    <div className='h-10 w-10 rounded-xl bg-[#091642] text-white flex items-center justify-center shrink-0 shadow-[0_6px_16px_rgba(0,180,255,0.3)]'>
                       <Icon className='h-4 w-4' />
                     </div>
                     <div className='min-w-0'>
@@ -692,7 +692,7 @@ export default function FreeTraining() {
                       href={LINK}
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='inline-flex items-center gap-1.5 rounded-full bg-white text-[#091642] hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] hover:text-white px-4 py-1.5 text-xs font-semibold transition-all duration-300'
+                      className='inline-flex items-center gap-1.5 rounded-full bg-white text-[#091642] hover:bg-[#0EA5E9] hover:text-white px-4 py-1.5 text-xs font-semibold transition-all duration-300'
                     >
                       <span>Enroll Free</span>
                       <ArrowUpRight className='h-3.5 w-3.5' />
@@ -757,7 +757,7 @@ export default function FreeTraining() {
                   >
                     <div className='flex items-center justify-between gap-2'>
                       <div className='flex items-center gap-2.5'>
-                        <div className='h-9 w-9 rounded-xl bg-gradient-to-br from-[#00B4FF] to-[#8B2CF5] text-white flex items-center justify-center shrink-0 shadow-xs'>
+                        <div className='h-9 w-9 rounded-xl bg-[#091642] text-white flex items-center justify-center shrink-0 shadow-xs'>
                           <Icon className='h-4 w-4' />
                         </div>
                         <h3 className='font-INB text-sm sm:text-base text-[#091642]'>
@@ -863,7 +863,7 @@ export default function FreeTraining() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.2 }}
           transition={{ duration: 0.45 }}
-          className='max-w-[1600px] 2xl:max-w-[1760px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 rounded-3xl bg-gradient-to-r from-[#091642] via-[#122460] to-[#1d1148] p-6 sm:p-8 text-white shadow-xl'
+          className='max-w-[1600px] 2xl:max-w-[1760px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 rounded-3xl bg-[#091642] p-6 sm:p-8 text-white shadow-xl'
         >
           <div className='flex items-center gap-3'>
             <div className='h-11 w-11 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-[#00B4FF] shrink-0'>
@@ -884,7 +884,7 @@ export default function FreeTraining() {
             href={LINK}
             target='_blank'
             rel='noopener noreferrer'
-            className='inline-flex items-center gap-2 rounded-full bg-white text-[#091642] hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] hover:text-white px-6 py-3 font-INB text-xs sm:text-sm shadow-md transition-all duration-300 shrink-0'
+            className='inline-flex items-center gap-2 rounded-full bg-white text-[#091642] hover:bg-[#0EA5E9] hover:text-white px-6 py-3 font-INB text-xs sm:text-sm shadow-md transition-all duration-300 shrink-0'
           >
             <span>Join our Free Self Learning Program</span>
             <ExternalLink className='h-4 w-4' />

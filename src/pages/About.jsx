@@ -122,7 +122,7 @@ function About() {
       <ScrollToHashElement />
       <MotionDiv
         style={{ scaleX: smoothProgress }}
-        className='fixed top-0 left-0 right-0 h-[3px] z-[60] origin-left bg-gradient-to-r from-[#00B4FF] via-[#2563EB] to-[#8B2CF5] pointer-events-none'
+        className='fixed top-0 left-0 right-0 h-[3px] z-[60] origin-left bg-[#091642] pointer-events-none'
       />
       <Suspense fallback={null}>
         <SocialLinks className='hidden lg:block' />
@@ -227,7 +227,7 @@ function About() {
                   <div className='pt-1 flex flex-wrap items-center gap-3 2xl:gap-4'>
                     <Link
                       to='/contact'
-                      className='inline-flex items-center gap-2 rounded-full bg-[#091642] hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] px-6 py-3 2xl:px-7 2xl:py-3.5 text-xs sm:text-sm 2xl:text-base font-semibold text-white shadow-lg shadow-blue-950/15 transition-all duration-300'
+                      className='inline-flex items-center gap-2 rounded-full bg-[#091642] hover:bg-[#0EA5E9] px-6 py-3 2xl:px-7 2xl:py-3.5 text-xs sm:text-sm 2xl:text-base font-semibold text-white shadow-lg shadow-blue-950/15 transition-all duration-300'
                     >
                       <span>Start a Conversation</span>
                       <ArrowUpRight className='h-4 w-4' />

@@ -58,7 +58,7 @@ const ClientAvatar = ({ image, name }) => {
   }
 
   return (
-    <div className='flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#091642] to-[#2563EB] text-xs font-INB text-white ring-2 ring-sky-100'>
+    <div className='flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#091642] text-xs font-INB text-white ring-2 ring-sky-100'>
       {getInitials(name)}
     </div>
   )
@@ -171,7 +171,7 @@ export const InfiniteMovingCards = ({
                   {/* Top Quote Badge & Rating */}
                   <div>
                     <div className='flex items-center justify-between gap-3 mb-4'>
-                      <div className='flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 border border-sky-100 text-[#0EA5E9] group-hover:bg-gradient-to-br group-hover:from-[#00B4FF] group-hover:to-[#8B2CF5] group-hover:text-white transition-colors'>
+                      <div className='flex h-9 w-9 items-center justify-center rounded-xl bg-sky-50 border border-sky-100 text-[#0EA5E9] group-hover:bg-[#0EA5E9] group-hover:text-white transition-colors'>
                         <Quote className='h-4 w-4' />
                       </div>
                       <div className='inline-flex items-center gap-2 rounded-full bg-slate-50 border border-slate-200/80 px-3 py-1'>
@@ -273,7 +273,7 @@ export const InfiniteMovingCards = ({
                   <button
                     type='button'
                     onClick={() => setActiveItem(null)}
-                    className='px-6 py-2.5 rounded-full bg-[#091642] hover:bg-gradient-to-r hover:from-[#00B4FF] hover:to-[#8B2CF5] text-white text-sm font-semibold transition-all cursor-pointer'
+                    className='px-6 py-2.5 rounded-full bg-[#091642] hover:bg-[#0EA5E9] text-white text-sm font-semibold transition-all cursor-pointer'
                   >
                     Close Story
                   </button>

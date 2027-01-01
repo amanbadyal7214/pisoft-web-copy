@@ -366,7 +366,7 @@ function Form() {
         <button
           type='submit'
           disabled={submitting}
-          className='w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#0EA5E9] to-blue-600 hover:from-blue-600 hover:to-blue-700 disabled:opacity-60 text-white font-INB tracking-wide py-3 px-7 rounded-xl shadow-md shadow-sky-500/20 hover:shadow-lg transition-all cursor-pointer text-sm sm:text-base'
+          className='w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-[#091642] hover:bg-[#0EA5E9] disabled:opacity-60 text-white font-INB tracking-wide py-3 px-7 rounded-xl shadow-md shadow-blue-950/20 hover:shadow-lg transition-all cursor-pointer text-sm sm:text-base'
         >
           <FiSend className='w-4 h-4' />
           {submitting ? 'Sending Message...' : 'Send Message'}

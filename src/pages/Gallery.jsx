@@ -549,7 +549,7 @@ export default function Gallery() {
           ) : selectedDate && photosByDate.length > 0 ? (
             <div className='rounded-3xl bg-white border border-slate-200/90 shadow-lg shadow-slate-200/40 overflow-hidden'>
               {/* Album Header Banner */}
-              <div className='p-5 sm:p-6 bg-gradient-to-r from-[#091642] via-[#0d2260] to-[#0f3460] text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4'>
+              <div className='p-5 sm:p-6 bg-[#091642] text-white flex flex-col lg:flex-row lg:items-center justify-between gap-4'>
                 <div className='text-left max-w-3xl'>
                   <div className='flex flex-wrap items-center gap-2 mb-1.5'>
                     <span className='rounded-full bg-sky-400/20 border border-sky-300/30 px-2.5 py-0.5 text-xs font-INB text-sky-200'>
